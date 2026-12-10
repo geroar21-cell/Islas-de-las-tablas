@@ -23,7 +23,9 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 En cada objeto se cuenta exactamente el número de la tabla. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, cerezas, trébol, mano) y dibujos propios (`js/art.js`) en el resto:
 ×1 coco · ×2 cerezas · ×3 hojas de trébol · ×4 ruedas de coche · ×5 dedos · ×6 patas de hormiga · ×7 colores del arcoíris · ×8 brazos de pulpo · ×9 uvas · ×10 bolos.
 
-La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y vuelve).
+Cada tabla tiene el color de su regleta Cuisenaire (1 blanco, 2 rojo, 3 verde claro, 4 morado, 5 amarillo, 6 verde oscuro, 7 negro, 8 marrón, 9 azul, 10 naranja): marco de la isla, etiqueta del número y pantallas de esa tabla.
+
+La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y vuelve). En el mapa solo se mueven, muy despacio, el sol, las nubes y las olas.
 
 ## Panel docente
 

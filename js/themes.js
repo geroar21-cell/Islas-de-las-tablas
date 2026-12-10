@@ -1,16 +1,18 @@
-/* Cada tabla tiene su propio objeto (dibujado en js/art.js) con tantas partes
-   contables como el número de la tabla. n × k se dibuja como k objetos. */
+/* Cada tabla tiene su propio objeto con tantas partes contables como el número de la tabla.
+   color: color de la regleta Cuisenaire (1 blanco, 2 rojo, 3 verde claro, 4 morado, 5 amarillo,
+   6 verde oscuro, 7 negro, 8 marrón, 9 azul, 10 naranja).
+   ink: versión legible para textos sobre fondo claro. on: color del texto sobre el color de la regleta. */
 window.THEMES = {
-  1:  { name: 'coco',     label: '1 coco',     color: '#a0673a' },
-  2:  { name: 'cerezas',  label: '2 cerezas',  color: '#e23a52' },
-  3:  { name: 'trébol',   label: '3 hojas',    color: '#43a047' },
-  4:  { name: 'coche',    label: '4 ruedas',   color: '#ff7043' },
-  5:  { name: 'mano',     label: '5 dedos',    color: '#e0955f' },
-  6:  { name: 'hormiga',  label: '6 patas',    color: '#8d5524' },
-  7:  { name: 'arcoíris', label: '7 colores',  color: '#5c6bc0' },
-  8:  { name: 'pulpo',    label: '8 brazos',   color: '#d65db1' },
-  9:  { name: 'uvas',     label: '9 uvas',     color: '#7b3fa0' },
-  10: { name: 'bolos',    label: '10 bolos',   color: '#e53935' },
+  1:  { name: 'coco',     label: '1 coco',     color: '#f4f1e8', ink: '#8a7f68', on: '#3b3428' },
+  2:  { name: 'cerezas',  label: '2 cerezas',  color: '#e53935', ink: '#e53935', on: '#fff' },
+  3:  { name: 'trébol',   label: '3 hojas',    color: '#8bc34a', ink: '#5b8f22', on: '#fff' },
+  4:  { name: 'coche',    label: '4 ruedas',   color: '#9c3fb5', ink: '#9c3fb5', on: '#fff' },
+  5:  { name: 'mano',     label: '5 dedos',    color: '#fdd835', ink: '#b89400', on: '#3b3428' },
+  6:  { name: 'hormiga',  label: '6 patas',    color: '#1e7d3c', ink: '#1e7d3c', on: '#fff' },
+  7:  { name: 'arcoíris', label: '7 colores',  color: '#26282b', ink: '#26282b', on: '#fff' },
+  8:  { name: 'pulpo',    label: '8 brazos',   color: '#8b5a2b', ink: '#8b5a2b', on: '#fff' },
+  9:  { name: 'uvas',     label: '9 uvas',     color: '#1e63d6', ink: '#1e63d6', on: '#fff' },
+  10: { name: 'bolos',    label: '10 bolos',   color: '#f57c00', ink: '#e06f00', on: '#fff' },
 };
 
 /* Avatares para los perfiles */

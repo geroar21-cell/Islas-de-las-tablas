@@ -4,6 +4,11 @@
   const overlay = document.getElementById('overlay');
 
   const A = window.ART;
+  // Colores de la tabla (regletas Cuisenaire) como variables CSS.
+  const icStyle = (n) => {
+    const th = window.THEMES[n];
+    return { '--ic': th.color, '--ic-ink': th.ink, '--ic-on': th.on };
+  };
 
   /* ---------- utilidades ---------- */
   function h(tag, props, ...children) {
@@ -13,7 +18,12 @@
         const v = props[k];
         if (v === null || v === undefined || v === false) continue;
         if (k === 'class') el.className = v;
-        else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+        else if (k === 'style' && typeof v === 'object') {
+          for (const sk in v) {
+            if (sk.startsWith('--')) el.style.setProperty(sk, v[sk]);
+            else el.style[sk] = v[sk];
+          }
+        }
         else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
         else el.setAttribute(k, v === true ? '' : v);
       }
@@ -214,7 +224,7 @@
       const pips = [1, 2, 3].map((l) => h('i', { class: 'pip' + (pr.levels[l].passed ? ' on' : '') }));
       return h('button', {
         class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : '') + (n === recIsland ? REC : ''),
-        style: { '--ic': th.color },
+        style: icStyle(n),
         'aria-label': t('tableOf', { n }),
         onclick: () => { window.Sound.tap(); showIsland(n); },
       },
@@ -233,7 +243,6 @@
         h('b', null, conquered + '/10')),
       h('div', { class: 'sea' },
         A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
-        A.img('sailboat', 'deco deco-boat'), A.img('spouting_whale', 'deco deco-whale'), A.img('tropical_fish', 'deco deco-fish'),
         h('div', { class: 'islands' }, islands)),
       mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
   }
@@ -282,7 +291,7 @@
       starsRow(lv.stars || 0),
       lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '));
     });
-    screen(h('div', { class: 'screen screen-island', style: { '--ic': th.color } },
+    screen(h('div', { class: 'screen screen-island', style: icStyle(n) },
       topBar(showMap),
       h('div', { class: 'island-head' },
         h('div', { class: 'big-icon' }, A.theme(n)),
@@ -307,7 +316,7 @@
   function showFinalIntro(n) {
     const p = profile();
     const secs = window.Store.finalTime(p);
-    screen(h('div', { class: 'screen screen-final', style: { '--ic': window.THEMES[n].color } },
+    screen(h('div', { class: 'screen screen-final', style: icStyle(n) },
       topBar(() => showIsland(n)),
       h('div', { class: 'final-hero' },
         window.ART.icon('flag', 'final-flag-big'),
@@ -358,7 +367,7 @@
 
     round.ui = { pipsEl, timerEl, timerBar, visualSlot, opEl, answerEl, solutionEl, feedbackEl };
 
-    screen(h('div', { class: 'screen screen-game' + (review ? ' review-mode' : ''), style: { '--ic': window.THEMES[n].color } },
+    screen(h('div', { class: 'screen screen-game' + (review ? ' review-mode' : ''), style: icStyle(n) },
       h('header', { class: 'game-top' },
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { round.done = true; review ? showMap() : showIsland(n); } }, '✖'),
         pipsEl,
@@ -562,7 +571,7 @@
       mascot('turtle', t('turtleCalm')),
     ];
 
-    screen(h('div', { class: 'screen screen-result', style: { '--ic': th.color } },
+    screen(h('div', { class: 'screen screen-result', style: icStyle(r.n) },
       h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n), r.level > 1 ? levelIcon(r.level, r.n, 'head-lvl') : null, h('span', { class: 'head-name lbl' }, t('level' + r.level))),
       body,
       h('div', { class: 'actions' }, actions)));
@@ -595,7 +604,7 @@
     const items = ks.map((k) => h('button', { class: 'review-item', onclick: () => window.Voice.say(n + ' ' + t('times') + ' ' + k + ', ' + n * k) },
       drawVisual(n, k, { static: true, mini: true }),
       h('div', { class: 'review-op' }, n + ' × ' + k + ' = ', h('b', null, n * k))));
-    screen(h('div', { class: 'screen screen-review', style: { '--ic': window.THEMES[n].color } },
+    screen(h('div', { class: 'screen screen-review', style: icStyle(n) },
       topBar(() => showIsland(n)),
       h('h2', { class: 'review-title' }, t('reviewErrors')),
       mascot('turtle', t('turtleReview')),
@@ -609,7 +618,7 @@
 
   function showReviewResult(r, errors, medals) {
     const done = errors.length === 0;
-    screen(h('div', { class: 'screen screen-result', style: { '--ic': window.THEMES[r.n].color } },
+    screen(h('div', { class: 'screen screen-result', style: icStyle(r.n) },
       h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n)),
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
@@ -679,7 +688,7 @@
 
   function cardEl(n, got, cls) {
     const th = window.THEMES[n];
-    return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: { '--ic': th.color } },
+    return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: icStyle(n) },
       h('div', { class: 'card-icon' }, got ? A.theme(n) : '?'),
       h('div', { class: 'card-num' }, '×' + n),
       h('div', { class: 'card-label' }, got ? th.label : ''));

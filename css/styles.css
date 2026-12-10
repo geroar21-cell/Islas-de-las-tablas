@@ -142,7 +142,7 @@ input { font-family: inherit; }
 .island-head { display: flex; flex-direction: column; align-items: center; }
 .big-icon { font-size: 92px; line-height: 1.05; animation: bob 3s ease-in-out infinite; }
 .big-icon.sm { font-size: 44px; animation: none; }
-.island-title { font-size: 54px; font-weight: 900; color: var(--ic); line-height: 1; text-shadow: 0 3px 0 rgba(0,0,0,.08); }
+.island-title { font-size: 54px; font-weight: 900; color: var(--ic-ink, var(--ic)); line-height: 1; text-shadow: 0 3px 0 rgba(0,0,0,.08); }
 .island-sub { font-weight: 800; color: var(--ink-soft); font-size: 20px; }
 .levels { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 18px; width: 100%; justify-content: center; }
 .level-card {
@@ -227,7 +227,7 @@ input { font-family: inherit; }
 
 /* ---------- resultados ---------- */
 .screen-result { justify-content: center; }
-.result-head { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 900; color: var(--ic); }
+.result-head { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 900; color: var(--ic-ink, var(--ic)); }
 .result-stars { display: flex; gap: 10px; font-size: clamp(70px, 16vw, 110px); line-height: 1; }
 .rstar { color: #dfe7ec; animation: popin .5s both; }
 .rstar.on { color: #ffc93c; text-shadow: 0 5px 0 #e9a400; }
@@ -279,7 +279,7 @@ input { font-family: inherit; }
 }
 .card.locked { background: #eef2f4; border: 4px dashed #c7d3da; box-shadow: none; }
 .card-icon { font-size: 46px; }
-.card-num { font-weight: 900; font-size: 24px; color: var(--ic); }
+.card-num { font-weight: 900; font-size: 24px; color: var(--ic-ink, var(--ic)); }
 .card.locked .card-num { color: #a9b6be; }
 .card-label { font-size: 13px; font-weight: 800; color: var(--ink-soft); text-align: center; }
 .card.big { width: 200px; }
@@ -455,7 +455,7 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
 .final-hero { display: flex; flex-direction: column; align-items: center; }
 .final-flag-big { width: 120px; height: 120px; animation: wave 2s ease-in-out infinite; transform-origin: 20% 90%; }
 .final-title { font-size: clamp(40px, 9vw, 64px); font-weight: 900; color: #d62839; line-height: 1.05; }
-.final-table { font-size: 44px; font-weight: 900; color: var(--ic); }
+.final-table { font-size: 44px; font-weight: 900; color: var(--ic-ink, var(--ic)); }
 .final-info { color: var(--ink-soft); font-weight: 800; font-size: 19px; }
 .watch-time { display: flex; align-items: center; gap: 16px; background: #fff; border: 4px solid #e63946; border-radius: 26px; padding: 12px 26px; box-shadow: var(--shadow); }
 .watch-clock { width: 72px; height: 72px; animation: tick 1s steps(2) infinite; }
@@ -588,3 +588,39 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
 .deco-boat { bottom: 8px; left: 3%; }
 .deco-whale { bottom: 6px; right: 3%; }
 .head-name { font-size: 24px; color: var(--ink); }
+
+/* ===== v4: colores de las regletas Cuisenaire y mapa sereno ===== */
+/* Olas: se desplazan muy despacio */
+.sea { animation: waves 90s linear infinite; }
+@keyframes waves { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, 480px 0, 0 0; } }
+.deco-sun { animation-duration: 120s; }
+.deco-cloud1 { animation-duration: 60s; }
+.deco-cloud2 { animation-duration: 80s; }
+
+/* Marco de color de cada isla */
+.island-shape::before {
+  content: ''; position: absolute; inset: 2%; bottom: 2%; left: 2%; right: 2%; height: auto; border-radius: 50%;
+  background: color-mix(in srgb, var(--ic) 14%, #ffffff30);
+  border: 6px solid var(--ic);
+  box-shadow: 0 0 0 3px #ffffffcc, 0 6px 14px rgba(0, 50, 80, .25);
+}
+.island-badge { box-shadow: 0 4px 0 rgba(0,0,0,.12), 0 0 0 5px var(--ic), 0 0 0 8px #fff; }
+
+/* Número de la tabla con forma de regleta */
+.island-num {
+  background: var(--ic); color: var(--ic-on, #fff); text-shadow: none;
+  font-size: 30px; min-width: 84px; height: 46px; line-height: 40px; text-align: center;
+  border-radius: 10px; padding: 0 14px; margin-top: -14px;
+  border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18), inset 0 -5px 0 rgba(0,0,0,.12), inset 0 4px 0 rgba(255,255,255,.25);
+}
+/* Isla recomendada: anillo blanco brillante que respira */
+.island.rec .island-shape::after { border: 6px dashed #fff; box-shadow: 0 0 18px 4px #ffffffaa; inset: -8%; }
+.island-img { inset: 10%; width: 80%; height: 80%; }
+
+/* El color de la tabla también en las pantallas de juego */
+.screen-island .island-title, .screen-final .final-table {
+  display: inline-block; background: var(--ic); color: var(--ic-on, #fff); padding: 2px 22px 6px; border-radius: 14px;
+  border: 3px solid #fff; box-shadow: 0 4px 0 rgba(0,0,0,.15);
+}
+.level-card { border-top: 8px solid var(--ic); }
+.level-card.rec { border-color: var(--coral); border-top-color: var(--ic); }
