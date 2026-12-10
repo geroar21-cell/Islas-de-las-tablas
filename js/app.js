@@ -3,6 +3,8 @@
   const app = document.getElementById('app');
   const overlay = document.getElementById('overlay');
 
+  const A = window.ART;
+
   /* ---------- utilidades ---------- */
   function h(tag, props, ...children) {
     const el = document.createElement(tag);
@@ -140,14 +142,14 @@
     const list = h('div', { class: 'profiles' },
       d.profiles.map((p) => h('button', { class: 'profile-btn', onclick: () => {
         window.Sound.unlock(); window.Sound.tap(); window.Store.select(p.id); showMap();
-      } }, h('span', { class: 'avatar' }, p.avatar), h('span', { class: 'pname' }, p.name), islandsBadge(p))),
+      } }, h('span', { class: 'avatar' }, A.avatar(p.avatar)), h('span', { class: 'pname' }, p.name), islandsBadge(p))),
       h('button', { class: 'profile-btn new', onclick: showNewProfile },
-        h('span', { class: 'avatar' }, '➕'), h('span', { class: 'pname' }, t('newPlayer'))));
+        h('span', { class: 'avatar plus' }, '+'), h('span', { class: 'pname' }, t('newPlayer'))));
     screen(h('div', { class: 'screen screen-profiles' },
-      h('h1', { class: 'logo' }, h('span', { class: 'logo-icon' }, '🏝️'), t('gameName')),
+      h('h1', { class: 'logo' }, A.img('desert_island', 'logo-icon'), t('gameName')),
       mascot('parrot', t('who')),
       list,
-      h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, '🔒')));
+      h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, A.img('locked'))));
   }
   function applySettingsFor(p) {
     document.body.classList.toggle('dyslexia', !!(p && p.settings.dyslexia));
@@ -156,7 +158,7 @@
   }
   function islandsBadge(p) {
     const c = range(1, 10).filter((n) => p.progress[n].conquered).length;
-    return h('span', { class: 'pbadge' }, '🏝️ ' + c + '/10');
+    return h('span', { class: 'pbadge' }, A.img('desert_island', 'tiny'), c + '/10');
   }
 
   function showNewProfile() {
@@ -166,7 +168,7 @@
     function paint() {
       grid.replaceChildren(...window.AVATARS.map((a) => h('button', {
         class: 'avatar-opt' + (a === avatar ? ' sel' : ''), onclick: () => { avatar = a; window.Sound.tap(); paint(); },
-      }, a)));
+      }, A.avatar(a))));
     }
     paint();
     const create = () => {
@@ -191,13 +193,13 @@
   function topBar(backFn) {
     const p = profile();
     return h('header', { class: 'topbar' },
-      backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, '⬅') :
+      backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, A.img('left_arrow')) :
         h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
-          h('span', { class: 'avatar-sm' }, p.avatar), h('span', { class: 'who-name' }, p.name)),
+          h('span', { class: 'avatar-sm' }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
-      h('button', { class: 'icon-btn', title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, '🏅'),
-      h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, '🃏'),
-      h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, '⚙️'));
+      h('button', { class: 'icon-btn', title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
+      h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, A.img('flower_playing_cards')),
+      h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, A.img('gear')));
   }
 
   function showMap() {
@@ -217,24 +219,28 @@
         onclick: () => { window.Sound.tap(); showIsland(n); },
       },
       h('div', { class: 'island-shape' },
-        window.ART.obj(n, 'island-icon'),
-        pr.conquered ? window.ART.icon('flag', 'flag') : null),
+        A.img('desert_island', 'island-img'),
+        h('span', { class: 'island-badge' }, A.theme(n)),
+        pr.conquered ? A.icon('flag', 'flag') : null),
       h('div', { class: 'island-num' }, '×' + n),
       h('div', { class: 'pips' }, pips));
     });
     screen(h('div', { class: 'screen screen-map' },
       topBar(),
       h('div', { class: 'map-progress' },
-        h('span', null, '🏝️'),
+        A.img('desert_island', 'mp-icon'),
         h('div', { class: 'bar' }, h('div', { class: 'bar-fill', style: { width: conquered * 10 + '%' } })),
         h('b', null, conquered + '/10')),
-      h('div', { class: 'sea' }, h('div', { class: 'islands' }, islands)),
+      h('div', { class: 'sea' },
+        A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
+        A.img('sailboat', 'deco deco-boat'), A.img('spouting_whale', 'deco deco-whale'), A.img('tropical_fish', 'deco deco-fish'),
+        h('div', { class: 'islands' }, islands)),
       mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
   }
 
   /* ---------- isla ---------- */
   function levelIcon(l, n, cls) {
-    if (l === 1) return window.ART.obj(n, cls);
+    if (l === 1) return A.theme(n, cls);
     return window.ART.icon(l === 2 ? 'steps' : 'flag', cls);
   }
   function recommendedIsland(p) {
@@ -247,7 +253,7 @@
     if (l === 3) showFinalIntro(n); else startRound(n, l);
   }
   function starsRow(n, max) {
-    return h('div', { class: 'stars' }, [1, 2, 3].map((i) => h('span', { class: 'star' + (i <= n ? ' on' : '') }, '★')));
+    return h('div', { class: 'stars' }, [1, 2, 3].map((i) => h('span', { class: 'star' + (i <= n ? ' on' : '') }, A.img('star'))));
   }
   function recommendedLevel(pr) {
     for (const l of [1, 2, 3]) if (!pr.levels[l].passed) return l;
@@ -279,7 +285,7 @@
     screen(h('div', { class: 'screen screen-island', style: { '--ic': th.color } },
       topBar(showMap),
       h('div', { class: 'island-head' },
-        h('div', { class: 'big-icon' }, window.ART.obj(n)),
+        h('div', { class: 'big-icon' }, A.theme(n)),
         h('div', { class: 'island-title' }, '×' + n),
         h('div', { class: 'island-sub' }, th.label)),
       h('div', { class: 'levels' }, cards),
@@ -357,7 +363,7 @@
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { round.done = true; review ? showMap() : showIsland(n); } }, '✖'),
         pipsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
-        h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, p.settings.sound ? '🔊' : '🔇')),
+        h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
       review ? mascot('turtle', null, { small: true }) : null,
       visualSlot,
       h('div', { class: 'question' }, opEl, h('span', { class: 'eq' }, '='), answerEl, solutionEl),
@@ -379,7 +385,7 @@
     p.settings.sound = !p.settings.sound;
     window.Store.save();
     if (!p.settings.sound) window.Voice.stop();
-    e.currentTarget.textContent = p.settings.sound ? '🔊' : '🔇';
+    e.currentTarget.replaceChildren(A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'));
   }
 
   function tickTimer() {
@@ -530,10 +536,10 @@
     const actions = [];
     if (!perfect) {
       actions.push(h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
-        h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))));
+        A.turtle('bi'), h('span', null, t('reviewErrors'))));
     }
     actions.push(h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => playLevel(r.n, r.level) },
-      h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))));
+      A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))));
     if (perfect && r.level < 3) {
       actions.push(h('button', { class: 'btn primary' + REC, onclick: () => playLevel(r.n, r.level + 1) },
         levelIcon(r.level + 1, r.n, 'bi'), h('span', { class: 'lbl' }, t('level' + (r.level + 1)))));
@@ -543,21 +549,21 @@
       window.ART.icon('map', 'bi'), finalDone ? h('span', { class: 'lbl' }, t('map')) : null));
 
     const body = perfect ? [
-      h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, '★'))),
-      h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, '⏱️ ' + fmtTime(timeMs))),
+      h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, A.img('star')))),
+      h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
       mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + okCount),
         h('span', { class: 'chip bad' }, '✖ ' + errors.length),
-        h('span', { class: 'chip' }, '⏱️ ' + fmtTime(timeMs))),
+        h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
       h('div', { class: 'error-ops' }, errors.map((k) => h('span', { class: 'err-op' }, r.n + '×' + k))),
       mascot('turtle', t('turtleCalm')),
     ];
 
     screen(h('div', { class: 'screen screen-result', style: { '--ic': th.color } },
-      h('div', { class: 'result-head' }, window.ART.obj(r.n, 'head-obj'), h('span', null, '×' + r.n), levelIcon(r.level, r.n, 'head-lvl')),
+      h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n), r.level > 1 ? levelIcon(r.level, r.n, 'head-lvl') : null, h('span', { class: 'head-name lbl' }, t('level' + r.level))),
       body,
       h('div', { class: 'actions' }, actions)));
 
@@ -574,9 +580,9 @@
     window.Sound.fanfare();
     confetti();
     openOverlay([
-      h('div', { class: 'celebrate-title' }, t('conquered')),
+      h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('conquered')),
       cardEl(n, true, 'big'),
-      h('div', { class: 'celebrate-sub' }, '🃏 ' + t('newCard')),
+      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t('newCard')),
       h('button', { class: 'btn primary big-map' + REC, 'aria-label': t('map'), onclick: () => { closeOverlay(); showMap(); showMedalToasts(medals); } },
         window.ART.icon('map', 'bi'), h('span', null, t('map'))),
     ], 'celebrate');
@@ -596,22 +602,22 @@
       h('div', { class: 'review-list' }, items),
       h('div', { class: 'actions' },
         h('button', { class: 'btn primary' + REC, onclick: () => startRound(n, level, { review: true, ops: ks }) },
-          h('span', { class: 'bi' }, '✏️'), h('span', null, t('practice'))),
+          A.img('pencil', 'bi'), h('span', null, t('practice'))),
         h('button', { class: 'btn', onclick: () => playLevel(n, level) },
-          h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))))));
+          A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))))));
   }
 
   function showReviewResult(r, errors, medals) {
     const done = errors.length === 0;
     screen(h('div', { class: 'screen screen-result', style: { '--ic': window.THEMES[r.n].color } },
-      h('div', { class: 'result-head' }, window.ART.obj(r.n, 'head-obj'), h('span', null, '×' + r.n)),
+      h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n)),
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
       mascot('turtle', done ? t('turtleReviewDone') : t('turtleCalm')),
       h('div', { class: 'actions' },
         !done ? h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
-          h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))) : null,
+          A.turtle('bi'), h('span', null, t('reviewErrors'))) : null,
         h('button', { class: 'btn primary' + (done ? REC : ''), onclick: () => playLevel(r.n, r.level) },
           levelIcon(r.level, r.n, 'bi'), h('span', { class: 'lbl' }, t('level' + r.level))),
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: () => showIsland(r.n) }, window.ART.icon('map', 'bi')))));
@@ -621,16 +627,16 @@
 
   /* ---------- medallas ---------- */
   const MEDALS = [
-    { id: 'first', icon: '🏝️', test: (p) => conqueredCount(p) >= 1 },
-    { id: 'five', icon: '🌟', test: (p) => conqueredCount(p) >= 5 },
-    { id: 'all', icon: '👑', test: (p) => conqueredCount(p) >= 10 },
-    { id: 'perfect', icon: '💯', test: (p) => (p.perfectRounds || 0) >= 1 },
-    { id: 'streak10', icon: '🔥', test: (p) => (p.stats.bestStreak || 0) >= 10 },
-    { id: 'streak30', icon: '☄️', test: (p) => (p.stats.bestStreak || 0) >= 30 },
-    { id: 'fast', icon: '🚀', test: (p) => range(1, 10).some((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].stars === 3)) },
-    { id: 'review', icon: '🐢', test: (p) => !!p.reviewed },
-    { id: 'explorer', icon: '🗺️', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
-    { id: 'triple', icon: '🏆', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
+    { id: 'first', icon: 'desert_island', test: (p) => conqueredCount(p) >= 1 },
+    { id: 'five', icon: 'glowing_star', test: (p) => conqueredCount(p) >= 5 },
+    { id: 'all', icon: 'crown', test: (p) => conqueredCount(p) >= 10 },
+    { id: 'perfect', icon: 'hundred_points', test: (p) => (p.perfectRounds || 0) >= 1 },
+    { id: 'streak10', icon: 'fire', test: (p) => (p.stats.bestStreak || 0) >= 10 },
+    { id: 'streak30', icon: 'comet', test: (p) => (p.stats.bestStreak || 0) >= 30 },
+    { id: 'fast', icon: 'rocket', test: (p) => range(1, 10).some((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].stars === 3)) },
+    { id: 'review', icon: 'turtle', test: (p) => !!p.reviewed },
+    { id: 'explorer', icon: 'world_map', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
+    { id: 'triple', icon: 'trophy', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
   ];
   window.MEDALS = MEDALS;
   function conqueredCount(p) { return range(1, 10).filter((n) => p.progress[n].conquered).length; }
@@ -645,16 +651,16 @@
   }
   function showMedalToasts(list) {
     (list || []).forEach((m, i) => setTimeout(() => {
-      toast(m.icon, t('newMedal'), t('m_' + m.id));
+      toast(A.img(m.icon), t('newMedal'), t('m_' + m.id));
       window.Sound.win();
     }, 600 + i * 1800));
   }
   function showMedals() {
     const p = profile();
     openOverlay([
-      h('div', { class: 'modal-title' }, '🏅 ' + t('medals')),
+      h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals')),
       h('div', { class: 'medal-grid' }, MEDALS.map((m) => h('div', { class: 'medal' + (p.medals[m.id] ? ' got' : '') },
-        h('div', { class: 'medal-icon' }, m.icon),
+        h('div', { class: 'medal-icon' }, A.img(m.icon)),
         h('div', { class: 'medal-name' }, t('m_' + m.id)),
         h('div', { class: 'medal-desc' }, t('m_desc_' + m.id))))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
@@ -665,7 +671,7 @@
   function showAlbum() {
     const p = profile();
     openOverlay([
-      h('div', { class: 'modal-title' }, '🃏 ' + t('album')),
+      h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album' }, range(1, 10).map((n) => cardEl(n, !!p.cards[n]))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
@@ -674,7 +680,7 @@
   function cardEl(n, got, cls) {
     const th = window.THEMES[n];
     return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: { '--ic': th.color } },
-      h('div', { class: 'card-icon' }, got ? window.ART.obj(n) : '?'),
+      h('div', { class: 'card-icon' }, got ? A.theme(n) : '?'),
       h('div', { class: 'card-num' }, '×' + n),
       h('div', { class: 'card-label' }, got ? th.label : ''));
   }
@@ -683,7 +689,7 @@
   function showSettings() {
     const p = profile();
     const opts = [
-      ['sound', '🔊'], ['voice', '🗣️'], ['dyslexia', '🔤'], ['calm', '🌊'], ['easy', '👁️'],
+      ['sound', 'speaker_high_volume'], ['voice', 'speaking_head'], ['dyslexia', 'open_book'], ['calm', 'water_wave'], ['easy', 'eyes'],
     ];
     const list = h('div', { class: 'settings' }, opts.map(([key, icon]) => {
       const btn = h('button', { class: 'toggle' + (p.settings[key] ? ' on' : ''), onclick: () => {
@@ -692,14 +698,14 @@
         btn.classList.toggle('on', p.settings[key]);
         applySettings();
         window.Sound.tap();
-      } }, h('span', { class: 'ticon' }, icon), h('span', { class: 'tname' }, t(key)), h('span', { class: 'switch' }));
+      } }, h('span', { class: 'ticon' }, A.img(icon)), h('span', { class: 'tname' }, t(key)), h('span', { class: 'switch' }));
       return btn;
     }));
     openOverlay([
-      h('div', { class: 'modal-title' }, '⚙️ ' + t('settings')),
+      h('div', { class: 'modal-title' }, A.img('gear', 'title-icon'), t('settings')),
       list,
       h('div', { class: 'row' },
-        h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi' }, '👥'), h('span', null, t('changePlayer'))),
+        h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), h('span', null, t('changePlayer'))),
         h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),
     ]);
   }

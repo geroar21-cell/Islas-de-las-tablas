@@ -18,9 +18,9 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 - Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
 - Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
 
-### Objeto de cada tabla (dibujos propios en `js/art.js`)
+### Objeto de cada tabla
 
-En cada objeto se cuenta exactamente el número de la tabla:
+En cada objeto se cuenta exactamente el número de la tabla. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, cerezas, trébol, mano) y dibujos propios (`js/art.js`) en el resto:
 ×1 coco · ×2 cerezas · ×3 hojas de trébol · ×4 ruedas de coche · ×5 dedos · ×6 patas de hormiga · ×7 colores del arcoíris · ×8 brazos de pulpo · ×9 uvas · ×10 bolos.
 
 La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y vuelve).
@@ -66,4 +66,10 @@ js/sound.js     sonidos sintetizados y voz
 js/app.js       pantallas y lógica del juego
 js/teacher.js   panel docente
 fonts/          Nunito y OpenDyslexic (licencia SIL OFL)
+img/            imágenes 3D (Microsoft Fluent Emoji, licencia MIT)
 ```
+
+## Créditos
+
+- Imágenes 3D: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), licencia MIT (`img/LICENSE-FluentEmoji.txt`).
+- Tipografías: Nunito y OpenDyslexic, licencia SIL Open Font License (`fonts/`).
