@@ -12,7 +12,7 @@ window.THEMES = {
   7:  { name: 'arcoíris', label: '7 colores',  color: '#26282b', ink: '#26282b', on: '#fff' },
   8:  { name: 'pulpo',    label: '8 brazos',   color: '#8b5a2b', ink: '#8b5a2b', on: '#fff' },
   9:  { name: 'uvas',     label: '9 uvas',     color: '#1e63d6', ink: '#1e63d6', on: '#fff' },
-  10: { name: 'bolos',    label: '10 bolos',   color: '#f57c00', ink: '#e06f00', on: '#fff' },
+  10: { name: 'monedas',  label: '10 monedas',   color: '#f57c00', ink: '#e06f00', on: '#fff' },
 };
 
 /* Avatares para los perfiles */

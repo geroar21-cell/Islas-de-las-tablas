@@ -624,3 +624,17 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
 }
 .level-card { border-top: 8px solid var(--ic); }
 .level-card.rec { border-color: var(--coral); border-top-color: var(--ic); }
+
+/* ===== v5: islas características y sin marco circular ===== */
+.island-shape::before { content: none; }
+.island.rec .island-shape::after { inset: 4% -2% 8%; border-radius: 50%; }
+.island-art { position: absolute; inset: 0; display: block; filter: drop-shadow(0 6px 4px rgba(0, 60, 90, .22)); }
+.island-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.island-art .piece { position: absolute; transform: translateX(-50%); }
+.island-art .piece img { object-position: bottom; }
+.island-art .stone img { filter: saturate(.6) brightness(.95); }
+.island-art .statue img { filter: grayscale(1) sepia(.25) brightness(1.08) contrast(1.05); }
+.island-art .flipx img { transform: scaleX(-1); }
+.island:not(.visited):not(.conquered) .island-art { filter: saturate(.8) drop-shadow(0 6px 4px rgba(0, 60, 90, .22)); }
+.flag.img3d { top: 0; right: 0; width: 34%; height: 34%; }
+

@@ -229,8 +229,7 @@
         onclick: () => { window.Sound.tap(); showIsland(n); },
       },
       h('div', { class: 'island-shape' },
-        A.img('desert_island', 'island-img'),
-        h('span', { class: 'island-badge' }, A.theme(n)),
+        A.island(n),
         pr.conquered ? A.icon('flag', 'flag') : null),
       h('div', { class: 'island-num' }, '×' + n),
       h('div', { class: 'pips' }, pips));

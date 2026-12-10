@@ -1,6 +1,6 @@
 /* Dibujos propios en SVG: objetos de cada tabla, mascotas e iconos.
    En cada objeto, lo que se cuenta (cocos, cerezas, hojas, ruedas, dedos, patas,
-   colores, brazos, uvas, bolos) es exactamente el número de la tabla. */
+   colores, brazos, uvas, monedas) es exactamente el número de la tabla. */
 (function () {
   const svg = (vb, body, cls) =>
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + (cls || '') + '" aria-hidden="true" focusable="false">' + body + '</svg>';
@@ -72,10 +72,8 @@
       '<path d="M53 13 Q70 2 84 12 Q68 22 53 13Z" fill="#6cbf4a"/>' +
       [[23, 36], [41, 36], [59, 36], [77, 36], [32, 54], [50, 54], [68, 54], [41, 72], [59, 72]].map(([x, y]) =>
         '<circle cx="' + x + '" cy="' + y + '" r="8.6" fill="#7b3fa0"/><circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="2.4" fill="#c4a0de"/>').join(''),
-    10: // 10 bolos
-      [[17, 18], [39, 18], [61, 18], [83, 18], [28, 41], [50, 41], [72, 41], [39, 64], [61, 64], [50, 87]].map(([x, y]) =>
-        '<g transform="translate(' + x + ' ' + y + ') scale(1.2)"><path d="' + pin + '" fill="#fff" stroke="#8796a3" stroke-width="1"/>' +
-        '<rect x="-2.6" y="-4.6" width="5.2" height="1.8" fill="#e53935"/></g>').join(''),
+    10: // 10 monedas en una caja (5 + 5)
+      '<rect x="4" y="24" width="92" height="54" rx="9" fill="#8b5a2b"/><rect x="4" y="24" width="92" height="50" rx="9" fill="#b7793f"/><rect x="9" y="29" width="82" height="40" rx="6" fill="#6d4320"/><circle cx="17.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="39" r="7" fill="#ffc928"/><circle cx="17.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="39" r="7" fill="#ffc928"/><circle cx="33.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="39" r="7" fill="#ffc928"/><circle cx="50.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="39" r="7" fill="#ffc928"/><circle cx="66.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="39" r="7" fill="#ffc928"/><circle cx="83.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="17.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="58" r="7" fill="#ffc928"/><circle cx="17.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="58" r="7" fill="#ffc928"/><circle cx="33.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="58" r="7" fill="#ffc928"/><circle cx="50.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="58" r="7" fill="#ffc928"/><circle cx="66.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="58" r="7" fill="#ffc928"/><circle cx="83.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/>',
   };
 
   function el(markup, cls) {
@@ -87,7 +85,7 @@
 
   /* ---------- imágenes 3D (Microsoft Fluent Emoji, licencia MIT; ver img/) ---------- */
   const THEME_IMG = { 1: 'coconut', 2: 'cherries', 3: 'shamrock', 4: 'automobile', 5: 'raised_hand',
-    6: 'ant', 7: 'rainbow', 8: 'octopus', 9: 'grapes', 10: 'bowling' };
+    6: 'ant', 7: 'rainbow', 8: 'octopus', 9: 'grapes', 10: 'money_bag' };
   // Tablas en las que la imagen 3D muestra exactamente el número a contar.
   const COUNT_3D = { 1: true, 2: true, 3: true, 5: true };
   const ICON_IMG = { flag: 'triangular_flag', steps: 'footprints', map: 'world_map', clock: 'stopwatch' };
@@ -107,7 +105,43 @@
     return span;
   }
 
+  /* ---------- islas: base de arena + piezas 3D características ----------
+     Cada pieza: [imagen, x (centro, %), base (desde abajo, %), ancho (%), clases extra] */
+  const ISLANDS = {
+    1: [['palm_tree', 46, 26, 62], ['coconut', 70, 24, 18], ['coconut', 82, 26, 14]],
+    2: [['deciduous_tree', 50, 26, 62], ['cherries', 38, 50, 20], ['cherries', 62, 56, 18], ['cherries', 72, 26, 16]],
+    3: [['herb', 26, 25, 30], ['shamrock', 50, 26, 34], ['shamrock', 74, 24, 26], ['seedling', 64, 26, 18]],
+    4: [['sport_utility_vehicle', 50, 23, 72]],
+    5: [['rock', 50, 24, 46, 'stone'], ['raised_hand', 50, 52, 42, 'statue']],
+    6: [['mountain', 50, 25, 74], ['ant', 30, 25, 15], ['ant', 50, 47, 12, 'flipx'], ['ant', 68, 34, 13]],
+    7: [['rainbow', 52, 26, 78], ['herb', 22, 25, 18]],
+    8: [['rock', 32, 24, 34], ['octopus', 58, 22, 50], ['coral', 84, 24, 20]],
+    9: [['wood', 50, 25, 34], ['leafy_green', 36, 56, 34], ['leafy_green', 64, 58, 32], ['grapes', 34, 40, 24], ['grapes', 66, 42, 22]],
+    10: [['pirate_flag', 70, 34, 30, 'pole'], ['money_bag', 40, 25, 36], ['gem_stone', 62, 24, 20], ['coin', 22, 25, 16], ['coin', 78, 24, 13]],
+  };
+  const ISLAND_BASE = svg('0 0 100 100',
+    '<ellipse cx="50" cy="79" rx="47" ry="15" fill="#ffffff" opacity=".35"/>' +
+    '<ellipse cx="50" cy="76" rx="42" ry="13" fill="#e2bd78"/>' +
+    '<ellipse cx="50" cy="73" rx="40" ry="11.5" fill="#f7e0a8"/>' +
+    '<ellipse cx="40" cy="70" rx="15" ry="3.2" fill="#fff6d8" opacity=".8"/>', 'island-base');
+
+  function island(n) {
+    const wrap = document.createElement('span');
+    wrap.className = 'island-art';
+    wrap.innerHTML = ISLAND_BASE;
+    ISLANDS[n].forEach(([name, x, b, w, extra]) => {
+      const piece = img(name, 'piece ' + (extra || ''));
+      piece.style.left = x + '%';
+      piece.style.bottom = b + '%';
+      piece.style.width = w + '%';
+      piece.style.height = w + '%';
+      wrap.appendChild(piece);
+    });
+    return wrap;
+  }
+
   window.ART = {
+    island,
     img,
     // Dibujo para contar: siempre con el número exacto de partes.
     obj: (n, cls) => (COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
