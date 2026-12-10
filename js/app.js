@@ -1,0 +1,684 @@
+/* Islas de las Tablas: lógica principal */
+(function () {
+  const app = document.getElementById('app');
+  const overlay = document.getElementById('overlay');
+
+  /* ---------- utilidades ---------- */
+  function h(tag, props, ...children) {
+    const el = document.createElement(tag);
+    if (props) {
+      for (const k in props) {
+        const v = props[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === 'class') el.className = v;
+        else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+        else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? '' : v);
+      }
+    }
+    children.flat(Infinity).forEach((c) => {
+      if (c === null || c === undefined || c === false) return;
+      el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  const shuffle = (a) => {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [b[i], b[j]] = [b[j], b[i]];
+    }
+    return b;
+  };
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const fmtTime = (ms) => {
+    const s = Math.floor(ms / 1000);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+  const profile = () => window.Store.current();
+
+  let cleanupFns = [];
+  let keyHandler = null;
+  function cleanup() {
+    cleanupFns.forEach((f) => f());
+    cleanupFns = [];
+    keyHandler = null;
+    window.Voice.stop();
+  }
+  document.addEventListener('keydown', (e) => { if (keyHandler) keyHandler(e); });
+
+  function screen(...children) {
+    cleanup();
+    closeOverlay();
+    app.replaceChildren(...children);
+    app.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function applySettings() {
+    const p = profile();
+    const s = p ? p.settings : {};
+    document.body.classList.toggle('dyslexia', !!s.dyslexia);
+    document.body.classList.toggle('calm', !!s.calm);
+    document.body.classList.toggle('easy', !!s.easy);
+  }
+  const isCalm = () => document.body.classList.contains('calm');
+
+  /* ---------- mascotas ---------- */
+  function mascot(kind, text, opts) {
+    const icon = kind === 'turtle' ? '🐢' : '🦜';
+    const el = h('div', { class: 'mascot mascot-' + kind + (opts && opts.small ? ' small' : '') },
+      h('div', { class: 'mascot-icon', 'aria-hidden': 'true' }, icon),
+      text ? h('div', { class: 'bubble' }, text) : null);
+    el.addEventListener('click', () => text && window.Voice.say(text));
+    const p = profile();
+    if (text && p && p.settings.easy && !(opts && opts.silent)) setTimeout(() => window.Voice.say(text), 250);
+    return el;
+  }
+
+  /* ---------- superposiciones ---------- */
+  function openOverlay(content, cls) {
+    overlay.replaceChildren(h('div', { class: 'modal ' + (cls || '') }, content));
+    overlay.classList.add('open');
+  }
+  function closeOverlay() {
+    overlay.classList.remove('open');
+    overlay.replaceChildren();
+  }
+  overlay.addEventListener('click', (e) => { if (e.target === overlay && !overlay.dataset.locked) closeOverlay(); });
+
+  function toast(icon, title, sub) {
+    const el = h('div', { class: 'toast' }, h('div', { class: 'toast-icon' }, icon),
+      h('div', null, h('div', { class: 'toast-title' }, title), sub ? h('div', { class: 'toast-sub' }, sub) : null));
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add('show'), 30);
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 500); }, 3200);
+  }
+
+  function confetti() {
+    if (isCalm()) return;
+    const colors = ['#ff6b6b', '#ffd93d', '#6bcB77', '#4d96ff', '#c77dff', '#ff9f43'];
+    const box = h('div', { class: 'confetti' });
+    for (let i = 0; i < 90; i++) {
+      box.appendChild(h('i', { style: {
+        left: Math.random() * 100 + '%',
+        background: colors[i % colors.length],
+        animationDelay: Math.random() * 0.8 + 's',
+        animationDuration: 2 + Math.random() * 1.5 + 's',
+        transform: 'rotate(' + Math.random() * 360 + 'deg)',
+      } }));
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 4000);
+  }
+
+  /* ---------- dibujo de apoyo ---------- */
+  function unitCols(n) { return { 6: 3, 7: 4, 8: 4, 9: 3, 10: 5 }[n] || n; }
+  function drawVisual(n, k, opts) {
+    const th = window.THEMES[n];
+    const total = n * k;
+    const size = total > 60 ? 's' : total > 24 ? 'm' : 'l';
+    const wrap = h('div', { class: 'visual size-' + size + (opts && opts.mini ? ' mini' : ''), 'aria-hidden': 'true' });
+    const animate = !(opts && opts.static) && !isCalm();
+    for (let g = 0; g < k; g++) {
+      const units = h('div', { class: 'units', style: { gridTemplateColumns: 'repeat(' + unitCols(n) + ', auto)' } });
+      for (let u = 0; u < n; u++) {
+        if (th.unit) units.appendChild(h('span', { class: 'unit' }, th.unit));
+        else units.appendChild(h('span', { class: 'unit dot', style: { background: th.dots ? th.dots[u % th.dots.length] : th.dot } }));
+      }
+      const group = h('div', { class: 'group' + (animate ? ' hidden' : '') }, h('div', { class: 'group-icon' }, th.icon), units);
+      wrap.appendChild(group);
+      if (animate) {
+        const id = setTimeout(() => group.classList.remove('hidden'), 120 + g * 260);
+        cleanupFns.push(() => clearTimeout(id));
+      }
+    }
+    return wrap;
+  }
+
+  /* ---------- perfiles ---------- */
+  function showProfiles() {
+    const d = window.Store.data;
+    applySettingsFor(null);
+    const list = h('div', { class: 'profiles' },
+      d.profiles.map((p) => h('button', { class: 'profile-btn', onclick: () => {
+        window.Sound.unlock(); window.Sound.tap(); window.Store.select(p.id); showMap();
+      } }, h('span', { class: 'avatar' }, p.avatar), h('span', { class: 'pname' }, p.name), islandsBadge(p))),
+      h('button', { class: 'profile-btn new', onclick: showNewProfile },
+        h('span', { class: 'avatar' }, '➕'), h('span', { class: 'pname' }, t('newPlayer'))));
+    screen(h('div', { class: 'screen screen-profiles' },
+      h('h1', { class: 'logo' }, h('span', { class: 'logo-icon' }, '🏝️'), t('gameName')),
+      mascot('parrot', t('who')),
+      list,
+      h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, '🔒')));
+  }
+  function applySettingsFor(p) {
+    document.body.classList.toggle('dyslexia', !!(p && p.settings.dyslexia));
+    document.body.classList.toggle('calm', !!(p && p.settings.calm));
+    document.body.classList.toggle('easy', !!(p && p.settings.easy));
+  }
+  function islandsBadge(p) {
+    const c = range(1, 10).filter((n) => p.progress[n].conquered).length;
+    return h('span', { class: 'pbadge' }, '🏝️ ' + c + '/10');
+  }
+
+  function showNewProfile() {
+    let avatar = window.AVATARS[Math.floor(Math.random() * window.AVATARS.length)];
+    const input = h('input', { class: 'name-input', maxlength: 20, placeholder: t('yourName'), autocomplete: 'off' });
+    const grid = h('div', { class: 'avatar-grid' });
+    function paint() {
+      grid.replaceChildren(...window.AVATARS.map((a) => h('button', {
+        class: 'avatar-opt' + (a === avatar ? ' sel' : ''), onclick: () => { avatar = a; window.Sound.tap(); paint(); },
+      }, a)));
+    }
+    paint();
+    const create = () => {
+      const name = input.value.trim();
+      if (!name) { input.classList.add('shake'); setTimeout(() => input.classList.remove('shake'), 500); input.focus(); return; }
+      window.Sound.unlock();
+      window.Store.newProfile(name, avatar);
+      showMap();
+    };
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
+    openOverlay([
+      h('div', { class: 'modal-title' }, t('chooseAvatar')),
+      grid, input,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn ghost', onclick: closeOverlay }, '✖'),
+        h('button', { class: 'btn primary', onclick: create }, '✔')),
+    ]);
+    setTimeout(() => input.focus(), 50);
+  }
+
+  /* ---------- mapa ---------- */
+  function topBar(backFn) {
+    const p = profile();
+    return h('header', { class: 'topbar' },
+      backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, '⬅') :
+        h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
+          h('span', { class: 'avatar-sm' }, p.avatar), h('span', { class: 'who-name' }, p.name)),
+      h('div', { class: 'spacer' }),
+      h('button', { class: 'icon-btn', title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, '🏅'),
+      h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, '🃏'),
+      h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, '⚙️'));
+  }
+
+  function showMap() {
+    const p = profile();
+    if (!p) return showProfiles();
+    applySettings();
+    const conquered = range(1, 10).filter((n) => p.progress[n].conquered).length;
+    const islands = range(1, 10).map((n) => {
+      const pr = p.progress[n];
+      const th = window.THEMES[n];
+      const pips = [1, 2, 3].map((l) => h('i', { class: 'pip' + (pr.levels[l].passed ? ' on' : '') }));
+      return h('button', {
+        class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : ''),
+        style: { '--ic': th.color },
+        'aria-label': t('tableOf', { n }),
+        onclick: () => { window.Sound.tap(); showIsland(n); },
+      },
+      h('div', { class: 'island-shape' },
+        h('span', { class: 'island-icon' }, th.icon),
+        pr.conquered ? h('span', { class: 'flag' }, '🚩') : null),
+      h('div', { class: 'island-num' }, '×' + n),
+      h('div', { class: 'pips' }, pips));
+    });
+    screen(h('div', { class: 'screen screen-map' },
+      topBar(),
+      h('div', { class: 'map-progress' },
+        h('span', null, '🏝️'),
+        h('div', { class: 'bar' }, h('div', { class: 'bar-fill', style: { width: conquered * 10 + '%' } })),
+        h('b', null, conquered + '/10')),
+      h('div', { class: 'sea' }, h('div', { class: 'islands' }, islands)),
+      mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
+  }
+
+  /* ---------- isla ---------- */
+  const LEVEL_ICONS = { 1: '👀', 2: '🔢', 3: '🔀' };
+  function starsRow(n, max) {
+    return h('div', { class: 'stars' }, [1, 2, 3].map((i) => h('span', { class: 'star' + (i <= n ? ' on' : '') }, '★')));
+  }
+  function recommendedLevel(pr) {
+    for (const l of [1, 2, 3]) if (!pr.levels[l].passed) return l;
+    return null;
+  }
+
+  function showIsland(n) {
+    const p = profile();
+    const pr = p.progress[n];
+    const th = window.THEMES[n];
+    if (!pr.visited) { pr.visited = true; window.Store.save(); checkMedals(); }
+    const rec = recommendedLevel(pr);
+    const cards = [1, 2, 3].map((l) => {
+      const lv = pr.levels[l];
+      const preview = l === 1 ? h('div', { class: 'lvl-preview' }, th.icon, h('small', null, '×3'))
+        : l === 2 ? h('div', { class: 'lvl-preview seq' }, '1·2·3')
+          : h('div', { class: 'lvl-preview' }, '🔀', h('small', null, '⏱️'));
+      return h('button', {
+        class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? ' recommended' : '') + (l === 3 ? ' final' : ''),
+        onclick: () => {
+          window.Sound.tap();
+          if (rec !== null && l > rec) warnSkip(n, l, rec); else startRound(n, l);
+        },
+      },
+      h('div', { class: 'level-num' }, l),
+      preview,
+      h('div', { class: 'level-name' }, t('level' + l)),
+      starsRow(lv.stars || 0),
+      lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '),
+      l === 3 ? h('div', { class: 'final-flag' }, pr.conquered ? '🚩' : '🏝️') : null);
+    });
+    screen(h('div', { class: 'screen screen-island', style: { '--ic': th.color } },
+      topBar(showMap),
+      h('div', { class: 'island-head' },
+        h('div', { class: 'big-icon' }, th.icon),
+        h('div', { class: 'island-title' }, '×' + n),
+        h('div', { class: 'island-sub' }, th.label)),
+      h('div', { class: 'levels' }, cards),
+      mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true })));
+  }
+
+  function warnSkip(n, l, rec) {
+    openOverlay([
+      mascot('parrot', t('parrotWarn')),
+      h('div', { class: 'row big-choices' },
+        h('button', { class: 'btn primary', onclick: () => startRound(n, rec) },
+          h('span', { class: 'bi' }, LEVEL_ICONS[rec]), h('span', null, t('goRecommended'))),
+        h('button', { class: 'btn ghost', onclick: () => startRound(n, l) },
+          h('span', { class: 'bi' }, LEVEL_ICONS[l]), h('span', null, t('playAnyway')))),
+    ]);
+  }
+
+  /* ---------- ronda de juego ---------- */
+  let round = null;
+
+  function startRound(n, level, opts) {
+    const p = profile();
+    opts = opts || {};
+    const review = !!opts.review;
+    const ks = opts.ops || (level === 3 ? shuffle(range(1, 10)) : range(1, 10));
+    round = {
+      n, level, review, ks,
+      idx: 0, input: '', results: [], locked: false,
+      elapsed: 0, last: performance.now(),
+      limit: !review && level === 3 ? window.Store.finalTime(p) * 1000 : null,
+      showVisual: !review && level === 1,
+      done: false,
+    };
+    p.lastPlayed = Date.now();
+    window.Store.save();
+
+    const pipsEl = h('div', { class: 'round-pips' }, ks.map(() => h('i')));
+    const timerEl = h('div', { class: 'timer' + (round.limit ? ' countdown' : '') });
+    const timerBar = round.limit ? h('div', { class: 'tbar' }, h('div', { class: 'tbar-fill' })) : null;
+    const visualSlot = h('div', { class: 'visual-slot' + (round.showVisual ? '' : ' empty') });
+    const opEl = h('div', { class: 'operation' });
+    const answerEl = h('div', { class: 'answer', 'aria-live': 'polite' });
+    const solutionEl = h('div', { class: 'solution' });
+    const feedbackEl = h('div', { class: 'feedback' });
+
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✔'];
+    const pad = h('div', { class: 'keypad' }, keys.map((k) => h('button', {
+      class: 'key' + (k === '✔' ? ' ok' : k === '⌫' ? ' del' : ''),
+      'aria-label': k === '⌫' ? 'borrar' : k === '✔' ? 'comprobar' : k,
+      onclick: () => press(k),
+    }, k)));
+
+    round.ui = { pipsEl, timerEl, timerBar, visualSlot, opEl, answerEl, solutionEl, feedbackEl };
+
+    screen(h('div', { class: 'screen screen-game' + (review ? ' review-mode' : ''), style: { '--ic': window.THEMES[n].color } },
+      h('header', { class: 'game-top' },
+        h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { round.done = true; review ? showMap() : showIsland(n); } }, '✖'),
+        pipsEl,
+        h('div', { class: 'timer-wrap' }, timerEl, timerBar),
+        h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, p.settings.sound ? '🔊' : '🔇')),
+      review ? mascot('turtle', null, { small: true }) : null,
+      visualSlot,
+      h('div', { class: 'question' }, opEl, h('span', { class: 'eq' }, '='), answerEl, solutionEl),
+      feedbackEl,
+      pad));
+
+    keyHandler = (e) => {
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === 'Backspace') press('⌫');
+      else if (e.key === 'Enter') press('✔');
+    };
+    const iv = setInterval(tickTimer, 100);
+    cleanupFns.push(() => clearInterval(iv));
+    showQuestion();
+  }
+
+  function toggleSoundBtn(e) {
+    const p = profile();
+    p.settings.sound = !p.settings.sound;
+    window.Store.save();
+    e.currentTarget.textContent = p.settings.sound ? '🔊' : '🔇';
+  }
+
+  function tickTimer() {
+    if (!round || round.done) return;
+    const now = performance.now();
+    if (!round.locked) round.elapsed += now - round.last;
+    round.last = now;
+    const { timerEl, timerBar } = round.ui;
+    if (round.limit) {
+      const left = Math.max(0, round.limit - round.elapsed);
+      timerEl.textContent = '⏳ ' + Math.ceil(left / 1000);
+      timerBar.firstChild.style.width = (left / round.limit) * 100 + '%';
+      timerEl.classList.toggle('hurry', left < 15000);
+      if (left <= 0) timeUp();
+    } else {
+      timerEl.textContent = '⏱️ ' + fmtTime(round.elapsed);
+    }
+  }
+
+  function showQuestion() {
+    const { n, ks, idx, ui } = round;
+    const k = ks[idx];
+    round.input = '';
+    ui.answerEl.textContent = '';
+    ui.answerEl.className = 'answer';
+    ui.solutionEl.textContent = '';
+    ui.solutionEl.className = 'solution';
+    ui.feedbackEl.replaceChildren();
+    ui.opEl.textContent = n + ' × ' + k;
+    [...ui.pipsEl.children].forEach((pip, i) => pip.classList.toggle('current', i === idx));
+    if (round.showVisual) ui.visualSlot.replaceChildren(drawVisual(n, k));
+    window.Voice.say(n + ' ' + t('times') + ' ' + k);
+    round.locked = false;
+  }
+
+  function press(k) {
+    if (!round || round.locked || round.done) return;
+    if (k === '⌫') round.input = round.input.slice(0, -1);
+    else if (k === '✔') { if (round.input !== '') submit(); return; }
+    else if (round.input.length < 3) round.input = (round.input === '0' ? '' : round.input) + k;
+    window.Sound.tap();
+    round.ui.answerEl.textContent = round.input;
+  }
+
+  function recordAnswer(k, ok) {
+    const p = profile();
+    const s = p.stats;
+    s.answers++;
+    if (ok) {
+      s.correct++;
+      s.streak = (s.streak || 0) + 1;
+      s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
+    } else {
+      s.streak = 0;
+      const key = round.n + 'x' + k;
+      s.errors[key] = (s.errors[key] || 0) + 1;
+    }
+  }
+
+  function submit() {
+    const { n, ks, idx, ui } = round;
+    const k = ks[idx];
+    const correct = n * k;
+    const value = parseInt(round.input, 10);
+    const ok = value === correct;
+    round.locked = true;
+    round.results.push({ k, ok, given: value });
+    recordAnswer(k, ok);
+    const pip = ui.pipsEl.children[idx];
+    pip.classList.add(ok ? 'good' : 'bad');
+    if (ok) {
+      window.Sound.correct();
+      ui.answerEl.classList.add('good');
+      ui.feedbackEl.replaceChildren(h('span', { class: 'fb-good' }, '✔'));
+      setTimeout(next, isCalm() ? 700 : 650);
+    } else {
+      window.Sound.wrong();
+      ui.answerEl.classList.add('bad');
+      ui.solutionEl.textContent = correct;
+      ui.solutionEl.classList.add('show');
+      setTimeout(() => window.Voice.say(n + ' ' + t('times') + ' ' + k + ', ' + correct), 350);
+      setTimeout(next, 2200);
+    }
+    window.Store.save();
+  }
+
+  function next() {
+    if (!round || round.done) return;
+    round.idx++;
+    if (round.idx >= round.ks.length) endRound(false);
+    else showQuestion();
+  }
+
+  function timeUp() {
+    if (round.done) return;
+    // Las operaciones que faltan cuentan como errores
+    for (let i = round.results.length; i < round.ks.length; i++) {
+      round.results.push({ k: round.ks[i], ok: false, given: null, timeout: true });
+    }
+    endRound(true);
+  }
+
+  function endRound(timedOut) {
+    round.done = true;
+    const r = round;
+    const p = profile();
+    const errors = r.results.filter((x) => !x.ok).map((x) => x.k);
+    const okCount = r.results.length - errors.length;
+    const perfect = errors.length === 0;
+    const timeMs = Math.round(r.elapsed);
+    let stars = 0;
+    let newlyConquered = false;
+    let improved = false;
+
+    if (r.review) {
+      if (perfect) { p.reviewed = true; }
+      window.Store.save();
+      const medals = checkMedals();
+      return showReviewResult(r, errors, medals);
+    }
+
+    if (perfect) {
+      const [t3, t2] = window.STAR_TIMES[r.level];
+      const sec = timeMs / 1000;
+      stars = sec <= t3 ? 3 : sec <= t2 ? 2 : 1;
+      const lv = p.progress[r.n].levels[r.level];
+      improved = !lv.bestTime || timeMs < lv.bestTime;
+      lv.passed = true;
+      lv.stars = Math.max(lv.stars || 0, stars);
+      lv.bestTime = lv.bestTime ? Math.min(lv.bestTime, timeMs) : timeMs;
+      if (r.level === 3 && !p.progress[r.n].conquered) {
+        p.progress[r.n].conquered = true;
+        p.progress[r.n].conqueredAt = Date.now();
+        p.cards[r.n] = Date.now();
+        newlyConquered = true;
+      }
+      p.perfectRounds = (p.perfectRounds || 0) + 1;
+    }
+    window.Store.save();
+    const medals = checkMedals();
+    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals });
+  }
+
+  /* ---------- resultado ---------- */
+  function showResult(res) {
+    const { r, errors, okCount, perfect, timeMs, stars, newlyConquered, timedOut } = res;
+    const th = window.THEMES[r.n];
+    const actions = [];
+    if (!perfect) {
+      actions.push(h('button', { class: 'btn review-btn', onclick: () => showReview(r.n, r.level, errors) },
+        h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))));
+    }
+    actions.push(h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => startRound(r.n, r.level) },
+      h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))));
+    if (perfect && r.level < 3) {
+      actions.push(h('button', { class: 'btn primary', onclick: () => startRound(r.n, r.level + 1) },
+        h('span', { class: 'bi' }, LEVEL_ICONS[r.level + 1]), h('span', { class: 'lbl' }, '➜')));
+    }
+    actions.push(h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: perfect ? () => showIsland(r.n) : showMap },
+      h('span', { class: 'bi' }, '🗺️')));
+
+    const body = perfect ? [
+      h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, '★'))),
+      h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, '⏱️ ' + fmtTime(timeMs))),
+      mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
+    ] : [
+      timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
+      h('div', { class: 'result-line' },
+        h('span', { class: 'chip good' }, '✔ ' + okCount),
+        h('span', { class: 'chip bad' }, '✖ ' + errors.length),
+        h('span', { class: 'chip' }, '⏱️ ' + fmtTime(timeMs))),
+      h('div', { class: 'error-ops' }, errors.map((k) => h('span', { class: 'err-op' }, r.n + '×' + k))),
+      mascot('turtle', t('turtleCalm')),
+    ];
+
+    screen(h('div', { class: 'screen screen-result', style: { '--ic': th.color } },
+      h('div', { class: 'result-head' }, h('span', { class: 'big-icon sm' }, th.icon), h('span', null, '×' + r.n + '  ·  ' + LEVEL_ICONS[r.level])),
+      body,
+      h('div', { class: 'actions' }, actions)));
+
+    if (perfect) {
+      window.Sound.win();
+      if (stars === 3) confetti();
+    }
+    if (newlyConquered) setTimeout(() => celebrate(r.n, res.medals), 900);
+    else showMedalToasts(res.medals);
+  }
+
+  function celebrate(n, medals) {
+    const th = window.THEMES[n];
+    window.Sound.fanfare();
+    confetti();
+    openOverlay([
+      h('div', { class: 'celebrate-title' }, t('conquered')),
+      h('div', { class: 'card big', style: { '--ic': th.color } },
+        h('div', { class: 'card-icon' }, th.icon), h('div', { class: 'card-num' }, '×' + n), h('div', { class: 'card-label' }, th.label)),
+      h('div', { class: 'celebrate-sub' }, '🃏 ' + t('newCard')),
+      h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMedalToasts(medals); } }, '✔'),
+    ], 'celebrate');
+    window.Voice.say(t('conquered'));
+  }
+
+  /* ---------- repaso de errores ---------- */
+  function showReview(n, level, errors) {
+    const ks = [...new Set(errors)];
+    const items = ks.map((k) => h('button', { class: 'review-item', onclick: () => window.Voice.say(n + ' ' + t('times') + ' ' + k + ', ' + n * k) },
+      drawVisual(n, k, { static: true, mini: true }),
+      h('div', { class: 'review-op' }, n + ' × ' + k + ' = ', h('b', null, n * k))));
+    screen(h('div', { class: 'screen screen-review', style: { '--ic': window.THEMES[n].color } },
+      topBar(() => showIsland(n)),
+      h('h2', { class: 'review-title' }, '🐢 ' + t('reviewErrors')),
+      mascot('turtle', t('turtleReview')),
+      h('div', { class: 'review-list' }, items),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn primary', onclick: () => startRound(n, level, { review: true, ops: ks }) },
+          h('span', { class: 'bi' }, '✏️'), h('span', null, t('practice'))),
+        h('button', { class: 'btn', onclick: () => startRound(n, level) },
+          h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))))));
+  }
+
+  function showReviewResult(r, errors, medals) {
+    const done = errors.length === 0;
+    screen(h('div', { class: 'screen screen-result', style: { '--ic': window.THEMES[r.n].color } },
+      h('div', { class: 'result-head' }, h('span', { class: 'big-icon sm' }, '🐢'), h('span', null, '×' + r.n)),
+      h('div', { class: 'result-line' },
+        h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
+        errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
+      mascot('turtle', done ? t('turtleReviewDone') : t('turtleCalm')),
+      h('div', { class: 'actions' },
+        !done ? h('button', { class: 'btn review-btn', onclick: () => showReview(r.n, r.level, errors) },
+          h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))) : null,
+        h('button', { class: 'btn primary', onclick: () => startRound(r.n, r.level) },
+          h('span', { class: 'bi' }, LEVEL_ICONS[r.level]), h('span', { class: 'lbl' }, t('retry'))),
+        h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: () => showIsland(r.n) }, h('span', { class: 'bi' }, '🗺️')))));
+    if (done) window.Sound.win();
+    showMedalToasts(medals);
+  }
+
+  /* ---------- medallas ---------- */
+  const MEDALS = [
+    { id: 'first', icon: '🏝️', test: (p) => conqueredCount(p) >= 1 },
+    { id: 'five', icon: '🌟', test: (p) => conqueredCount(p) >= 5 },
+    { id: 'all', icon: '👑', test: (p) => conqueredCount(p) >= 10 },
+    { id: 'perfect', icon: '💯', test: (p) => (p.perfectRounds || 0) >= 1 },
+    { id: 'streak10', icon: '🔥', test: (p) => (p.stats.bestStreak || 0) >= 10 },
+    { id: 'streak30', icon: '☄️', test: (p) => (p.stats.bestStreak || 0) >= 30 },
+    { id: 'fast', icon: '🚀', test: (p) => range(1, 10).some((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].stars === 3)) },
+    { id: 'review', icon: '🐢', test: (p) => !!p.reviewed },
+    { id: 'explorer', icon: '🧭', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
+    { id: 'triple', icon: '🏆', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
+  ];
+  window.MEDALS = MEDALS;
+  function conqueredCount(p) { return range(1, 10).filter((n) => p.progress[n].conquered).length; }
+  function checkMedals() {
+    const p = profile();
+    const fresh = [];
+    MEDALS.forEach((m) => {
+      if (!p.medals[m.id] && m.test(p)) { p.medals[m.id] = Date.now(); fresh.push(m); }
+    });
+    if (fresh.length) window.Store.save();
+    return fresh;
+  }
+  function showMedalToasts(list) {
+    (list || []).forEach((m, i) => setTimeout(() => {
+      toast(m.icon, t('newMedal'), t('m_' + m.id));
+      window.Sound.win();
+    }, 600 + i * 1800));
+  }
+  function showMedals() {
+    const p = profile();
+    openOverlay([
+      h('div', { class: 'modal-title' }, '🏅 ' + t('medals')),
+      h('div', { class: 'medal-grid' }, MEDALS.map((m) => h('div', { class: 'medal' + (p.medals[m.id] ? ' got' : '') },
+        h('div', { class: 'medal-icon' }, m.icon),
+        h('div', { class: 'medal-name' }, t('m_' + m.id)),
+        h('div', { class: 'medal-desc' }, t('m_desc_' + m.id))))),
+      h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
+    ], 'wide');
+  }
+
+  /* ---------- álbum ---------- */
+  function showAlbum() {
+    const p = profile();
+    openOverlay([
+      h('div', { class: 'modal-title' }, '🃏 ' + t('album')),
+      h('div', { class: 'album' }, range(1, 10).map((n) => {
+        const th = window.THEMES[n];
+        const got = !!p.cards[n];
+        return h('div', { class: 'card' + (got ? '' : ' locked'), style: { '--ic': th.color } },
+          h('div', { class: 'card-icon' }, got ? th.icon : '❔'),
+          h('div', { class: 'card-num' }, '×' + n),
+          h('div', { class: 'card-label' }, got ? th.label : ''));
+      })),
+      h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
+    ], 'wide');
+  }
+
+  /* ---------- ajustes ---------- */
+  function showSettings() {
+    const p = profile();
+    const opts = [
+      ['sound', '🔊'], ['voice', '🗣️'], ['dyslexia', '🔤'], ['calm', '🌊'], ['easy', '👁️'],
+    ];
+    const list = h('div', { class: 'settings' }, opts.map(([key, icon]) => {
+      const btn = h('button', { class: 'toggle' + (p.settings[key] ? ' on' : ''), onclick: () => {
+        p.settings[key] = !p.settings[key];
+        window.Store.save();
+        btn.classList.toggle('on', p.settings[key]);
+        applySettings();
+        window.Sound.tap();
+      } }, h('span', { class: 'ticon' }, icon), h('span', { class: 'tname' }, t(key)), h('span', { class: 'switch' }));
+      return btn;
+    }));
+    openOverlay([
+      h('div', { class: 'modal-title' }, '⚙️ ' + t('settings')),
+      list,
+      h('div', { class: 'row' },
+        h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi' }, '👥'), h('span', null, t('changePlayer'))),
+        h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),
+    ]);
+  }
+
+  /* ---------- API pública para teacher.js ---------- */
+  window.App = { h, openOverlay, closeOverlay, showProfiles, fmtTime, range, toast, MEDALS };
+
+  /* ---------- inicio ---------- */
+  showProfiles();
+})();

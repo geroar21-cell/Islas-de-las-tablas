@@ -1,0 +1,164 @@
+/* Panel docente: PIN, tiempos, exportar e importar el progreso. */
+(function () {
+  const { h, openOverlay, closeOverlay, range, toast } = window.App;
+  const S = window.Store;
+
+  function open() {
+    let code = '';
+    const dots = h('div', { class: 'pin-dots' });
+    const msg = h('div', { class: 'pin-msg' }, t('pinHelp'));
+    function paint() {
+      dots.replaceChildren(...[0, 1, 2, 3].map((i) => h('i', { class: i < code.length ? 'on' : '' })));
+    }
+    function press(k) {
+      if (k === '⌫') code = code.slice(0, -1);
+      else if (code.length < 4) code += k;
+      paint();
+      if (code.length === 4) {
+        if (code === S.data.teacher.pin) { panel('device'); }
+        else { msg.textContent = t('wrongPin'); dots.classList.add('shake'); setTimeout(() => { dots.classList.remove('shake'); code = ''; paint(); }, 500); }
+      }
+    }
+    paint();
+    openOverlay([
+      h('div', { class: 'modal-title' }, '🔒 ' + t('teacher')),
+      dots, msg,
+      h('div', { class: 'keypad small' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', '✖', '0', '⌫'].map((k) =>
+        h('button', { class: 'key', onclick: () => (k === '✖' ? closeOverlay() : press(k)) }, k))),
+    ]);
+  }
+
+  /* ---- resúmenes ---- */
+  function summary(p) {
+    const conquered = range(1, 10).filter((n) => p.progress[n].conquered).length;
+    const acc = p.stats.answers ? Math.round((p.stats.correct / p.stats.answers) * 100) : null;
+    const topErrors = Object.entries(p.stats.errors || {}).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    return { conquered, acc, topErrors };
+  }
+  function cellFor(p, n) {
+    const pr = p.progress[n];
+    if (pr.conquered) return h('td', { class: 'c-done', title: 'Conquistada' }, '🏝️');
+    const passed = [1, 2, 3].filter((l) => pr.levels[l].passed).length;
+    return h('td', { class: passed ? 'c-some' : 'c-none', title: passed + '/3' }, passed ? passed + '/3' : '·');
+  }
+  const errLabel = ([k, c]) => k.replace('x', '×') + ' (' + c + ')';
+  const dateStr = (ms) => (ms ? new Date(ms).toLocaleDateString('es-ES') : '—');
+
+  function progressTable(list, withTime) {
+    if (!list.length) return h('p', { class: 'muted' }, t('noData'));
+    return h('div', { class: 'table-wrap' }, h('table', { class: 'tt' },
+      h('thead', null, h('tr', null,
+        h('th', null, t('student')),
+        range(1, 10).map((n) => h('th', null, '×' + n)),
+        h('th', null, '🏝️'), h('th', null, t('accuracy')), h('th', null, t('frequentErrors')),
+        h('th', null, t('lastPlayed')),
+        withTime ? h('th', null, '⏳ ' + t('timeLimit')) : null,
+        withTime ? h('th', null, '') : null)),
+      h('tbody', null, list.map((p) => {
+        const s = summary(p);
+        return h('tr', null,
+          h('td', { class: 'sname' }, p.avatar + ' ' + p.name),
+          range(1, 10).map((n) => cellFor(p, n)),
+          h('td', null, s.conquered + '/10'),
+          h('td', null, s.acc === null ? '—' : s.acc + '%'),
+          h('td', { class: 'errs' }, s.topErrors.map(errLabel).join(', ') || '—'),
+          h('td', null, dateStr(p.lastPlayed)),
+          withTime ? h('td', null, timeInput(p)) : null,
+          withTime ? h('td', null, h('button', { class: 'mini-btn danger', title: t('deletePlayer'), onclick: () => {
+            if (confirm(t('confirmDelete', { name: p.name }))) { S.deleteProfile(p.id); panel('device'); }
+          } }, '🗑️')) : null);
+      }))));
+  }
+  function timeInput(p) {
+    const inp = h('input', { type: 'number', min: 20, max: 600, step: 5, class: 'num', value: p.timeLimit || '', placeholder: String(S.data.teacher.defaultTime) });
+    inp.addEventListener('change', () => {
+      const v = parseInt(inp.value, 10);
+      p.timeLimit = v >= 20 ? Math.min(v, 600) : null;
+      S.save();
+    });
+    return h('span', null, inp, ' s');
+  }
+
+  function classErrors(list) {
+    const all = {};
+    list.forEach((p) => Object.entries(p.stats.errors || {}).forEach(([k, c]) => { all[k] = (all[k] || 0) + c; }));
+    const top = Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 10);
+    if (!top.length) return null;
+    return h('div', { class: 'class-errors' }, h('b', null, t('frequentErrors') + ': '), top.map(errLabel).join(' · '));
+  }
+
+  /* ---- exportar / importar ---- */
+  function exportFile() {
+    const blob = new Blob([JSON.stringify(S.exportPayload(), null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'islas-progreso-' + new Date().toISOString().slice(0, 10) + '-' + S.data.deviceId + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  function importFiles(files, done) {
+    let total = 0;
+    let pending = files.length;
+    if (!pending) return;
+    [...files].forEach((f) => {
+      const r = new FileReader();
+      r.onload = () => {
+        try { total += S.importPayload(JSON.parse(r.result)); } catch (e) { /* archivo no válido */ }
+        if (--pending === 0) { toast('📥', t('imported', { n: total })); done(); }
+      };
+      r.readAsText(f);
+    });
+  }
+
+  /* ---- panel ---- */
+  function panel(tab) {
+    const d = S.data;
+    const tabs = h('div', { class: 'tabs' },
+      h('button', { class: 'tab' + (tab === 'device' ? ' on' : ''), onclick: () => panel('device') }, '📱 ' + t('thisDevice')),
+      h('button', { class: 'tab' + (tab === 'class' ? ' on' : ''), onclick: () => panel('class') }, '🏫 ' + t('classView')));
+    let body;
+    if (tab === 'device') {
+      const defInp = h('input', { type: 'number', min: 20, max: 600, step: 5, class: 'num', value: d.teacher.defaultTime });
+      defInp.addEventListener('change', () => {
+        const v = parseInt(defInp.value, 10);
+        if (v >= 20) { d.teacher.defaultTime = Math.min(v, 600); S.save(); panel('device'); }
+      });
+      const pinInp = h('input', { type: 'text', inputmode: 'numeric', maxlength: 4, class: 'num', placeholder: '····' });
+      body = [
+        progressTable(d.profiles, true),
+        h('p', { class: 'muted' }, t('legend')),
+        h('div', { class: 'teacher-row' },
+          h('label', null, '⏳ ' + t('defaultTime') + ' ', defInp, ' s'),
+          h('label', null, '🔑 ' + t('newPin') + ' ', pinInp,
+            h('button', { class: 'mini-btn', onclick: () => {
+              if (/^\d{4}$/.test(pinInp.value)) { d.teacher.pin = pinInp.value; S.save(); toast('🔑', t('changePin'), '✔'); pinInp.value = ''; }
+            } }, '✔'))),
+        h('div', { class: 'teacher-row' },
+          h('button', { class: 'btn primary', onclick: exportFile }, '📤 ' + t('exportFile')),
+          h('span', { class: 'muted' }, t('exportHelp'))),
+      ];
+    } else {
+      const local = d.profiles;
+      const merged = Object.values(d.classData).filter((p) => !local.some((l) => l.id === p.id)).concat(local);
+      merged.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      const file = h('input', { type: 'file', accept: '.json,application/json', multiple: true, style: { display: 'none' } });
+      file.addEventListener('change', () => importFiles(file.files, () => panel('class')));
+      body = [
+        h('div', { class: 'teacher-row' },
+          h('button', { class: 'btn primary', onclick: () => file.click() }, '📥 ' + t('importFiles')), file,
+          h('button', { class: 'btn ghost', onclick: () => { if (confirm(t('clearClass') + '?')) { d.classData = {}; S.save(); panel('class'); } } }, '🧹 ' + t('clearClass'))),
+        progressTable(merged, false),
+        h('p', { class: 'muted' }, t('legend')),
+        classErrors(merged),
+      ];
+    }
+    openOverlay([
+      h('div', { class: 'modal-head' }, h('div', { class: 'modal-title' }, '👩‍🏫 ' + t('teacherPanel')),
+        h('button', { class: 'icon-btn', onclick: () => { closeOverlay(); window.App.showProfiles(); } }, '✖')),
+      tabs, body,
+    ], 'teacher');
+  }
+
+  window.Teacher = { open };
+})();

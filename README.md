@@ -1,0 +1,65 @@
+# 🏝️ Islas de las Tablas
+
+Juego didáctico para aprender las tablas de multiplicar del 1 al 10 mediante **abstracción progresiva** y **gamificación**.
+
+## Cómo funciona
+
+Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos en orden, pero se puede saltar a cualquiera; en ese caso el loro avisa:
+
+| Nivel | Apoyo | Orden | Para superarlo |
+|---|---|---|---|
+| 1 · 👀 Con dibujos | Dibujo animado de la tabla (k grupos de n objetos) | 1 → 10 | 10/10 a la primera |
+| 2 · 🔢 En orden | Sin dibujo | 1 → 10 | 10/10 a la primera |
+| 3 · 🔀 Desordenado | Sin dibujo | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** 🚩 |
+
+- Las **estrellas** dependen del tiempo (con 10/10). Los umbrales están en `js/themes.js` (`STAR_TIMES`).
+- Si el alumno falla, se muestra la respuesta correcta. Al final de la ronda aparece **"Repasa los errores"**: una lista con el dibujo de cada error y, después, una mini-ronda para practicarlos. El repaso es opcional.
+- Mascotas: el 🦜 **loro** guía y celebra; la 🐢 **tortuga** acompaña en los errores y en el repaso.
+- Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
+- Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
+
+### Objeto de cada tabla (`js/themes.js`)
+
+×1 palmera con coco 🌴 · ×2 chanclas 🩴 · ×3 tridente 🔱 · ×4 coche 🚗 · ×5 mano 🖐️ · ×6 hormiga 🐜 · ×7 arcoíris 🌈 · ×8 pulpo 🐙 · ×9 cesta de mangos 🧺 · ×10 cangrejo 🦀
+
+## Panel docente
+
+- Botón 🔒 en la pantalla de inicio. **PIN inicial: 1234** (se puede cambiar).
+- **En este dispositivo**: progreso de cada alumno, porcentaje de aciertos, errores frecuentes, tiempo del nivel final por alumno, tiempo por defecto y borrado de jugadores.
+- **Exportar progreso**: descarga un archivo `.json` con los perfiles de ese dispositivo.
+- **Clase (importado)**: el docente importa los archivos de todos los dispositivos y ve a toda la clase en una tabla, junto con los errores más frecuentes del grupo.
+
+## Privacidad
+
+No hay servidor. Todo se guarda en el navegador (`localStorage`) del dispositivo. Solo se guarda el nombre que escriba cada alumno (puede ser un apodo). Los datos salen del dispositivo únicamente cuando el docente exporta el archivo.
+
+## Publicar con GitHub Pages
+
+1. En GitHub, abre el repositorio → **Settings** → **Pages**.
+2. En *Source*, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`. Pulsa **Save**.
+3. Al cabo de un minuto el juego estará en `https://<tu-usuario>.github.io/islas-de-las-tablas/`.
+
+> GitHub Pages gratuito requiere que el repositorio sea **público** (Settings → General → *Danger Zone* → *Change visibility*).
+
+## Probar en local
+
+Abre `index.html` en el navegador, o ejecuta un servidor sencillo:
+
+```bash
+python3 -m http.server 8000
+# y abre http://localhost:8000
+```
+
+## Estructura
+
+```
+index.html
+css/styles.css
+js/i18n.js      textos (preparado para traducir)
+js/themes.js    objetos de cada tabla, avatares y umbrales de estrellas
+js/store.js     guardado local, exportar e importar
+js/sound.js     sonidos sintetizados y voz
+js/app.js       pantallas y lógica del juego
+js/teacher.js   panel docente
+fonts/          Nunito y OpenDyslexic (licencia SIL OFL)
+```
