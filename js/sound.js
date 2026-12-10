@@ -80,7 +80,7 @@
   const Voice = {
     say(text) {
       const p = window.Store && window.Store.current();
-      if (p && !p.settings.voice) return;
+      if (p && (!p.settings.voice || !p.settings.sound)) return;
       if (!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);

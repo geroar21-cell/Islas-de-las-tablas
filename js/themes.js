@@ -1,20 +1,16 @@
-/* Cada tabla tiene su propio objeto, que agrupa tantas unidades como el número de la tabla.
-   Así, n × k se dibuja como k objetos con n unidades cada uno (k veces n).
-   - icon: dibujo del grupo
-   - unit: emoji de cada unidad, o dot: color de un punto, o dots: lista de colores
-   - color: color de la isla */
+/* Cada tabla tiene su propio objeto (dibujado en js/art.js) con tantas partes
+   contables como el número de la tabla. n × k se dibuja como k objetos. */
 window.THEMES = {
-  1:  { icon: '🌴', name: 'palmera',   label: '1 coco',        unit: '🥥', color: '#7cc576' },
-  2:  { icon: '🩴', name: 'chanclas',  label: '2 chanclas',    unit: '🩴', color: '#5bc0eb' },
-  3:  { icon: '🔱', name: 'tridente',  label: '3 puntas',      dot: '#f4b400',  color: '#f4b400' },
-  4:  { icon: '🚗', name: 'coche',     label: '4 ruedas',      dot: '#3d4451',  color: '#ff7f50' },
-  5:  { icon: '🖐️', name: 'mano',      label: '5 dedos',       dot: '#f2a65a',  color: '#f2a65a' },
-  6:  { icon: '🐜', name: 'hormiga',   label: '6 patas',       dot: '#8d5524',  color: '#c08457' },
-  7:  { icon: '🌈', name: 'arcoíris',  label: '7 colores',
-        dots: ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#3949ab', '#8e24aa'], color: '#9b6bd3' },
-  8:  { icon: '🐙', name: 'pulpo',     label: '8 brazos',      dot: '#d65db1',  color: '#d65db1' },
-  9:  { icon: '🧺', name: 'cesta',     label: '9 mangos',      unit: '🥭', color: '#ffb347' },
-  10: { icon: '🦀', name: 'cangrejo',  label: '10 patas',      dot: '#e4572e',  color: '#e4572e' },
+  1:  { name: 'coco',     label: '1 coco',     color: '#a0673a' },
+  2:  { name: 'cerezas',  label: '2 cerezas',  color: '#e23a52' },
+  3:  { name: 'trébol',   label: '3 hojas',    color: '#43a047' },
+  4:  { name: 'coche',    label: '4 ruedas',   color: '#ff7043' },
+  5:  { name: 'mano',     label: '5 dedos',    color: '#e0955f' },
+  6:  { name: 'hormiga',  label: '6 patas',    color: '#8d5524' },
+  7:  { name: 'arcoíris', label: '7 colores',  color: '#5c6bc0' },
+  8:  { name: 'pulpo',    label: '8 brazos',   color: '#d65db1' },
+  9:  { name: 'uvas',     label: '9 uvas',     color: '#7b3fa0' },
+  10: { name: 'bolos',    label: '10 bolos',   color: '#e53935' },
 };
 
 /* Avatares para los perfiles */

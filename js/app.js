@@ -50,6 +50,7 @@
   function screen(...children) {
     cleanup();
     closeOverlay();
+    document.querySelectorAll('.confetti').forEach((c) => c.remove());
     app.replaceChildren(...children);
     app.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -66,7 +67,7 @@
 
   /* ---------- mascotas ---------- */
   function mascot(kind, text, opts) {
-    const icon = kind === 'turtle' ? '🐢' : '🦜';
+    const icon = kind === 'turtle' ? window.ART.turtle() : window.ART.parrot();
     const el = h('div', { class: 'mascot mascot-' + kind + (opts && opts.small ? ' small' : '') },
       h('div', { class: 'mascot-icon', 'aria-hidden': 'true' }, icon),
       text ? h('div', { class: 'bubble' }, text) : null);
@@ -113,28 +114,24 @@
   }
 
   /* ---------- dibujo de apoyo ---------- */
-  function unitCols(n) { return { 6: 3, 7: 4, 8: 4, 9: 3, 10: 5 }[n] || n; }
+  // n × k = k objetos; cada objeto tiene n partes que se cuentan.
   function drawVisual(n, k, opts) {
-    const th = window.THEMES[n];
-    const total = n * k;
-    const size = total > 60 ? 's' : total > 24 ? 'm' : 'l';
+    const size = k <= 2 ? 'l' : k <= 5 ? 'm' : 's';
     const wrap = h('div', { class: 'visual size-' + size + (opts && opts.mini ? ' mini' : ''), 'aria-hidden': 'true' });
     const animate = !(opts && opts.static) && !isCalm();
     for (let g = 0; g < k; g++) {
-      const units = h('div', { class: 'units', style: { gridTemplateColumns: 'repeat(' + unitCols(n) + ', auto)' } });
-      for (let u = 0; u < n; u++) {
-        if (th.unit) units.appendChild(h('span', { class: 'unit' }, th.unit));
-        else units.appendChild(h('span', { class: 'unit dot', style: { background: th.dots ? th.dots[u % th.dots.length] : th.dot } }));
-      }
-      const group = h('div', { class: 'group' + (animate ? ' hidden' : '') }, h('div', { class: 'group-icon' }, th.icon), units);
+      const group = h('div', { class: 'group' + (animate ? ' hidden' : '') }, window.ART.obj(n));
       wrap.appendChild(group);
       if (animate) {
-        const id = setTimeout(() => group.classList.remove('hidden'), 120 + g * 260);
+        const id = setTimeout(() => { group.classList.remove('hidden'); window.Sound.pop(); }, 150 + g * 380);
         cleanupFns.push(() => clearTimeout(id));
       }
     }
     return wrap;
   }
+
+  // Botón recomendado: se marca y "respira" para guiar al alumno.
+  const REC = ' rec';
 
   /* ---------- perfiles ---------- */
   function showProfiles() {
@@ -208,19 +205,20 @@
     if (!p) return showProfiles();
     applySettings();
     const conquered = range(1, 10).filter((n) => p.progress[n].conquered).length;
+    const recIsland = recommendedIsland(p);
     const islands = range(1, 10).map((n) => {
       const pr = p.progress[n];
       const th = window.THEMES[n];
       const pips = [1, 2, 3].map((l) => h('i', { class: 'pip' + (pr.levels[l].passed ? ' on' : '') }));
       return h('button', {
-        class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : ''),
+        class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : '') + (n === recIsland ? REC : ''),
         style: { '--ic': th.color },
         'aria-label': t('tableOf', { n }),
         onclick: () => { window.Sound.tap(); showIsland(n); },
       },
       h('div', { class: 'island-shape' },
-        h('span', { class: 'island-icon' }, th.icon),
-        pr.conquered ? h('span', { class: 'flag' }, '🚩') : null),
+        window.ART.obj(n, 'island-icon'),
+        pr.conquered ? window.ART.icon('flag', 'flag') : null),
       h('div', { class: 'island-num' }, '×' + n),
       h('div', { class: 'pips' }, pips));
     });
@@ -235,7 +233,19 @@
   }
 
   /* ---------- isla ---------- */
-  const LEVEL_ICONS = { 1: '👀', 2: '🔢', 3: '🔀' };
+  function levelIcon(l, n, cls) {
+    if (l === 1) return window.ART.obj(n, cls);
+    return window.ART.icon(l === 2 ? 'steps' : 'flag', cls);
+  }
+  function recommendedIsland(p) {
+    const open = range(1, 10).filter((n) => !p.progress[n].conquered);
+    if (!open.length) return null;
+    const started = open.find((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].passed));
+    return started || open[0];
+  }
+  function playLevel(n, l) {
+    if (l === 3) showFinalIntro(n); else startRound(n, l);
+  }
   function starsRow(n, max) {
     return h('div', { class: 'stars' }, [1, 2, 3].map((i) => h('span', { class: 'star' + (i <= n ? ' on' : '') }, '★')));
   }
@@ -248,31 +258,28 @@
     const p = profile();
     const pr = p.progress[n];
     const th = window.THEMES[n];
-    if (!pr.visited) { pr.visited = true; window.Store.save(); checkMedals(); }
+    if (!pr.visited) { pr.visited = true; window.Store.save(); showMedalToasts(checkMedals()); }
     const rec = recommendedLevel(pr);
     const cards = [1, 2, 3].map((l) => {
       const lv = pr.levels[l];
-      const preview = l === 1 ? h('div', { class: 'lvl-preview' }, th.icon, h('small', null, '×3'))
-        : l === 2 ? h('div', { class: 'lvl-preview seq' }, '1·2·3')
-          : h('div', { class: 'lvl-preview' }, '🔀', h('small', null, '⏱️'));
       return h('button', {
-        class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? ' recommended' : '') + (l === 3 ? ' final' : ''),
+        class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? REC : '') + (l === 3 ? ' final' : ''),
         onclick: () => {
           window.Sound.tap();
-          if (rec !== null && l > rec) warnSkip(n, l, rec); else startRound(n, l);
+          if (rec !== null && l > rec) warnSkip(n, l, rec); else playLevel(n, l);
         },
       },
       h('div', { class: 'level-num' }, l),
-      preview,
+      h('div', { class: 'lvl-preview' }, levelIcon(l, n)),
       h('div', { class: 'level-name' }, t('level' + l)),
+      l === 3 ? h('div', { class: 'time-chip' }, window.ART.icon('clock'), window.Store.finalTime(p) + ' s') : null,
       starsRow(lv.stars || 0),
-      lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '),
-      l === 3 ? h('div', { class: 'final-flag' }, pr.conquered ? '🚩' : '🏝️') : null);
+      lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '));
     });
     screen(h('div', { class: 'screen screen-island', style: { '--ic': th.color } },
       topBar(showMap),
       h('div', { class: 'island-head' },
-        h('div', { class: 'big-icon' }, th.icon),
+        h('div', { class: 'big-icon' }, window.ART.obj(n)),
         h('div', { class: 'island-title' }, '×' + n),
         h('div', { class: 'island-sub' }, th.label)),
       h('div', { class: 'levels' }, cards),
@@ -283,11 +290,29 @@
     openOverlay([
       mascot('parrot', t('parrotWarn')),
       h('div', { class: 'row big-choices' },
-        h('button', { class: 'btn primary', onclick: () => startRound(n, rec) },
-          h('span', { class: 'bi' }, LEVEL_ICONS[rec]), h('span', null, t('goRecommended'))),
-        h('button', { class: 'btn ghost', onclick: () => startRound(n, l) },
-          h('span', { class: 'bi' }, LEVEL_ICONS[l]), h('span', null, t('playAnyway')))),
+        h('button', { class: 'btn primary' + REC, onclick: () => playLevel(n, rec) },
+          levelIcon(rec, n, 'bi'), h('span', null, t('level' + rec))),
+        h('button', { class: 'btn ghost', onclick: () => playLevel(n, l) },
+          levelIcon(l, n, 'bi'), h('span', null, t('playAnyway')))),
     ]);
+  }
+
+  /* ---------- presentación del reto final ---------- */
+  function showFinalIntro(n) {
+    const p = profile();
+    const secs = window.Store.finalTime(p);
+    screen(h('div', { class: 'screen screen-final', style: { '--ic': window.THEMES[n].color } },
+      topBar(() => showIsland(n)),
+      h('div', { class: 'final-hero' },
+        window.ART.icon('flag', 'final-flag-big'),
+        h('div', { class: 'final-title' }, t('level3')),
+        h('div', { class: 'final-table' }, '×' + n),
+        h('div', { class: 'final-info lbl' }, t('finalInfo'))),
+      h('div', { class: 'watch-time' },
+        window.ART.icon('clock', 'watch-clock'),
+        h('div', null, h('div', { class: 'watch-title' }, t('watchTime')), h('div', { class: 'watch-secs' }, secs + ' s'))),
+      h('button', { class: 'btn primary big-go' + REC, onclick: () => startRound(n, 3) }, t('go'))));
+    window.Voice.say(t('level3') + '. ' + t('watchTime') + ' ' + secs + ' segundos.');
   }
 
   /* ---------- ronda de juego ---------- */
@@ -353,6 +378,7 @@
     const p = profile();
     p.settings.sound = !p.settings.sound;
     window.Store.save();
+    if (!p.settings.sound) window.Voice.stop();
     e.currentTarget.textContent = p.settings.sound ? '🔊' : '🔇';
   }
 
@@ -503,17 +529,18 @@
     const th = window.THEMES[r.n];
     const actions = [];
     if (!perfect) {
-      actions.push(h('button', { class: 'btn review-btn', onclick: () => showReview(r.n, r.level, errors) },
+      actions.push(h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
         h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))));
     }
-    actions.push(h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => startRound(r.n, r.level) },
+    actions.push(h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => playLevel(r.n, r.level) },
       h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))));
     if (perfect && r.level < 3) {
-      actions.push(h('button', { class: 'btn primary', onclick: () => startRound(r.n, r.level + 1) },
-        h('span', { class: 'bi' }, LEVEL_ICONS[r.level + 1]), h('span', { class: 'lbl' }, '➜')));
+      actions.push(h('button', { class: 'btn primary' + REC, onclick: () => playLevel(r.n, r.level + 1) },
+        levelIcon(r.level + 1, r.n, 'bi'), h('span', { class: 'lbl' }, t('level' + (r.level + 1)))));
     }
-    actions.push(h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: perfect ? () => showIsland(r.n) : showMap },
-      h('span', { class: 'bi' }, '🗺️')));
+    const finalDone = perfect && r.level === 3;
+    actions.push(h('button', { class: 'btn ' + (finalDone ? 'primary' + REC : 'ghost'), 'aria-label': t('map'), onclick: finalDone ? showMap : () => showIsland(r.n) },
+      window.ART.icon('map', 'bi'), finalDone ? h('span', { class: 'lbl' }, t('map')) : null));
 
     const body = perfect ? [
       h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, '★'))),
@@ -530,7 +557,7 @@
     ];
 
     screen(h('div', { class: 'screen screen-result', style: { '--ic': th.color } },
-      h('div', { class: 'result-head' }, h('span', { class: 'big-icon sm' }, th.icon), h('span', null, '×' + r.n + '  ·  ' + LEVEL_ICONS[r.level])),
+      h('div', { class: 'result-head' }, window.ART.obj(r.n, 'head-obj'), h('span', null, '×' + r.n), levelIcon(r.level, r.n, 'head-lvl')),
       body,
       h('div', { class: 'actions' }, actions)));
 
@@ -548,10 +575,10 @@
     confetti();
     openOverlay([
       h('div', { class: 'celebrate-title' }, t('conquered')),
-      h('div', { class: 'card big', style: { '--ic': th.color } },
-        h('div', { class: 'card-icon' }, th.icon), h('div', { class: 'card-num' }, '×' + n), h('div', { class: 'card-label' }, th.label)),
+      cardEl(n, true, 'big'),
       h('div', { class: 'celebrate-sub' }, '🃏 ' + t('newCard')),
-      h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMedalToasts(medals); } }, '✔'),
+      h('button', { class: 'btn primary big-map' + REC, 'aria-label': t('map'), onclick: () => { closeOverlay(); showMap(); showMedalToasts(medals); } },
+        window.ART.icon('map', 'bi'), h('span', null, t('map'))),
     ], 'celebrate');
     window.Voice.say(t('conquered'));
   }
@@ -564,30 +591,30 @@
       h('div', { class: 'review-op' }, n + ' × ' + k + ' = ', h('b', null, n * k))));
     screen(h('div', { class: 'screen screen-review', style: { '--ic': window.THEMES[n].color } },
       topBar(() => showIsland(n)),
-      h('h2', { class: 'review-title' }, '🐢 ' + t('reviewErrors')),
+      h('h2', { class: 'review-title' }, t('reviewErrors')),
       mascot('turtle', t('turtleReview')),
       h('div', { class: 'review-list' }, items),
       h('div', { class: 'actions' },
-        h('button', { class: 'btn primary', onclick: () => startRound(n, level, { review: true, ops: ks }) },
+        h('button', { class: 'btn primary' + REC, onclick: () => startRound(n, level, { review: true, ops: ks }) },
           h('span', { class: 'bi' }, '✏️'), h('span', null, t('practice'))),
-        h('button', { class: 'btn', onclick: () => startRound(n, level) },
+        h('button', { class: 'btn', onclick: () => playLevel(n, level) },
           h('span', { class: 'bi' }, '🔁'), h('span', { class: 'lbl' }, t('retry'))))));
   }
 
   function showReviewResult(r, errors, medals) {
     const done = errors.length === 0;
     screen(h('div', { class: 'screen screen-result', style: { '--ic': window.THEMES[r.n].color } },
-      h('div', { class: 'result-head' }, h('span', { class: 'big-icon sm' }, '🐢'), h('span', null, '×' + r.n)),
+      h('div', { class: 'result-head' }, window.ART.obj(r.n, 'head-obj'), h('span', null, '×' + r.n)),
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
       mascot('turtle', done ? t('turtleReviewDone') : t('turtleCalm')),
       h('div', { class: 'actions' },
-        !done ? h('button', { class: 'btn review-btn', onclick: () => showReview(r.n, r.level, errors) },
+        !done ? h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
           h('span', { class: 'bi' }, '🐢'), h('span', null, t('reviewErrors'))) : null,
-        h('button', { class: 'btn primary', onclick: () => startRound(r.n, r.level) },
-          h('span', { class: 'bi' }, LEVEL_ICONS[r.level]), h('span', { class: 'lbl' }, t('retry'))),
-        h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: () => showIsland(r.n) }, h('span', { class: 'bi' }, '🗺️')))));
+        h('button', { class: 'btn primary' + (done ? REC : ''), onclick: () => playLevel(r.n, r.level) },
+          levelIcon(r.level, r.n, 'bi'), h('span', { class: 'lbl' }, t('level' + r.level))),
+        h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: () => showIsland(r.n) }, window.ART.icon('map', 'bi')))));
     if (done) window.Sound.win();
     showMedalToasts(medals);
   }
@@ -602,7 +629,7 @@
     { id: 'streak30', icon: '☄️', test: (p) => (p.stats.bestStreak || 0) >= 30 },
     { id: 'fast', icon: '🚀', test: (p) => range(1, 10).some((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].stars === 3)) },
     { id: 'review', icon: '🐢', test: (p) => !!p.reviewed },
-    { id: 'explorer', icon: '🧭', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
+    { id: 'explorer', icon: '🗺️', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
     { id: 'triple', icon: '🏆', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
   ];
   window.MEDALS = MEDALS;
@@ -639,16 +666,17 @@
     const p = profile();
     openOverlay([
       h('div', { class: 'modal-title' }, '🃏 ' + t('album')),
-      h('div', { class: 'album' }, range(1, 10).map((n) => {
-        const th = window.THEMES[n];
-        const got = !!p.cards[n];
-        return h('div', { class: 'card' + (got ? '' : ' locked'), style: { '--ic': th.color } },
-          h('div', { class: 'card-icon' }, got ? th.icon : '❔'),
-          h('div', { class: 'card-num' }, '×' + n),
-          h('div', { class: 'card-label' }, got ? th.label : ''));
-      })),
+      h('div', { class: 'album' }, range(1, 10).map((n) => cardEl(n, !!p.cards[n]))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
+  }
+
+  function cardEl(n, got, cls) {
+    const th = window.THEMES[n];
+    return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: { '--ic': th.color } },
+      h('div', { class: 'card-icon' }, got ? window.ART.obj(n) : '?'),
+      h('div', { class: 'card-num' }, '×' + n),
+      h('div', { class: 'card-label' }, got ? th.label : ''));
   }
 
   /* ---------- ajustes ---------- */

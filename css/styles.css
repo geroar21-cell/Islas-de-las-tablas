@@ -54,7 +54,7 @@ input { font-family: inherit; }
 .btn.primary { background: var(--coral); color: #fff; }
 .btn.ghost { background: #ffffffaa; }
 .btn .bi { font-size: 30px; line-height: 1; }
-.review-btn { background: #e3f6e7; border: 3px solid var(--good); color: #1d6b47; animation: pulse 1.6s ease-in-out infinite; }
+.review-btn { background: #e3f6e7; border: 3px solid var(--good); color: #1d6b47; }
 .icon-btn {
   width: 56px; height: 56px; border-radius: 18px; background: var(--card); font-size: 26px;
   box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -150,7 +150,6 @@ input { font-family: inherit; }
   display: flex; flex-direction: column; align-items: center; gap: 8px; border: 4px solid transparent; transition: transform .1s;
 }
 .level-card:active { transform: scale(.97); }
-.level-card.recommended { border-color: var(--coral); animation: glow 1.8s ease-in-out infinite; }
 .level-card.passed { background: #f2fbf3; }
 .level-card.final { background: linear-gradient(180deg, #fff8e6, #fff); }
 .level-num { position: absolute; top: 10px; left: 14px; font-weight: 900; color: #c3d3dc; font-size: 22px; }
@@ -391,4 +390,95 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
   .visual.size-s .units { gap: 4px; } .visual.size-s .group { padding: 6px 8px 9px; }
   .visual.size-s .group-icon { font-size: 22px; }
   .visual.size-m .unit { font-size: 24px; } .visual.size-m .unit.dot { width: 21px; height: 21px; }
+}
+
+/* ===== v2: dibujos SVG, opción recomendada, reto final ===== */
+.art { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
+.art svg { width: 100%; height: 100%; display: block; }
+
+/* Opción recomendada: marcada y "respirando" (crece y vuelve) */
+.rec { position: relative; outline: 4px solid var(--coral); outline-offset: 3px; animation: breathe 1.6s ease-in-out infinite; z-index: 1; }
+.review-btn.rec { outline-color: var(--good); }
+.island.rec { outline: none; }
+.island.rec .island-shape { box-shadow: 0 0 0 7px #ffffff55, 0 0 0 12px var(--coral), 0 8px 0 rgba(0,0,0,.08); }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.island.rec:nth-child(even) { animation-name: breathe-even; }
+@keyframes breathe-even { 0%, 100% { transform: translateY(18px) scale(1); } 50% { transform: translateY(18px) scale(1.07); } }
+@media (max-width: 720px) { @keyframes breathe-even { 0%, 100% { transform: translateY(26px) scale(1); } 50% { transform: translateY(26px) scale(1.07); } } }
+
+/* Mascotas */
+.mascot-icon { width: 78px; height: 84px; font-size: 0; }
+.mascot-turtle .mascot-icon { width: 104px; height: 76px; }
+.mascot.small .mascot-icon { width: 58px; height: 64px; }
+.mascot-turtle.small .mascot-icon { width: 80px; height: 58px; }
+.mascot-icon .art { width: 100%; height: 100%; }
+
+/* Mapa */
+.island-icon.art { width: 62%; height: 62%; filter: none; }
+.island:not(.visited):not(.conquered) .island-icon { opacity: .85; }
+.flag.art { position: absolute; top: -22px; right: 2px; width: 36px; height: 36px; font-size: 0; }
+
+/* Isla */
+.big-icon { width: 120px; height: 120px; font-size: 0; }
+.big-icon .art { width: 100%; height: 100%; }
+.lvl-preview { width: 76px; height: 76px; min-height: 0; font-size: 0; }
+.lvl-preview .art { width: 100%; height: 100%; }
+.level-name { font-size: 21px; font-weight: 900; }
+.level-card.final .level-name { color: #d62839; }
+.time-chip { display: inline-flex; align-items: center; gap: 6px; background: #fde4e8; color: #d62839; font-weight: 900; border-radius: 20px; padding: 3px 12px 3px 6px; font-size: 18px; }
+.time-chip .art { width: 24px; height: 24px; }
+
+/* Dibujo de apoyo: cada grupo es un objeto completo */
+.group { padding: 6px; border-radius: 18px; }
+.group .art { width: 120px; height: 120px; }
+.visual.size-l .group .art { width: 150px; height: 150px; }
+.visual.size-m .group .art { width: 110px; height: 110px; }
+.visual.size-s .group .art { width: 84px; height: 84px; }
+.visual.mini .group { padding: 3px; border-radius: 10px; }
+.visual.mini .group .art { width: 46px; height: 46px; }
+@media (max-width: 720px) {
+  .visual.size-l .group .art { width: 120px; height: 120px; }
+  .visual.size-m .group .art { width: 84px; height: 84px; }
+  .visual.size-s .group .art { width: 58px; height: 58px; }
+  .visual.size-s { gap: 5px; } .visual.size-s .group { padding: 3px; border-radius: 12px; }
+}
+
+/* Cabecera de resultados */
+.head-obj { width: 52px; height: 52px; }
+.head-lvl { width: 40px; height: 40px; }
+.btn .bi.art { width: 40px; height: 40px; }
+.btn .bi.obj { width: 44px; height: 44px; }
+.big-choices .btn .bi.art { width: 64px; height: 64px; }
+
+/* Reto final */
+.screen-final { gap: 18px; }
+.final-hero { display: flex; flex-direction: column; align-items: center; }
+.final-flag-big { width: 120px; height: 120px; animation: wave 2s ease-in-out infinite; transform-origin: 20% 90%; }
+.final-title { font-size: clamp(40px, 9vw, 64px); font-weight: 900; color: #d62839; line-height: 1.05; }
+.final-table { font-size: 44px; font-weight: 900; color: var(--ic); }
+.final-info { color: var(--ink-soft); font-weight: 800; font-size: 19px; }
+.watch-time { display: flex; align-items: center; gap: 16px; background: #fff; border: 4px solid #e63946; border-radius: 26px; padding: 12px 26px; box-shadow: var(--shadow); }
+.watch-clock { width: 72px; height: 72px; animation: tick 1s steps(2) infinite; }
+.watch-title { font-size: 30px; font-weight: 900; color: #d62839; }
+.watch-secs { font-size: 40px; font-weight: 900; line-height: 1; }
+.big-go { font-size: 34px; min-height: 84px; padding: 12px 56px; }
+@keyframes tick { 0% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* Cromos más grandes */
+.album { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+.card { padding: 10px; }
+.card-icon { width: 78%; aspect-ratio: 1; font-size: 52px; font-weight: 900; color: #c7d3da; display: flex; align-items: center; justify-content: center; }
+.card-icon .art { width: 100%; height: 100%; }
+.card-num { font-size: 30px; }
+.card-label { font-size: 16px; }
+.card.big { width: min(300px, 72vw); }
+.card.big .card-num { font-size: 52px; }
+.card.big .card-label { font-size: 22px; }
+.big-map { min-height: 76px; font-size: 26px; padding: 10px 34px; }
+.big-map .bi.art { width: 52px; height: 52px; }
+@media (max-width: 720px) { .album { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) and (min-height: 700px) {
+  .visual.size-l .group .art { width: 170px; height: 170px; }
+  .visual.size-m .group .art { width: 132px; height: 132px; }
+  .visual.size-s .group .art { width: 104px; height: 104px; }
 }

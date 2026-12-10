@@ -8,9 +8,9 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 
 | Nivel | Apoyo | Orden | Para superarlo |
 |---|---|---|---|
-| 1 · 👀 Con dibujos | Dibujo animado de la tabla (k grupos de n objetos) | 1 → 10 | 10/10 a la primera |
-| 2 · 🔢 En orden | Sin dibujo | 1 → 10 | 10/10 a la primera |
-| 3 · 🔀 Desordenado | Sin dibujo | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** 🚩 |
+| 1 · Mira y cuenta | Dibujo animado de la tabla (k objetos con n partes cada uno) | 1 → 10 | 10/10 a la primera |
+| 2 · Paso a paso | Sin dibujo | 1 → 10 | 10/10 a la primera |
+| 3 · 🚩 Reto final | Sin dibujo, con aviso «¡Ojo al tiempo!» | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** |
 
 - Las **estrellas** dependen del tiempo (con 10/10). Los umbrales están en `js/themes.js` (`STAR_TIMES`).
 - Si el alumno falla, se muestra la respuesta correcta. Al final de la ronda aparece **"Repasa los errores"**: una lista con el dibujo de cada error y, después, una mini-ronda para practicarlos. El repaso es opcional.
@@ -18,9 +18,12 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 - Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
 - Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
 
-### Objeto de cada tabla (`js/themes.js`)
+### Objeto de cada tabla (dibujos propios en `js/art.js`)
 
-×1 palmera con coco 🌴 · ×2 chanclas 🩴 · ×3 tridente 🔱 · ×4 coche 🚗 · ×5 mano 🖐️ · ×6 hormiga 🐜 · ×7 arcoíris 🌈 · ×8 pulpo 🐙 · ×9 cesta de mangos 🧺 · ×10 cangrejo 🦀
+En cada objeto se cuenta exactamente el número de la tabla:
+×1 coco · ×2 cerezas · ×3 hojas de trébol · ×4 ruedas de coche · ×5 dedos · ×6 patas de hormiga · ×7 colores del arcoíris · ×8 brazos de pulpo · ×9 uvas · ×10 bolos.
+
+La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y vuelve).
 
 ## Panel docente
 
@@ -56,7 +59,8 @@ python3 -m http.server 8000
 index.html
 css/styles.css
 js/i18n.js      textos (preparado para traducir)
-js/themes.js    objetos de cada tabla, avatares y umbrales de estrellas
+js/themes.js    nombres y colores de cada tabla, avatares y umbrales de estrellas
+js/art.js       dibujos SVG: objetos, loro, tortuga e iconos
 js/store.js     guardado local, exportar e importar
 js/sound.js     sonidos sintetizados y voz
 js/app.js       pantallas y lógica del juego
