@@ -709,9 +709,27 @@
       } }, h('span', { class: 'ticon' }, A.img(icon)), h('span', { class: 'tname' }, t(key)), h('span', { class: 'switch' }));
       return btn;
     }));
+    // Selector de voz: solo voces en español de este dispositivo.
+    const vs = window.Voice.list();
+    const cur = window.Voice.current();
+    const voiceRow = vs.length > 1 ? h('div', { class: 'voice-pick' },
+      h('span', { class: 'ticon' }, A.img('speaking_head')),
+      (() => {
+        const sel = h('select', { class: 'voice-select', 'aria-label': t('voiceChoose'), onchange: () => {
+          p.settings.voiceName = sel.value; window.Store.save();
+          window.Voice.say(t('voiceSample'), true);
+        } }, vs.map((v) => {
+          const o = h('option', { value: v.name }, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Spanish.*$/i, '') + ' · ' + v.lang);
+          if (cur && v.name === cur.name) o.selected = true;
+          return o;
+        }));
+        return sel;
+      })(),
+      h('button', { class: 'btn ghost small', 'aria-label': t('voiceTry'), onclick: () => window.Voice.say(t('voiceSample'), true) }, '▶')) : null;
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('gear', 'title-icon'), t('settings')),
       list,
+      voiceRow,
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), h('span', null, t('changePlayer'))),
         h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),

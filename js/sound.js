@@ -66,27 +66,53 @@
     unlock() { ac(); },
   };
 
-  let esVoice = null;
-  function pickVoice() {
+  /* ---------- voz ----------
+     La calidad depende del dispositivo. Elegimos automáticamente la voz española
+     más natural disponible (voces "Natural", "Online", "Google", "Premium"...)
+     y el usuario puede elegir otra en Ajustes. */
+  let voices = [];
+  function voiceScore(v) {
+    const n = v.name.toLowerCase();
+    let s = 0;
+    if (/^es[-_]es/i.test(v.lang)) s += 30; else if (/^es/i.test(v.lang)) s += 20; else return -1;
+    if (/natural|neural|online/.test(n)) s += 50;
+    if (/premium|enhanced|mejorad/.test(n)) s += 45;
+    if (/google/.test(n)) s += 35;
+    if (/(elvira|alvaro|ximena|dalia|jorge|monica|mónica|paulina|marisol|siri)/.test(n)) s += 15;
+    if (/espeak|robot|compact/.test(n)) s -= 40;
+    if (!v.localService) s += 5;
+    return s;
+  }
+  function loadVoices() {
     if (!('speechSynthesis' in window)) return;
-    const vs = speechSynthesis.getVoices();
-    esVoice = vs.find((v) => /^es[-_]ES/i.test(v.lang)) || vs.find((v) => /^es/i.test(v.lang)) || null;
+    voices = speechSynthesis.getVoices().filter((v) => voiceScore(v) >= 0)
+      .sort((a, b) => voiceScore(b) - voiceScore(a));
   }
   if ('speechSynthesis' in window) {
-    pickVoice();
-    speechSynthesis.onvoiceschanged = pickVoice;
+    loadVoices();
+    speechSynthesis.addEventListener ? speechSynthesis.addEventListener('voiceschanged', loadVoices)
+      : (speechSynthesis.onvoiceschanged = loadVoices);
+  }
+  function chosenVoice() {
+    const p = window.Store && window.Store.current();
+    const want = p && p.settings.voiceName;
+    return (want && voices.find((v) => v.name === want)) || voices[0] || null;
   }
 
   const Voice = {
-    say(text) {
+    list: () => voices.slice(),
+    current: chosenVoice,
+    say(text, force) {
       const p = window.Store && window.Store.current();
-      if (p && (!p.settings.voice || !p.settings.sound)) return;
+      if (!force && p && (!p.settings.voice || !p.settings.sound)) return;
       if (!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = esVoice ? esVoice.lang : 'es-ES';
-      if (esVoice) u.voice = esVoice;
-      u.rate = 0.9;
+      const v = chosenVoice();
+      u.lang = v ? v.lang : 'es-ES';
+      if (v) { try { u.voice = v; } catch (e) { /* voz no válida */ } }
+      u.rate = 0.95;
+      u.pitch = 1.05;
       speechSynthesis.speak(u);
     },
     stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); },

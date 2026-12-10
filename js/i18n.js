@@ -43,6 +43,9 @@ window.I18N = {
     // Ajustes
     sound: 'Sonido',
     voice: 'Voz',
+    voiceChoose: 'Elegir voz',
+    voiceTry: 'Probar voz',
+    voiceSample: '¡Hola! Siete por cuatro, veintiocho.',
     dyslexia: 'Letra fácil',
     calm: 'Modo calma',
     easy: 'Lectura fácil',
