@@ -248,7 +248,7 @@
       h('div', { class: 'spacer' }),
       h('button', { class: 'icon-btn', title: t('tables'), 'aria-label': t('tables'), onclick: () => { window.Sound.tap(); showTables(); } }, A.img('input_numbers')),
       h('button', { class: 'icon-btn medal-btn' + (unseenCount(p) ? ' has-new' : ''), title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
-      h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, A.img('flower_playing_cards')),
+      h('button', { class: 'icon-btn album-btn' + (p.newCards ? ' has-new' : ''), title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, A.img('flower_playing_cards')),
       h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, A.img('gear')));
   }
 
@@ -699,7 +699,7 @@
         newlyConquered = true;
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
-      if (!hadCard) newCard = { n: r.n, l: r.level };
+      if (!hadCard) { newCard = { n: r.n, l: r.level }; p.newCards = (p.newCards || 0) + 1; }
       if (!hadCard && lockedAvatars(p).length > (p.chests || 0)) {
         // El cofre no sale siempre: cada 2–5 niveles superados (al azar).
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
@@ -767,8 +767,10 @@
       window.Sound.win();
       if (stars === 3) confetti();
     }
+    // Aviso arriba del cromo nuevo; las medallas, si las hay, van después.
+    if (res.newCard) cardToast(res.newCard.n, res.newCard.l);
     if (newlyConquered) setTimeout(() => celebrate(r.n, res.medals), 900);
-    else showMedalToasts(res.medals);
+    else showMedalToasts(res.medals, res.newCard ? 1 : 0);
   }
 
   function celebrate(n, medals) {
@@ -859,6 +861,7 @@
 
   function showAlbum() {
     const p = profile();
+    if (p.newCards) { p.newCards = 0; window.Store.save(); document.querySelectorAll('.album-btn').forEach((b) => b.classList.remove('has-new')); }
     const rows = range(1, 10).map((n) => h('div', { class: 'album-row', style: icStyle(n) },
       h('div', { class: 'album-tag' }, '×' + n),
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => showCard(n, l))))));
@@ -996,11 +999,17 @@
     window.Store.save();
     return fresh.slice(0, 3); // como mucho 3 avisos seguidos; el resto se ve en Medallas
   }
-  function showMedalToasts(list) {
+  function cardToast(n, l) {
+    setTimeout(() => {
+      toast(h('span', { class: 'toast-card ' + METALS[l], style: icStyle(n) }, cardArt(n, l)), t('newCard'), '×' + n + ' · ' + cardName(n, l));
+      window.Sound.pop();
+    }, 600);
+  }
+  function showMedalToasts(list, skip) {
     (list || []).forEach((m, i) => setTimeout(() => {
       toast(h('span', { class: 'medal-ring on' }, A.img(m.icon)), t('newMedal'), t('m_' + m.id));
       window.Sound.win();
-    }, 600 + i * 1800));
+    }, 600 + (i + (skip || 0)) * 1800));
   }
   function showMedals() {
     const p = profile();
