@@ -7,7 +7,7 @@ window.I18N = {
     who: '¿Quién juega?',
     newPlayer: 'Nuevo',
     yourName: 'Tu nombre',
-    chooseAvatar: 'Elige tu personaje',
+    chooseAvatar: 'Elige tu avatar',
     ok: 'Vale',
     cancel: 'Cancelar',
     back: 'Volver',
@@ -88,7 +88,7 @@ window.I18N = {
     // Objetos de cada tabla
     // Cromos y medallas
     newTag: "¡Nueva!", gotOn: "Conseguida el {d}", notYet: "Todavía no la tienes",
-    cardB: "¡Cromo de bronce!", cardS: "¡Cromo de plata!", cardG: "¡Cromo de oro!", secret: "Secreto", changeAvatar: "Cambiar personaje", cardNo: "Nº", cat_islands: "Islas", cat_skill: "Habilidad", cat_steady: "Constancia", cat_effort: "Esfuerzo", cat_collection: "Colección", cat_secret: "Secretos",
+    cardB: "¡Cromo de bronce!", cardS: "¡Cromo de plata!", cardG: "¡Cromo de oro!", secret: "Secreto", changeAvatar: "Cambiar avatar", cardNo: "Nº", cat_islands: "Islas", cat_skill: "Habilidad", cat_steady: "Constancia", cat_effort: "Esfuerzo", cat_collection: "Colección", cat_secret: "Secretos",
     m_step: "Primer paso", md_step: "Supera tu primer nivel",
     m_island1: "Primera isla", md_island1: "Conquista una isla",
     m_island5: "Medio archipiélago", md_island5: "Conquista 5 islas",
@@ -126,11 +126,11 @@ window.I18N = {
     m_gold5: "Cofre del tesoro", md_gold5: "Consigue 5 cromos de oro",
     m_early: "Madrugador", md_early: "Juega antes de las 9 de la mañana",
     m_night: "Búho nocturno", md_night: "Juega después de las 8 de la tarde",
-    m_newlook: "Nuevo look", md_newlook: "Cambia tu personaje",
+    m_newlook: "Nuevo look", md_newlook: "Cambia tu avatar",
     m_polyglot: "Políglota", md_polyglot: "Juega en 2 idiomas",
     m_calm: "Zen", md_calm: "Juega una ronda en modo calma",
     // Cofres, Mis difíciles, tareas e informes
-    chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo personaje!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
+    chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo avatar!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
     th_1: '1 coco', th_2: '2 ruedas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 brazos',
     th_6: '6 guisantes', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arándanos', th_10: '10 monedas',
     cw_1: '¡Cuenta los cocos!', cw_2: '¡Cuenta las ruedas!', cw_3: '¡Cuenta las hojas!', cw_4: '¡Cuenta las ruedas!', cw_5: '¡Cuenta los brazos!', cw_6: '¡Cuenta los guisantes!', cw_7: '¡Cuenta los puntos!', cw_8: '¡Cuenta las onzas!', cw_9: '¡Cuenta los arándanos!', cw_10: '¡Cuenta las monedas!',
@@ -141,7 +141,7 @@ window.I18N = {
 /* ---------- English ---------- */
 window.I18N.en = {
   gameName: 'Times Table Islands', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
-  chooseAvatar: 'Choose your character', ok: 'OK', cancel: 'Cancel', back: 'Back',
+  chooseAvatar: 'Choose your avatar', ok: 'OK', cancel: 'Cancel', back: 'Back',
   tableOf: '{n} times table', level1: "Bronze", diff1: "easy", level2: "Silver", diff2: "medium", level3: "Gold", diff3: "hard",
   watchTime: 'Watch the time!', go: "Let's go!", finalInfo: 'The whole table, mixed up.',
   playAnyway: 'Play anyway', goRecommended: 'Go to recommended', retry: 'Again', map: 'Map',
@@ -167,7 +167,7 @@ window.I18N.en = {
   times: 'times',
   // Cromos y medallas
   newTag: "New!", gotOn: "Earned on {d}", notYet: "Not earned yet",
-  cardB: "Bronze card!", cardS: "Silver card!", cardG: "Gold card!", secret: "Secret", changeAvatar: "Change character", cardNo: "No.", cat_islands: "Islands", cat_skill: "Skill", cat_steady: "Steady play", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
+  cardB: "Bronze card!", cardS: "Silver card!", cardG: "Gold card!", secret: "Secret", changeAvatar: "Change avatar", cardNo: "No.", cat_islands: "Islands", cat_skill: "Skill", cat_steady: "Steady play", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
   m_step: "First step", md_step: "Pass your first level",
   m_island1: "First island", md_island1: "Conquer an island",
   m_island5: "Half the archipelago", md_island5: "Conquer 5 islands",
@@ -205,11 +205,11 @@ window.I18N.en = {
   m_gold5: "Treasure chest", md_gold5: "Get 5 gold cards",
   m_early: "Early bird", md_early: "Play before 9 in the morning",
   m_night: "Night owl", md_night: "Play after 8 in the evening",
-  m_newlook: "New look", md_newlook: "Change your character",
+  m_newlook: "New look", md_newlook: "Change your avatar",
   m_polyglot: "Polyglot", md_polyglot: "Play in 2 languages",
   m_calm: "Zen", md_calm: "Play a round in calm mode",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New character!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
+  chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New avatar!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
   th_1: '1 coconut', th_2: '2 wheels', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 arms',
   th_6: '6 peas', th_7: '7 spots', th_8: '8 squares', th_9: '9 blueberries', th_10: '10 coins',
   cw_1: 'Count the coconuts!', cw_2: 'Count the wheels!', cw_3: 'Count the leaves!', cw_4: 'Count the wheels!', cw_5: 'Count the arms!', cw_6: 'Count the peas!', cw_7: 'Count the spots!', cw_8: 'Count the squares!', cw_9: 'Count the blueberries!', cw_10: 'Count the coins!',
@@ -219,7 +219,7 @@ window.I18N.en = {
 /* ---------- Català · Valencià ---------- */
 window.I18N.ca = {
   gameName: 'Illes de les Taules', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
-  chooseAvatar: 'Tria el teu personatge', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
+  chooseAvatar: 'Tria el teu avatar', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
   tableOf: 'Taula del {n}', level1: "Bronze", diff1: "fàcil", level2: "Plata", diff2: "mitjà", level3: "Or", diff3: "difícil",
   watchTime: 'Compte amb el temps!', go: 'Som-hi!', finalInfo: 'Tota la taula, desordenada.',
   playAnyway: 'Juga igualment', goRecommended: 'Ves al recomanat', retry: 'Una altra vegada', map: 'Mapa',
@@ -245,7 +245,7 @@ window.I18N.ca = {
   times: 'per',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Aconseguida el {d}", notYet: "Encara no la tens",
-  cardB: "Cromo de bronze!", cardS: "Cromo de plata!", cardG: "Cromo d'or!", secret: "Secret", changeAvatar: "Canvia el personatge", cardNo: "Núm.", cat_islands: "Illes", cat_skill: "Habilitat", cat_steady: "Constància", cat_effort: "Esforç", cat_collection: "Col·lecció", cat_secret: "Secrets",
+  cardB: "Cromo de bronze!", cardS: "Cromo de plata!", cardG: "Cromo d'or!", secret: "Secret", changeAvatar: "Canvia l'avatar", cardNo: "Núm.", cat_islands: "Illes", cat_skill: "Habilitat", cat_steady: "Constància", cat_effort: "Esforç", cat_collection: "Col·lecció", cat_secret: "Secrets",
   m_step: "Primer pas", md_step: "Supera el teu primer nivell",
   m_island1: "Primera illa", md_island1: "Conquereix una illa",
   m_island5: "Mig arxipèlag", md_island5: "Conquereix 5 illes",
@@ -283,11 +283,11 @@ window.I18N.ca = {
   m_gold5: "Cofre del tresor", md_gold5: "Aconsegueix 5 cromos d'or",
   m_early: "Matiner", md_early: "Juga abans de les 9 del matí",
   m_night: "Mussol nocturn", md_night: "Juga després de les 8 del vespre",
-  m_newlook: "Canvi de look", md_newlook: "Canvia el teu personatge",
+  m_newlook: "Canvi de look", md_newlook: "Canvia el teu avatar",
   m_polyglot: "Políglota", md_polyglot: "Juga en 2 idiomes",
   m_calm: "Zen", md_calm: "Juga una ronda en mode calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou personatge!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou avatar!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
   th_1: '1 coco', th_2: '2 rodes', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 braços',
   th_6: '6 pèsols', th_7: '7 punts', th_8: '8 quadradets', th_9: '9 nabius', th_10: '10 monedes',
   cw_1: 'Compta els cocos!', cw_2: 'Compta les rodes!', cw_3: 'Compta les fulles!', cw_4: 'Compta les rodes!', cw_5: 'Compta els braços!', cw_6: 'Compta els pèsols!', cw_7: 'Compta els punts!', cw_8: 'Compta els quadradets!', cw_9: 'Compta els nabius!', cw_10: 'Compta les monedes!',
@@ -297,7 +297,7 @@ window.I18N.ca = {
 /* ---------- Galego ---------- */
 window.I18N.gl = {
   gameName: 'Illas das Táboas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
-  chooseAvatar: 'Escolle o teu personaxe', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
+  chooseAvatar: 'Escolle o teu avatar', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
   tableOf: 'Táboa do {n}', level1: "Bronce", diff1: "fácil", level2: "Prata", diff2: "medio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Ollo ao tempo!', go: 'Imos!', finalInfo: 'Toda a táboa, desordenada.',
   playAnyway: 'Xogar igualmente', goRecommended: 'Ir ao recomendado', retry: 'Outra vez', map: 'Mapa',
@@ -323,7 +323,7 @@ window.I18N.gl = {
   times: 'por',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Conseguida o {d}", notYet: "Aínda non a tes",
-  cardB: "Cromo de bronce!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Cambiar personaxe", cardNo: "Nº", cat_islands: "Illas", cat_skill: "Habilidade", cat_steady: "Constancia", cat_effort: "Esforzo", cat_collection: "Colección", cat_secret: "Segredos",
+  cardB: "Cromo de bronce!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Cambiar avatar", cardNo: "Nº", cat_islands: "Illas", cat_skill: "Habilidade", cat_steady: "Constancia", cat_effort: "Esforzo", cat_collection: "Colección", cat_secret: "Segredos",
   m_step: "Primeiro paso", md_step: "Supera o teu primeiro nivel",
   m_island1: "Primeira illa", md_island1: "Conquista unha illa",
   m_island5: "Medio arquipélago", md_island5: "Conquista 5 illas",
@@ -361,11 +361,11 @@ window.I18N.gl = {
   m_gold5: "Cofre do tesouro", md_gold5: "Consegue 5 cromos de ouro",
   m_early: "Madrugador", md_early: "Xoga antes das 9 da mañá",
   m_night: "Moucho nocturno", md_night: "Xoga despois das 8 da tarde",
-  m_newlook: "Novo look", md_newlook: "Cambia o teu personaxe",
+  m_newlook: "Novo look", md_newlook: "Cambia o teu avatar",
   m_polyglot: "Políglota", md_polyglot: "Xoga en 2 idiomas",
   m_calm: "Zen", md_calm: "Xoga unha rolda en modo calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo personaxe!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 brazos',
   th_6: '6 chícharos', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arandos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as follas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os brazos!', cw_6: 'Conta os chícharos!', cw_7: 'Conta os puntos!', cw_8: 'Conta as onzas!', cw_9: 'Conta os arandos!', cw_10: 'Conta as moedas!',
@@ -375,7 +375,7 @@ window.I18N.gl = {
 /* ---------- Euskara ---------- */
 window.I18N.eu = {
   gameName: 'Biderketa-taulen Uharteak', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
-  chooseAvatar: 'Aukeratu zure pertsonaia', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
+  chooseAvatar: 'Aukeratu zure avatarra', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
   tableOf: '×{n} taula', level1: "Brontzea", diff1: "erraza", level2: "Zilarra", diff2: "ertaina", level3: "Urrea", diff3: "zaila",
   watchTime: 'Kontuz denborarekin!', go: 'Goazen!', finalInfo: 'Taula osoa, nahastuta.',
   playAnyway: 'Jokatu hala ere', goRecommended: 'Joan gomendatura', retry: 'Berriro', map: 'Mapa',
@@ -401,7 +401,7 @@ window.I18N.eu = {
   times: 'bider',
   // Cromos y medallas
   newTag: "Berria!", gotOn: "Noiz lortua: {d}", notYet: "Oraindik ez duzu",
-  cardB: "Brontzezko kromoa!", cardS: "Zilarrezko kromoa!", cardG: "Urrezko kromoa!", secret: "Sekretua", changeAvatar: "Aldatu pertsonaia", cardNo: "Zk.", cat_islands: "Uharteak", cat_skill: "Trebetasuna", cat_steady: "Iraunkortasuna", cat_effort: "Ahalegina", cat_collection: "Bilduma", cat_secret: "Sekretuak",
+  cardB: "Brontzezko kromoa!", cardS: "Zilarrezko kromoa!", cardG: "Urrezko kromoa!", secret: "Sekretua", changeAvatar: "Aldatu avatarra", cardNo: "Zk.", cat_islands: "Uharteak", cat_skill: "Trebetasuna", cat_steady: "Iraunkortasuna", cat_effort: "Ahalegina", cat_collection: "Bilduma", cat_secret: "Sekretuak",
   m_step: "Lehen urratsa", md_step: "Gainditu zure lehen maila",
   m_island1: "Lehen uhartea", md_island1: "Konkistatu uharte bat",
   m_island5: "Artxipelagoaren erdia", md_island5: "Konkistatu 5 uharte",
@@ -439,11 +439,11 @@ window.I18N.eu = {
   m_gold5: "Altxor-kutxa", md_gold5: "Lortu urrezko 5 kromo",
   m_early: "Goiztiarra", md_early: "Jokatu goizeko 9ak baino lehen",
   m_night: "Gau-hontza", md_night: "Jokatu arratsaldeko 8ak eta gero",
-  m_newlook: "Itxura berria", md_newlook: "Aldatu zure pertsonaia",
+  m_newlook: "Itxura berria", md_newlook: "Aldatu zure avatarra",
   m_polyglot: "Poliglota", md_polyglot: "Jokatu 2 hizkuntzatan",
   m_calm: "Zen", md_calm: "Jokatu txanda bat lasai moduan",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Pertsonaia berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
+  chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Avatar berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
   th_1: '1 koko', th_2: '2 gurpil', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 beso',
   th_6: '6 ilar', th_7: '7 puntu', th_8: '8 ontza', th_9: '9 ahabi', th_10: '10 txanpon',
   cw_1: 'Zenbatu kokoak!', cw_2: 'Zenbatu gurpilak!', cw_3: 'Zenbatu hostoak!', cw_4: 'Zenbatu gurpilak!', cw_5: 'Zenbatu besoak!', cw_6: 'Zenbatu ilarrak!', cw_7: 'Zenbatu puntuak!', cw_8: 'Zenbatu ontzak!', cw_9: 'Zenbatu ahabiak!', cw_10: 'Zenbatu txanponak!',
@@ -453,7 +453,7 @@ window.I18N.eu = {
 /* ---------- Français ---------- */
 window.I18N.fr = {
   gameName: 'Les Îles des Tables', who: 'Qui joue ?', newPlayer: 'Nouveau', yourName: 'Ton prénom',
-  chooseAvatar: 'Choisis ton personnage', ok: 'OK', cancel: 'Annuler', back: 'Retour',
+  chooseAvatar: 'Choisis ton avatar', ok: 'OK', cancel: 'Annuler', back: 'Retour',
   tableOf: 'Table de {n}', level1: "Bronze", diff1: "facile", level2: "Argent", diff2: "moyen", level3: "Or", diff3: "difficile",
   watchTime: 'Attention au temps !', go: "C'est parti !", finalInfo: 'Toute la table, dans le désordre.',
   playAnyway: 'Jouer quand même', goRecommended: 'Aller au conseillé', retry: 'Encore', map: 'Carte',
@@ -480,7 +480,7 @@ window.I18N.fr = {
   times: 'fois',
   // Cromos y medallas
   newTag: "Nouvelle\u00a0!", gotOn: "Obtenue le {d}", notYet: "Pas encore obtenue",
-  cardB: "Carte en bronze\u00a0!", cardS: "Carte en argent\u00a0!", cardG: "Carte en or\u00a0!", secret: "Secret", changeAvatar: "Changer de personnage", cardNo: "N°", cat_islands: "Îles", cat_skill: "Habileté", cat_steady: "Régularité", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
+  cardB: "Carte en bronze\u00a0!", cardS: "Carte en argent\u00a0!", cardG: "Carte en or\u00a0!", secret: "Secret", changeAvatar: "Changer d'avatar", cardNo: "N°", cat_islands: "Îles", cat_skill: "Habileté", cat_steady: "Régularité", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
   m_step: "Premier pas", md_step: "Réussis ton premier niveau",
   m_island1: "Première île", md_island1: "Conquiers une île",
   m_island5: "Demi-archipel", md_island5: "Conquiers 5 îles",
@@ -518,11 +518,11 @@ window.I18N.fr = {
   m_gold5: "Coffre au trésor", md_gold5: "Obtiens 5 cartes en or",
   m_early: "Lève-tôt", md_early: "Joue avant 9 heures du matin",
   m_night: "Oiseau de nuit", md_night: "Joue après 20 heures",
-  m_newlook: "Nouveau look", md_newlook: "Change de personnage",
+  m_newlook: "Nouveau look", md_newlook: "Change d'avatar",
   m_polyglot: "Polyglotte", md_polyglot: "Joue en 2 langues",
   m_calm: "Zen", md_calm: "Joue une manche en mode calme",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouveau personnage\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
+  chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouvel avatar\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
   th_1: '1 noix de coco', th_2: '2 roues', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 bras',
   th_6: '6 petits pois', th_7: '7 points', th_8: '8 carrés', th_9: '9 myrtilles', th_10: '10 pièces',
   cw_1: 'Compte les noix de coco !', cw_2: 'Compte les roues !', cw_3: 'Compte les feuilles !', cw_4: 'Compte les roues !', cw_5: 'Compte les bras !', cw_6: 'Compte les petits pois !', cw_7: 'Compte les points !', cw_8: 'Compte les carrés !', cw_9: 'Compte les myrtilles !', cw_10: 'Compte les pièces !',
@@ -532,7 +532,7 @@ window.I18N.fr = {
 /* ---------- Italiano ---------- */
 window.I18N.it = {
   gameName: 'Le Isole delle Tabelline', who: 'Chi gioca?', newPlayer: 'Nuovo', yourName: 'Il tuo nome',
-  chooseAvatar: 'Scegli il tuo personaggio', ok: 'OK', cancel: 'Annulla', back: 'Indietro',
+  chooseAvatar: 'Scegli il tuo avatar', ok: 'OK', cancel: 'Annulla', back: 'Indietro',
   tableOf: 'Tabellina del {n}', level1: "Bronzo", diff1: "facile", level2: "Argento", diff2: "medio", level3: "Oro", diff3: "difficile",
   watchTime: 'Occhio al tempo!', go: 'Via!', finalInfo: 'Tutta la tabellina, in disordine.',
   playAnyway: 'Gioca lo stesso', goRecommended: 'Vai al consigliato', retry: 'Ancora', map: 'Mappa',
@@ -558,7 +558,7 @@ window.I18N.it = {
   times: 'per',
   // Cromos y medallas
   newTag: "Nuova!", gotOn: "Ottenuta il {d}", notYet: "Non ancora ottenuta",
-  cardB: "Figurina di bronzo!", cardS: "Figurina d'argento!", cardG: "Figurina d'oro!", secret: "Segreto", changeAvatar: "Cambia personaggio", cardNo: "N.", cat_islands: "Isole", cat_skill: "Abilità", cat_steady: "Costanza", cat_effort: "Impegno", cat_collection: "Collezione", cat_secret: "Segreti",
+  cardB: "Figurina di bronzo!", cardS: "Figurina d'argento!", cardG: "Figurina d'oro!", secret: "Segreto", changeAvatar: "Cambia avatar", cardNo: "N.", cat_islands: "Isole", cat_skill: "Abilità", cat_steady: "Costanza", cat_effort: "Impegno", cat_collection: "Collezione", cat_secret: "Segreti",
   m_step: "Primo passo", md_step: "Supera il tuo primo livello",
   m_island1: "Prima isola", md_island1: "Conquista un'isola",
   m_island5: "Mezzo arcipelago", md_island5: "Conquista 5 isole",
@@ -596,11 +596,11 @@ window.I18N.it = {
   m_gold5: "Forziere del tesoro", md_gold5: "Ottieni 5 figurine d'oro",
   m_early: "Mattiniero", md_early: "Gioca prima delle 9 del mattino",
   m_night: "Gufo notturno", md_night: "Gioca dopo le 8 di sera",
-  m_newlook: "Nuovo look", md_newlook: "Cambia il tuo personaggio",
+  m_newlook: "Nuovo look", md_newlook: "Cambia il tuo avatar",
   m_polyglot: "Poliglotta", md_polyglot: "Gioca in 2 lingue",
   m_calm: "Zen", md_calm: "Gioca un round in modalità calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo personaggio!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
+  chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo avatar!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
   th_1: '1 noce di cocco', th_2: '2 ruote', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 braccia',
   th_6: '6 piselli', th_7: '7 puntini', th_8: '8 quadretti', th_9: '9 mirtilli', th_10: '10 monete',
   cw_1: 'Conta le noci di cocco!', cw_2: 'Conta le ruote!', cw_3: 'Conta le foglie!', cw_4: 'Conta le ruote!', cw_5: 'Conta le braccia!', cw_6: 'Conta i piselli!', cw_7: 'Conta i puntini!', cw_8: 'Conta i quadretti!', cw_9: 'Conta i mirtilli!', cw_10: 'Conta le monete!',
@@ -610,7 +610,7 @@ window.I18N.it = {
 /* ---------- Português ---------- */
 window.I18N.pt = {
   gameName: 'Ilhas da Tabuada', who: 'Quem joga?', newPlayer: 'Novo', yourName: 'O teu nome',
-  chooseAvatar: 'Escolhe a tua personagem', ok: 'OK', cancel: 'Cancelar', back: 'Voltar',
+  chooseAvatar: 'Escolhe o teu avatar', ok: 'OK', cancel: 'Cancelar', back: 'Voltar',
   tableOf: 'Tabuada do {n}', level1: "Bronze", diff1: "fácil", level2: "Prata", diff2: "médio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Atenção ao tempo!', go: 'Vamos!', finalInfo: 'Toda a tabuada, baralhada.',
   playAnyway: 'Jogar na mesma', goRecommended: 'Ir para o recomendado', retry: 'Outra vez', map: 'Mapa',
@@ -636,7 +636,7 @@ window.I18N.pt = {
   times: 'vezes',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Conquistada a {d}", notYet: "Ainda não a tens",
-  cardB: "Cromo de bronze!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Mudar de personagem", cardNo: "N.º", cat_islands: "Ilhas", cat_skill: "Habilidade", cat_steady: "Constância", cat_effort: "Esforço", cat_collection: "Coleção", cat_secret: "Segredos",
+  cardB: "Cromo de bronze!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Mudar de avatar", cardNo: "N.º", cat_islands: "Ilhas", cat_skill: "Habilidade", cat_steady: "Constância", cat_effort: "Esforço", cat_collection: "Coleção", cat_secret: "Segredos",
   m_step: "Primeiro passo", md_step: "Supera o teu primeiro nível",
   m_island1: "Primeira ilha", md_island1: "Conquista uma ilha",
   m_island5: "Meio arquipélago", md_island5: "Conquista 5 ilhas",
@@ -674,11 +674,11 @@ window.I18N.pt = {
   m_gold5: "Arca do tesouro", md_gold5: "Consegue 5 cromos de ouro",
   m_early: "Madrugador", md_early: "Joga antes das 9 da manhã",
   m_night: "Mocho noturno", md_night: "Joga depois das 8 da noite",
-  m_newlook: "Novo visual", md_newlook: "Muda a tua personagem",
+  m_newlook: "Novo visual", md_newlook: "Muda o teu avatar",
   m_polyglot: "Poliglota", md_polyglot: "Joga em 2 línguas",
   m_calm: "Zen", md_calm: "Joga uma ronda no modo calmo",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Nova personagem!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
+  chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 braços',
   th_6: '6 ervilhas', th_7: '7 pintas', th_8: '8 quadrados', th_9: '9 mirtilos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as folhas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os braços!', cw_6: 'Conta as ervilhas!', cw_7: 'Conta as pintas!', cw_8: 'Conta os quadrados!', cw_9: 'Conta os mirtilos!', cw_10: 'Conta as moedas!',

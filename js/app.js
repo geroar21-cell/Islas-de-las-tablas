@@ -72,9 +72,9 @@
     const p = profile();
     const s = p ? p.settings : {};
     window.setLang(s.lang || window.Store.data.lang || 'es');
-    document.body.classList.toggle('dyslexia', !!s.dyslexia);
+    document.body.classList.toggle('dyslexia', false);
     document.body.classList.toggle('calm', !!s.calm);
-    document.body.classList.toggle('easy', !!s.easy);
+    document.body.classList.toggle('easy', false);
   }
   const isCalm = () => document.body.classList.contains('calm');
 
@@ -86,8 +86,6 @@
       h('div', { class: 'mascot-icon', 'aria-hidden': 'true' }, icon),
       text ? h('div', { class: 'bubble' }, text) : null);
     el.addEventListener('click', () => text && window.Voice.say(text));
-    const p = profile();
-    if (text && p && p.settings.easy && !(opts && opts.silent)) setTimeout(() => window.Voice.say(text), 250);
     return el;
   }
 
@@ -200,9 +198,9 @@
 
   function applySettingsFor(p) {
     window.setLang((p && p.settings.lang) || window.Store.data.lang || 'es');
-    document.body.classList.toggle('dyslexia', !!(p && p.settings.dyslexia));
+    document.body.classList.toggle('dyslexia', false);
     document.body.classList.toggle('calm', !!(p && p.settings.calm));
-    document.body.classList.toggle('easy', !!(p && p.settings.easy));
+    document.body.classList.toggle('easy', false);
   }
   function islandsBadge(p) {
     const c = range(1, 10).filter((n) => p.progress[n].conquered).length;
@@ -1189,7 +1187,7 @@
   function showSettings() {
     const p = profile();
     const opts = [
-      ['sound', 'speaker_high_volume'], ['voice', 'speaking_head'], ['dyslexia', 'open_book'], ['calm', 'water_wave'], ['easy', 'eyes'],
+      ['sound', 'speaker_high_volume'], ['voice', 'speaking_head'], ['calm', 'water_wave'],
     ];
     const list = h('div', { class: 'settings' }, opts.map(([key, icon]) => {
       const btn = h('button', { class: 'toggle' + (p.settings[key] ? ' on' : ''), onclick: () => {
