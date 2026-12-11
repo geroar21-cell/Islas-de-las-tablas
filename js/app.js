@@ -802,9 +802,12 @@
   const metalCount = (p, l) => range(1, 10).filter((n) => hasCard(p, n, l)).length;
   const cardCount = (p) => metalCount(p, 1) + metalCount(p, 2) + metalCount(p, 3);
 
+  // Evolución del objeto de cada isla (Bronce → Plata → Oro). Las que faltan usan un dibujo provisional.
+  const EVO = { 1: [1, 3] };
   function cardArt(n, l) {
-    if (l === 1) return A.theme(n, 'cc-obj');
-    if (l === 2) return h('div', { class: 'cc-duo' }, A.parrot('cc-parrot'), A.theme(n, 'cc-small'));
+    if (EVO[n] && EVO[n].includes(l)) return A.img('evo_' + n + '_' + l, 'cc-evo ev' + l);
+    if (l === 1) return A.theme(n, 'cc-obj ev1');
+    if (l === 2) return A.obj(n, 'cc-obj ev2');
     return A.island(n);
   }
   function cardName(n, l) {
@@ -821,8 +824,8 @@
     return h(onclick ? 'button' : 'div', { class: 'cc' + metal + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
       h('div', { class: 'cc-top' },
         h('span', { class: 'cc-num' }, '×' + n),
-        h('span', { class: 'cc-lvl' }, l === 3 ? A.icon('flag') : l === 2 ? A.icon('steps') : A.theme(n))),
-      h('div', { class: 'cc-art' }, cardArt(n, l)),
+        h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, l).map(() => h('i')))),
+      h('div', { class: 'cc-art pat-' + n }, l > 1 ? h('span', { class: 'cc-glow' }) : null, cardArt(n, l)),
       h('div', { class: 'cc-foot' },
         h('div', { class: 'cc-name' }, cardName(n, l)),
         h('div', { class: 'cc-no' }, t('cardNo') + ' ' + no)));
