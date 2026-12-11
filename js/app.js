@@ -477,6 +477,10 @@
         pipsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
         !review && level === 1 ? tableBtn(n, null, 'in-game') : null,
+        // En el repaso (y en «Las que más te cuestan», que mezcla tablas) también se puede consultar la tabla de la operación actual.
+        review ? h('button', { class: 'table-btn in-game', 'aria-label': t('tableBtn'),
+          onclick: () => { window.Sound.tap(); showTable(round.n, null); } },
+          h('span', { class: 'tb-grid tb-img', 'aria-hidden': 'true' }, A.img('input_numbers'))) : null,
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
       review ? mascot('turtle', null, { small: true, pose: 'think' }) : null,
       round.showVisual ? mascot('parrot', t('cw_' + n), { small: true, pose: 'point', silent: true, cls: 'count-tip' }) : null,

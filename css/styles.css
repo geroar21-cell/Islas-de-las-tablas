@@ -1206,3 +1206,5 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
   .logo { flex-direction: column; gap: 2px; margin-top: 10px; }
   .logo .logo-icon.img3d { width: 2.6em; height: 2.6em; }
 }
+.tb-grid.tb-img { padding: 3px; background: #fff; }
+.tb-grid.tb-img .img3d, .tb-grid.tb-img img { width: 28px; height: 28px; display: block; }
