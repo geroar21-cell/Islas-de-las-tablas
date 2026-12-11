@@ -712,8 +712,9 @@
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
       if (!hadCard) { newCard = { n: r.n, l: r.level }; p.newCards = (p.newCards || 0) + 1; }
-      if (lockedAvatars(p).length > (p.chests || 0)) {
-        // El cofre sale al superar niveles, nuevos o repetidos: cada 2–5 niveles superados (al azar).
+      if ((!hadCard || r.level > 1) && lockedAvatars(p).length > (p.chests || 0)) {
+        // Cuentan para el cofre los niveles nuevos y los Plata/Oro repetidos (un Bronce repetido no):
+        // sale cada 2–5 niveles que cuentan (al azar).
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
         p.chestIn--;
         if (p.chestIn === 0) {
