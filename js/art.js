@@ -203,8 +203,10 @@
 
 
   // Islas y objetos ilustrados (imágenes propias del juego). Si una tabla aún no tiene, se usa el dibujo anterior.
-  const ISLE_IMG = { 1: true, 2: true, 3: true, 4: true };
-  const COUNT_IMG = { 1: true, 2: true, 3: true, 4: true };
+  const ISLE_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
+  const COUNT_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
+  // Objetos alargados: se muestran en tarjetas más anchas para que se cuenten bien.
+  const WIDE = { 4: true, 6: true, 8: true };
 
   function island(n) {
     const wrap = document.createElement('span');
@@ -266,7 +268,7 @@
     island,
     img,
     // Dibujo para contar: siempre con el número exacto de partes.
-    obj: (n, cls) => (COUNT_IMG[n] ? img('count_' + n, 'obj ' + (cls || '')) : COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
+    obj: (n, cls) => (COUNT_IMG[n] ? img('count_' + n, 'obj ' + (WIDE[n] ? 'wide ' : '') + (cls || '')) : COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
     // Imagen representativa de la tabla (mapa, cromos, cabeceras).
     theme: (n, cls) => (COUNT_IMG[n] ? img('count_' + n, 'theme ' + (cls || '')) : THEME_IMG[n] ? img(THEME_IMG[n], 'theme ' + (TINT[n] || '') + ' ' + (cls || ''))
       : el(svg('0 0 100 100', OBJ[n]), 'theme ' + (cls || ''))),

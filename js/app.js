@@ -144,6 +144,18 @@
     return wrap;
   }
 
+  // Si el dibujo no cabe con el teclado a la vista, se reduce lo justo (pantallas bajas).
+  function fitVisual() {
+    const v = document.querySelector('.visual-slot .visual');
+    if (!v) return;
+    v.style.zoom = '';
+    const over = document.documentElement.scrollHeight - window.innerHeight;
+    if (over <= 0) return;
+    const hgt = v.getBoundingClientRect().height;
+    if (hgt > 0) v.style.zoom = Math.max(0.45, (hgt - over - 6) / hgt).toFixed(3);
+  }
+  window.addEventListener('resize', () => fitVisual());
+
   // Botón recomendado: se marca y "respira" para guiar al alumno.
   const REC = ' rec';
 
@@ -479,7 +491,7 @@
     ui.feedbackEl.replaceChildren();
     ui.opEl.textContent = n + ' × ' + k;
     [...ui.pipsEl.children].forEach((pip, i) => pip.classList.toggle('current', i === idx));
-    if (round.showVisual) ui.visualSlot.replaceChildren(drawVisual(n, k));
+    if (round.showVisual) { ui.visualSlot.replaceChildren(drawVisual(n, k)); fitVisual(); }
     window.Voice.say(n + ' ' + t('times') + ' ' + k);
     round.locked = false;
   }
