@@ -928,8 +928,8 @@
     p.days = p.days || [];
     if (!p.days.includes(day)) p.days.push(day);
     if (p.days.length > 60) p.days = p.days.slice(-60);
-    if (now.getHours() < 9) f.early = true;
-    if (now.getHours() >= 20) f.night = true;
+    // «Madrugador» solo entre las 7 y las 9; no hay medalla por jugar de noche (no se premia usar el móvil a esas horas).
+    if (now.getHours() >= 7 && now.getHours() < 9) f.early = true;
     p.langs = p.langs || [];
     if (!p.langs.includes(window.LANG)) p.langs.push(window.LANG);
     if (isCalm()) f.calm = true;
@@ -1021,7 +1021,6 @@
     { id: 'chaosstreak', cat: 'chaos', icon: 'cloud_with_lightning', test: (p) => ((p.chaos && p.chaos.bestStreak) || 0) >= 25 },
     // secretos (se ven como «?» hasta conseguirlos)
     { id: 'early', cat: 'secret', icon: 'sunrise', test: F('early') },
-    { id: 'night', cat: 'secret', icon: 'crescent_moon', test: F('night') },
     { id: 'newlook', cat: 'secret', icon: 'artist_palette', test: F('newLook') },
     { id: 'polyglot', cat: 'secret', icon: 'globe_showing_europe-africa', test: (p) => (p.langs || []).length >= 2 },
     { id: 'calm', cat: 'secret', icon: 'butterfly', test: F('calm') },
@@ -1253,25 +1252,62 @@
     ], 'chaos-modal');
     window.Voice.say(t('chaosAppear') + ' ' + t('chaosIntro'));
   }
-  function chaosLadder(cd) {
+  // Cielo de tormenta (nubes, remolino y destello): misterioso pero amable.
+  function chaosSky(withSwirl) {
+    return h('div', { class: 'chaos-sky', 'aria-hidden': 'true' },
+      A.img('cloud', 'csky-cloud c1'), A.img('cloud', 'csky-cloud c2'), A.img('cloud', 'csky-cloud c3'),
+      withSwirl ? h('div', { class: 'csky-swirl' }) : null,
+      h('div', { class: 'csky-flash' }));
+  }
+  function chaosFlash() {
+    const f = document.querySelector('.csky-flash');
+    if (!f || isCalm()) return;
+    f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  }
+  // Camino en espiral que sube por el remolino: los niveles son piedras y el avatar está en el nivel actual.
+  // Por arriba se pierde entre las nubes: no se ve el final.
+  function chaosPath(cd, p) {
     const L = cd.level;
     const from = Math.max(1, L - 2);
-    const steps = range(from, from + 4).map((n) => h('div', { class: 'cl-step' + (n < L ? ' done' : n === L ? ' now' : ' next') },
-      n < L ? h('span', { class: 'cl-ok' }, '✔') : n > L ? A.img('locked', 'cl-lock') : null,
-      h('b', null, n)));
-    return h('div', { class: 'chaos-ladder' }, steps, h('div', { class: 'cl-step more' }, '…'));
+    const N = 7;
+    const pts = range(0, N - 1).map((j) => {
+      const tt = j / (N - 1);
+      return { n: from + j, x: 50 + (20 + 14 * tt) * Math.sin(j * 1.35 + 0.5), y: 64 - tt * 58 };
+    });
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('class', 'cpath-line');
+    const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    pl.setAttribute('points', [{ x: 50, y: 74 }].concat(pts).map((q) => q.x + ',' + q.y).join(' '));
+    pl.setAttribute('vector-effect', 'non-scaling-stroke');
+    svg.appendChild(pl);
+    const stones = pts.map((q, j) => {
+      const st = q.n < L ? 'done' : q.n === L ? 'now' : 'next';
+      return h('div', { class: 'cstone ' + st, style: { left: q.x + '%', top: q.y + '%', '--s': 1 - j * 0.07, opacity: j >= N - 2 ? (j === N - 1 ? 0.45 : 0.75) : 1 } },
+        h('b', null, q.n),
+        st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
+        st === 'now' ? h('span', { class: 'cs-av av-medal', style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
+    });
+    return h('div', { class: 'cpath' },
+      h('div', { class: 'cpath-funnel' }),
+      A.img('isle_chaos', 'cpath-isle'),
+      svg, stones,
+      h('div', { class: 'cpath-fog' }));
   }
   function showChaosHome() {
     const p = profile();
     const cd = chaosData(p);
     const cfg = chaosCfg(cd.level);
     screen(h('div', { class: 'screen screen-chaos' },
+      chaosSky(false),
       topBar(showMap),
       h('div', { class: 'chaos-hero' },
-        chaosArt('chaos-art-big'),
         h('h2', { class: 'chaos-title' }, t('chaosName')),
         h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))),
-      chaosLadder(cd),
+      h('div', { class: 'chaos-main' },
+      chaosPath(cd, p),
+      h('div', { class: 'chaos-side' },
       h('div', { class: 'chaos-goal' },
         h('div', { class: 'cg-level' }, t('chaosLevel', { n: cd.level })),
         h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
@@ -1279,7 +1315,7 @@
       cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
         h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
         h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
-      h('button', { class: 'btn primary big-go' + REC, onclick: startChaos }, t('go'))));
+      h('button', { class: 'btn primary big-go' + REC, onclick: startChaos }, t('go'))))));
     window.Voice.say(t('chaosLevel', { n: cd.level }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
   }
 
@@ -1355,6 +1391,7 @@
     chaos.ui = { heartsEl, countEl, countBar, streakEl, timerEl, timerBar, questionEl, answerEl, solutionEl, feedbackEl, choicesEl };
 
     screen(h('div', { class: 'screen screen-game chaos-game' },
+      chaosSky(true),
       h('header', { class: 'game-top' },
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { chaos.done = true; showChaosHome(); } }, '✖'),
         heartsEl,
@@ -1473,6 +1510,7 @@
       cs.best = Math.max(cs.best, cs.streak);
       window.Sound.correct();
       ui.answerEl.classList.add('good');
+      if (cs.streak % 5 === 0) chaosFlash();
       chaosUpdateBar();
       const id = setTimeout(() => { if (cs.done) return; if (cs.ok >= cs.cfg.target) chaosEnd('win'); else chaosShowQuestion(); }, 450);
       cleanupFns.push(() => clearTimeout(id));
@@ -1545,6 +1583,7 @@
       win ? mascot('parrot', res.newRank ? t('newRank') : t('parrotGreat'), { pose: 'party' }) : mascot('turtle', t('turtleCalm')),
     ];
     screen(h('div', { class: 'screen screen-result chaos-result' },
+      chaosSky(false),
       h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, t('chaosName')), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
       body,
       h('div', { class: 'actions' },

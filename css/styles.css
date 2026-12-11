@@ -1327,3 +1327,68 @@ body.calm .chaos-art.chaos-art-big { animation: none; }
 .chaos-art.cb-art { width: 76px; height: 66px; }
 .chaos-art.head-obj { width: 64px; height: 56px; }
 @media (max-width: 520px) { .chaos-art.chaos-art-big { width: 190px; height: 165px; } }
+
+/* v34 identidad de la Isla del caos: cielo de tormenta amable y camino en espiral */
+.screen-chaos, .chaos-game, .chaos-result { position: relative; isolation: isolate; background: none; }
+.chaos-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #ddd0ff 0%, transparent 60%), linear-gradient(#efe9ff, #f7f3ff 55%, #ece4ff); }
+.csky-cloud { position: absolute; width: 180px; height: 120px; opacity: .55; filter: hue-rotate(205deg) saturate(.7) brightness(1.05);
+  animation: csky-drift 26s ease-in-out infinite alternate; }
+.csky-cloud img { width: 100%; height: 100%; }
+.csky-cloud.c1 { left: -40px; top: 70px; }
+.csky-cloud.c2 { right: -50px; top: 150px; width: 220px; height: 145px; animation-duration: 34s; animation-direction: alternate-reverse; }
+.csky-cloud.c3 { left: 30%; top: -30px; width: 150px; height: 100px; opacity: .4; animation-duration: 40s; }
+@keyframes csky-drift { to { transform: translateX(60px); } }
+.csky-swirl { position: absolute; left: 50%; top: 34%; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; opacity: .22;
+  background: repeating-conic-gradient(from 0deg, #a58bff 0 12deg, transparent 12deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 18%, #000 30%, #000 50%, transparent 70%); mask: radial-gradient(circle, transparent 18%, #000 30%, #000 50%, transparent 70%);
+  animation: chaos-spin 30s linear infinite; }
+.csky-flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .95), rgba(200, 180, 255, .5) 40%, transparent 75%); opacity: 0; }
+.csky-flash.on { animation: csky-flash .9s ease-out; }
+@keyframes csky-flash { 0% { opacity: 0; } 12% { opacity: 1; } 22% { opacity: .3; } 32% { opacity: .8; } 100% { opacity: 0; } }
+body.calm .csky-cloud, body.calm .csky-swirl { animation: none; }
+/* camino en espiral */
+.chaos-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 40px; width: 100%; }
+.chaos-side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.cpath { position: relative; width: 340px; height: 440px; flex: none; }
+.cpath-funnel { position: absolute; left: 50%; top: 0; width: 300px; height: 82%; transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%);
+  background: repeating-linear-gradient(-28deg, rgba(150, 120, 255, .16) 0 18px, rgba(150, 120, 255, .05) 18px 40px);
+  background-size: 100% 200%; animation: cfunnel 6s linear infinite; }
+@keyframes cfunnel { to { background-position: 0 -200px; } }
+body.calm .cpath-funnel { animation: none; }
+.cpath-isle { position: absolute; left: 50%; bottom: -6px; width: 210px; height: 182px; transform: translateX(-50%); }
+.cpath-isle img { width: 100%; height: 100%; object-fit: contain; }
+.cpath-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cpath-line polyline { fill: none; stroke: #9b7bff; stroke-width: 4; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .8; }
+.cpath-fog { position: absolute; left: -20px; right: -20px; top: -10px; height: 90px; pointer-events: none;
+  background: linear-gradient(#f1ebff, rgba(241, 235, 255, 0)); }
+.cstone { position: absolute; width: calc(52px * var(--s)); height: calc(40px * var(--s)); transform: translate(-50%, -50%);
+  border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; display: grid; place-items: center; font-weight: 900; font-size: calc(19px * var(--s));
+  background: linear-gradient(#8f86a8, #5e5478); color: #fff; box-shadow: 0 5px 0 #3e3554, 0 8px 12px rgba(40, 20, 90, .25); }
+.cstone.done { background: linear-gradient(#a98bff, #6b3fd6); box-shadow: 0 5px 0 #4a2a9e, 0 0 16px rgba(155, 123, 255, .7); }
+.cstone.next { background: linear-gradient(#cfc8de, #a99fbf); box-shadow: 0 5px 0 #8a7fa3; color: #f5f2fb; }
+.cstone.now { width: 64px; height: 48px; font-size: 22px; background: linear-gradient(#ffb27a, #ff7f50); box-shadow: 0 5px 0 #c85a30, 0 0 0 4px #fff, 0 0 22px rgba(255, 150, 90, .8); }
+.cstone .cs-ok { position: absolute; right: -6px; top: -8px; width: 20px; height: 20px; border-radius: 50%; background: #2fb37a; color: #fff;
+  font-size: 12px; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.cstone .cs-av { position: absolute; left: 50%; bottom: 100%; width: 46px; height: 46px; --rw: 3px; transform: translate(-50%, -8px);
+  animation: cs-hop 2.4s ease-in-out infinite; }
+@keyframes cs-hop { 50% { transform: translate(-50%, -14px); } }
+body.calm .cstone .cs-av { animation: none; }
+.chaos-hero { margin-bottom: -6px; }
+@media (max-width: 520px) {
+  .cpath { width: 300px; height: 400px; }
+  .cpath-funnel { width: 260px; }
+  .csky-swirl { width: 420px; height: 420px; margin: -210px 0 0 -210px; }
+}
+/* v34b ajustes */
+.csky-cloud { filter: grayscale(1) sepia(.35) hue-rotate(215deg) brightness(1.08); opacity: .6; }
+.csky-swirl { top: 30%; width: 380px; height: 380px; margin: -190px 0 0 -190px; opacity: .5; background: none; -webkit-mask: none; mask: none;
+  border: 3px dashed rgba(155, 123, 255, .45); animation: chaos-spin 26s linear infinite; }
+.csky-swirl::before, .csky-swirl::after { content: ''; position: absolute; border-radius: 50%; border: 3px dashed rgba(155, 123, 255, .4); }
+.csky-swirl::before { inset: 50px; animation: chaos-spin 14s linear infinite reverse; }
+.csky-swirl::after { inset: 105px; border-style: dotted; border-width: 4px; animation: chaos-spin 9s linear infinite; }
+body.calm .csky-swirl::before, body.calm .csky-swirl::after { animation: none; }
+.cpath-fog { display: none; }
+.cpath-funnel { -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
+@media (max-width: 520px) { .csky-swirl { width: 300px; height: 300px; margin: -150px 0 0 -150px; } .csky-swirl::before { inset: 40px; } .csky-swirl::after { inset: 85px; } }
