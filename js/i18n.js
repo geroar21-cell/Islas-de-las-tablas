@@ -133,6 +133,7 @@ window.I18N = {
     chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo personaje!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
     th_1: '1 coco', th_2: '2 ruedas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 brazos',
     th_6: '6 guisantes', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arándanos', th_10: '10 monedas',
+    cw_1: '¡Cuenta los cocos!', cw_2: '¡Cuenta las ruedas!', cw_3: '¡Cuenta las hojas!', cw_4: '¡Cuenta las ruedas!', cw_5: '¡Cuenta los brazos!', cw_6: '¡Cuenta los guisantes!', cw_7: '¡Cuenta los puntos!', cw_8: '¡Cuenta las onzas!', cw_9: '¡Cuenta los arándanos!', cw_10: '¡Cuenta las monedas!',
   },
 };
 
@@ -210,6 +211,7 @@ window.I18N.en = {
   chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New character!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
   th_1: '1 coconut', th_2: '2 wheels', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 arms',
   th_6: '6 peas', th_7: '7 spots', th_8: '8 squares', th_9: '9 blueberries', th_10: '10 coins',
+  cw_1: 'Count the coconuts!', cw_2: 'Count the wheels!', cw_3: 'Count the leaves!', cw_4: 'Count the wheels!', cw_5: 'Count the arms!', cw_6: 'Count the peas!', cw_7: 'Count the spots!', cw_8: 'Count the squares!', cw_9: 'Count the blueberries!', cw_10: 'Count the coins!',
 };
 
 /* ---------- Català · Valencià ---------- */
@@ -286,6 +288,7 @@ window.I18N.ca = {
   chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou personatge!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
   th_1: '1 coco', th_2: '2 rodes', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 braços',
   th_6: '6 pèsols', th_7: '7 punts', th_8: '8 quadradets', th_9: '9 nabius', th_10: '10 monedes',
+  cw_1: 'Compta els cocos!', cw_2: 'Compta les rodes!', cw_3: 'Compta les fulles!', cw_4: 'Compta les rodes!', cw_5: 'Compta els braços!', cw_6: 'Compta els pèsols!', cw_7: 'Compta els punts!', cw_8: 'Compta els quadradets!', cw_9: 'Compta els nabius!', cw_10: 'Compta les monedes!',
 };
 
 /* ---------- Galego ---------- */
@@ -362,6 +365,7 @@ window.I18N.gl = {
   chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo personaxe!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 brazos',
   th_6: '6 chícharos', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arandos', th_10: '10 moedas',
+  cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as follas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os brazos!', cw_6: 'Conta os chícharos!', cw_7: 'Conta os puntos!', cw_8: 'Conta as onzas!', cw_9: 'Conta os arandos!', cw_10: 'Conta as moedas!',
 };
 
 /* ---------- Euskara ---------- */
@@ -438,6 +442,7 @@ window.I18N.eu = {
   chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Pertsonaia berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
   th_1: '1 koko', th_2: '2 gurpil', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 beso',
   th_6: '6 ilar', th_7: '7 puntu', th_8: '8 ontza', th_9: '9 ahabi', th_10: '10 txanpon',
+  cw_1: 'Zenbatu kokoak!', cw_2: 'Zenbatu gurpilak!', cw_3: 'Zenbatu hostoak!', cw_4: 'Zenbatu gurpilak!', cw_5: 'Zenbatu besoak!', cw_6: 'Zenbatu ilarrak!', cw_7: 'Zenbatu puntuak!', cw_8: 'Zenbatu ontzak!', cw_9: 'Zenbatu ahabiak!', cw_10: 'Zenbatu txanponak!',
 };
 
 /* ---------- Français ---------- */
@@ -515,6 +520,7 @@ window.I18N.fr = {
   chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouveau personnage\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
   th_1: '1 noix de coco', th_2: '2 roues', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 bras',
   th_6: '6 petits pois', th_7: '7 points', th_8: '8 carrés', th_9: '9 myrtilles', th_10: '10 pièces',
+  cw_1: 'Compte les noix de coco !', cw_2: 'Compte les roues !', cw_3: 'Compte les feuilles !', cw_4: 'Compte les roues !', cw_5: 'Compte les bras !', cw_6: 'Compte les petits pois !', cw_7: 'Compte les points !', cw_8: 'Compte les carrés !', cw_9: 'Compte les myrtilles !', cw_10: 'Compte les pièces !',
 };
 
 /* ---------- Italiano ---------- */
@@ -591,6 +597,7 @@ window.I18N.it = {
   chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo personaggio!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
   th_1: '1 noce di cocco', th_2: '2 ruote', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 braccia',
   th_6: '6 piselli', th_7: '7 puntini', th_8: '8 quadretti', th_9: '9 mirtilli', th_10: '10 monete',
+  cw_1: 'Conta le noci di cocco!', cw_2: 'Conta le ruote!', cw_3: 'Conta le foglie!', cw_4: 'Conta le ruote!', cw_5: 'Conta le braccia!', cw_6: 'Conta i piselli!', cw_7: 'Conta i puntini!', cw_8: 'Conta i quadretti!', cw_9: 'Conta i mirtilli!', cw_10: 'Conta le monete!',
 };
 
 /* ---------- Português ---------- */
@@ -667,6 +674,7 @@ window.I18N.pt = {
   chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Nova personagem!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 braços',
   th_6: '6 ervilhas', th_7: '7 pintas', th_8: '8 quadrados', th_9: '9 mirtilos', th_10: '10 moedas',
+  cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as folhas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os braços!', cw_6: 'Conta as ervilhas!', cw_7: 'Conta as pintas!', cw_8: 'Conta os quadrados!', cw_9: 'Conta os mirtilos!', cw_10: 'Conta as moedas!',
 };
 
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */

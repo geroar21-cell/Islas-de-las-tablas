@@ -82,7 +82,7 @@
   function mascot(kind, text, opts) {
     const pose = opts && opts.pose;
     const icon = kind === 'turtle' ? window.ART.turtle(null, pose) : window.ART.parrot(null, pose);
-    const el = h('div', { class: 'mascot mascot-' + kind + (opts && opts.small ? ' small' : '') },
+    const el = h('div', { class: 'mascot mascot-' + kind + (opts && opts.small ? ' small' : '') + (opts && opts.cls ? ' ' + opts.cls : '') },
       h('div', { class: 'mascot-icon', 'aria-hidden': 'true' }, icon),
       text ? h('div', { class: 'bubble' }, text) : null);
     el.addEventListener('click', () => text && window.Voice.say(text));
@@ -416,6 +416,7 @@
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
       review ? mascot('turtle', null, { small: true, pose: 'think' }) : null,
+      round.showVisual ? mascot('parrot', t('cw_' + n), { small: true, pose: 'point', silent: true, cls: 'count-tip' }) : null,
       visualSlot,
       h('div', { class: 'question' }, opEl, h('span', { class: 'eq' }, '='), answerEl, solutionEl),
       feedbackEl,

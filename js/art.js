@@ -202,9 +202,14 @@
   };
 
 
+  // Islas y objetos ilustrados (imágenes propias del juego). Si una tabla aún no tiene, se usa el dibujo anterior.
+  const ISLE_IMG = { 1: true, 2: true, 3: true, 4: true };
+  const COUNT_IMG = { 1: true, 2: true, 3: true, 4: true };
+
   function island(n) {
     const wrap = document.createElement('span');
     wrap.className = 'island-art';
+    if (ISLE_IMG[n]) { wrap.classList.add('isle'); wrap.appendChild(img('isle_' + n, 'isle-img')); return wrap; }
     wrap.innerHTML = islandBase(n);
     ISLANDS[n].forEach(([name, x, b, w, extra]) => {
       const piece = name.startsWith('obj') ? el(svg('0 0 100 100', OBJ[name.slice(3)]), 'piece ' + (extra || ''))
@@ -261,9 +266,9 @@
     island,
     img,
     // Dibujo para contar: siempre con el número exacto de partes.
-    obj: (n, cls) => (COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
+    obj: (n, cls) => (COUNT_IMG[n] ? img('count_' + n, 'obj ' + (cls || '')) : COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
     // Imagen representativa de la tabla (mapa, cromos, cabeceras).
-    theme: (n, cls) => (THEME_IMG[n] ? img(THEME_IMG[n], 'theme ' + (TINT[n] || '') + ' ' + (cls || ''))
+    theme: (n, cls) => (COUNT_IMG[n] ? img('count_' + n, 'theme ' + (cls || '')) : THEME_IMG[n] ? img(THEME_IMG[n], 'theme ' + (TINT[n] || '') + ' ' + (cls || ''))
       : el(svg('0 0 100 100', OBJ[n]), 'theme ' + (cls || ''))),
     // Mascotas con varias posturas: talk, point, party, think (y calm la tortuga).
     parrot: (cls, pose) => img('parrot_' + (pose || 'talk'), 'mascot-img ' + (cls || '')),
