@@ -949,3 +949,23 @@ body.calm .pflag-cloth { animation: none; }
 .mascot.small .bubble { margin-top: 2px; }
 .mascot.small .bubble::before { top: 9px; }
 .mascot-turtle.small .bubble { margin-top: 10px; }
+
+/* v15 · mascotas nuevas (loro capitán y tortuga sabia), mirando a su bocadillo.
+   El pico del bocadillo queda a la altura de la boca (≈ 38 % de la altura de la imagen). */
+.mascot-icon, .mascot-turtle .mascot-icon { width: 120px; height: 120px; }
+.mascot.small .mascot-icon, .mascot-turtle.small .mascot-icon { width: 86px; height: 86px; }
+.mascot .bubble { margin-top: 22px; }
+.mascot-turtle .bubble { margin-top: 24px; }
+.mascot.small .bubble { margin-top: 12px; }
+.mascot-turtle.small .bubble { margin-top: 14px; }
+.mascot .bubble::before { top: 12px; }
+.mascot.small .bubble::before { top: 9px; }
+.mascot-img img { object-position: bottom; }
+.hint-turtle { width: 54px; height: 54px; }
+.hard-turtle { width: 64px; height: 64px; }
+@media (max-width: 520px) {
+  .mascot-icon, .mascot-turtle .mascot-icon { width: 96px; height: 96px; }
+  .mascot .bubble, .mascot-turtle .bubble { margin-top: 14px; }
+  .mascot.small .mascot-icon, .mascot-turtle.small .mascot-icon { width: 76px; height: 76px; }
+  .mascot.small .bubble, .mascot-turtle.small .bubble { margin-top: 9px; }
+}

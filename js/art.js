@@ -265,8 +265,9 @@
     // Imagen representativa de la tabla (mapa, cromos, cabeceras).
     theme: (n, cls) => (THEME_IMG[n] ? img(THEME_IMG[n], 'theme ' + (TINT[n] || '') + ' ' + (cls || ''))
       : el(svg('0 0 100 100', OBJ[n]), 'theme ' + (cls || ''))),
-    parrot: (cls) => img('parrot', 'flip ' + (cls || '')),
-    turtle: (cls) => img('turtle', 'flip ' + (cls || '')),
+    // Mascotas con varias posturas: talk, point, party, think (y calm la tortuga).
+    parrot: (cls, pose) => img('parrot_' + (pose || 'talk'), 'mascot-img ' + (cls || '')),
+    turtle: (cls, pose) => img('turtle_' + (pose || 'talk'), 'mascot-img ' + (cls || '')),
     icon: (name, cls) => img(ICON_IMG[name] || name, 'icon ' + (cls || '')),
     avatar: (emoji, cls) => (AVATAR_IMG[emoji] ? img(AVATAR_IMG[emoji], 'avatar-img ' + (cls || '')) : document.createTextNode(emoji)),
   };

@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-7a96c5db5c';
+const CACHE = 'islas-dc59272001';
 const FILES = [
   './',
   'index.html',
@@ -95,7 +95,10 @@ const FILES = [
   'img/otter.webp',
   'img/owl.webp',
   'img/panda.webp',
-  'img/parrot.webp',
+  'img/parrot_party.webp',
+  'img/parrot_point.webp',
+  'img/parrot_talk.webp',
+  'img/parrot_think.webp',
   'img/party_popper.webp',
   'img/peacock.webp',
   'img/pencil.webp',
@@ -130,7 +133,11 @@ const FILES = [
   'img/triangular_flag.webp',
   'img/trophy.webp',
   'img/tropical_fish.webp',
-  'img/turtle.webp',
+  'img/turtle_calm.webp',
+  'img/turtle_party.webp',
+  'img/turtle_point.webp',
+  'img/turtle_talk.webp',
+  'img/turtle_think.webp',
   'img/umbrella_on_ground.webp',
   'img/unicorn.webp',
   'img/vertical_traffic_light.webp',

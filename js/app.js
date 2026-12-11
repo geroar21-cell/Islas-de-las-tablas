@@ -80,7 +80,8 @@
 
   /* ---------- mascotas ---------- */
   function mascot(kind, text, opts) {
-    const icon = kind === 'turtle' ? window.ART.turtle() : window.ART.parrot();
+    const pose = opts && opts.pose;
+    const icon = kind === 'turtle' ? window.ART.turtle(null, pose) : window.ART.parrot(null, pose);
     const el = h('div', { class: 'mascot mascot-' + kind + (opts && opts.small ? ' small' : '') },
       h('div', { class: 'mascot-icon', 'aria-hidden': 'true' }, icon),
       text ? h('div', { class: 'bubble' }, text) : null);
@@ -270,11 +271,11 @@
         A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
         h('div', { class: 'islands' }, islands)),
       hard.length >= 3 ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
-        A.turtle('hard-turtle'),
+        A.turtle('hard-turtle', 'calm'),
         h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
         h('span', { class: 'hard-count' }, Math.min(hard.length, 10))) : null,
-      p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true })
-        : mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
+      p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point' })
+        : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point' })));
   }
 
   /* ---------- isla ---------- */
@@ -337,12 +338,12 @@
         h('div', { class: 'island-title' }, '×' + n),
         h('div', { class: 'island-sub' }, t('th_' + n))),
       h('div', { class: 'levels' }, cards),
-      mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true })));
+      mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true, pose: pr.conquered ? 'party' : 'point' })));
   }
 
   function warnSkip(n, l, rec) {
     openOverlay([
-      mascot('parrot', t('parrotWarn')),
+      mascot('parrot', t('parrotWarn'), { pose: 'point' }),
       h('div', { class: 'row big-choices' },
         h('button', { class: 'btn primary' + REC, onclick: () => playLevel(n, rec) },
           levelIcon(rec, n, 'bi'), h('span', null, t('level' + rec))),
@@ -414,7 +415,7 @@
         pipsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
-      review ? mascot('turtle', null, { small: true }) : null,
+      review ? mascot('turtle', null, { small: true, pose: 'think' }) : null,
       visualSlot,
       h('div', { class: 'question' }, opEl, h('span', { class: 'eq' }, '='), answerEl, solutionEl),
       feedbackEl,
@@ -543,7 +544,7 @@
       // Pista conmutativa: si ya domina la otra tabla, la tortuga le recuerda que es lo mismo
       const pk = profile().progress[k];
       const comm = k !== n && pk && [1, 2, 3].some((l) => pk.levels[l].passed);
-      if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle'), h('span', null, t('hintComm', { a: n, b: k }))));
+      if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, t('hintComm', { a: n, b: k }))));
       setTimeout(next, comm ? 3600 : 2200);
     }
     window.Store.save();
@@ -635,7 +636,7 @@
     const actions = [];
     if (!perfect) {
       actions.push(h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
-        A.turtle('bi'), h('span', null, t('reviewErrors'))));
+        A.turtle('bi', 'calm'), h('span', null, t('reviewErrors'))));
     }
     actions.push(h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => playLevel(r.n, r.level) },
       A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))));
@@ -658,7 +659,7 @@
           if (!profile().chests) document.querySelectorAll('.screen-result .chest-btn').forEach((b) => b.remove());
         }) },
         A.chest('chest-mini'), h('span', { class: 'lbl' }, t('chestTitle'))) : null,
-      mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
+      mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat'), { pose: 'party' }),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
       h('div', { class: 'result-line' },
@@ -705,7 +706,7 @@
     screen(h('div', { class: 'screen screen-review', style: icStyle(n) },
       topBar(() => showIsland(n)),
       h('h2', { class: 'review-title' }, t('reviewErrors')),
-      mascot('turtle', t('turtleReview')),
+      mascot('turtle', t('turtleReview'), { pose: 'think' }),
       h('div', { class: 'review-list' }, items),
       h('div', { class: 'actions' },
         h('button', { class: 'btn primary' + REC, onclick: () => startRound(n, level, { review: true, ops: ks }) },
@@ -721,10 +722,10 @@
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
-      mascot('turtle', done ? t('turtleReviewDone') : t('turtleCalm')),
+      mascot('turtle', done ? t('turtleReviewDone') : t('turtleCalm'), { pose: done ? 'party' : 'talk' }),
       h('div', { class: 'actions' },
         !done ? h('button', { class: 'btn review-btn' + REC, onclick: () => showReview(r.n, r.level, errors) },
-          A.turtle('bi'), h('span', null, t('reviewErrors'))) : null,
+          A.turtle('bi', 'calm'), h('span', null, t('reviewErrors'))) : null,
         h('button', { class: 'btn primary' + (done ? REC : ''), onclick: () => playLevel(r.n, r.level) },
           levelIcon(r.level, r.n, 'bi'), h('span', { class: 'lbl' }, t('level' + r.level))),
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: () => showIsland(r.n) }, window.ART.icon('map', 'bi')))));
@@ -873,7 +874,7 @@
     // esfuerzo
     { id: 'retry', cat: 'effort', icon: 'seedling', test: F('retry') },
     { id: 'persist', cat: 'effort', icon: 'snail', test: F('persist') },
-    { id: 'review1', cat: 'effort', icon: 'turtle', test: (p) => reviews(p) >= 1 },
+    { id: 'review1', cat: 'effort', icon: 'turtle_calm', test: (p) => reviews(p) >= 1 },
     { id: 'review5', cat: 'effort', icon: 'owl', test: (p) => reviews(p) >= 5 },
     { id: 'fixed', cat: 'effort', icon: 'light_bulb', test: F('fixed') },
     // colección
@@ -1031,11 +1032,11 @@
     const p = profile();
     const more = hardPairs(p).length >= 3;
     screen(h('div', { class: 'screen screen-result hard-result' },
-      h('div', { class: 'result-head' }, A.turtle('head-obj'), h('span', null, t('hardTitle'))),
+      h('div', { class: 'result-head' }, A.turtle('head-obj', 'calm'), h('span', null, t('hardTitle'))),
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
-      mascot('turtle', errors.length ? t('turtleCalm') : t('hardDone')),
+      mascot('turtle', errors.length ? t('turtleCalm') : t('hardDone'), { pose: errors.length ? 'talk' : 'party' }),
       h('div', { class: 'actions' },
         more ? h('button', { class: 'btn primary' + REC, onclick: startHard }, A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))) : null,
         h('button', { class: 'btn' + (more ? ' ghost' : ' primary' + REC), 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
