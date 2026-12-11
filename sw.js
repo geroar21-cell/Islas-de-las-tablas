@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-38f2b243a6';
+const CACHE = 'islas-f1a987bfbe';
 const FILES = [
   './',
   'index.html',
@@ -37,6 +37,7 @@ const FILES = [
   'img/coconut.webp',
   'img/coin.webp',
   'img/comet.webp',
+  'img/conquest_flag.webp',
   'img/cookie.webp',
   'img/count_1.webp',
   'img/count_10.webp',

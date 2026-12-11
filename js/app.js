@@ -318,9 +318,10 @@
 
   // Bandera de isla conquistada, con el personaje del jugador.
   function playerFlag(p) {
-    return h('span', { class: 'pflag', 'aria-hidden': 'true' },
-      h('i', { class: 'pflag-pole' }),
-      h('span', { class: 'pflag-cloth' }, h('span', { class: 'pflag-av' }, A.avatar(p.avatar))));
+    // Bandera clavada en la orilla, a un lado, para no tapar la isla; en el círculo, el personaje del jugador.
+    return h('span', { class: 'pflag2', 'aria-hidden': 'true' },
+      A.img('conquest_flag', 'pflag2-img'),
+      h('span', { class: 'pflag2-av' }, A.avatar(p.avatar)));
   }
 
   function showIsland(n) {
