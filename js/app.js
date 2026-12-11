@@ -859,12 +859,21 @@
         h('div', { class: 'cc-no' }, t('cardNo') + ' ' + no)));
   }
 
-  function showAlbum() {
+  // Posición del álbum al abrir un cromo, para volver al mismo sitio.
+  let albumPos = null;
+  function openFromAlbum(n, l) {
+    const list = overlay.querySelector('.album2'), modal = overlay.querySelector('.modal');
+    albumPos = { list: list ? list.scrollTop : 0, modal: modal ? modal.scrollTop : 0, win: window.scrollY };
+    showCard(n, l, () => showAlbum(true));
+  }
+  function showAlbum(restore) {
     const p = profile();
+    const pos = restore === true ? albumPos : null;
+    albumPos = null;
     if (p.newCards) { p.newCards = 0; window.Store.save(); document.querySelectorAll('.album-btn').forEach((b) => b.classList.remove('has-new')); }
     const rows = range(1, 10).map((n) => h('div', { class: 'album-row', style: icStyle(n) },
       h('div', { class: 'album-tag' }, '×' + n),
-      h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => showCard(n, l))))));
+      h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => openFromAlbum(n, l))))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
@@ -872,6 +881,12 @@
       h('div', { class: 'album2' }, rows),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
+    if (pos) {
+      const list = overlay.querySelector('.album2'), modal = overlay.querySelector('.modal');
+      if (list) list.scrollTop = pos.list;
+      if (modal) modal.scrollTop = pos.modal;
+      window.scrollTo(0, pos.win);
+    }
   }
   // onBack: a dónde vuelve el botón (por defecto, al álbum). Pulsar fuera del cromo siempre cierra.
   function showCard(n, l, onBack) {
