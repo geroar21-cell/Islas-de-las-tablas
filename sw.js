@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-15652b9083';
+const CACHE = 'islas-84821095d3';
 const FILES = [
   './',
   'index.html',
@@ -63,6 +63,9 @@ const FILES = [
   'img/dolphin.webp',
   'img/dragon.webp',
   'img/elephant.webp',
+  'img/evo_10_1.webp',
+  'img/evo_10_2.webp',
+  'img/evo_10_3.webp',
   'img/evo_1_1.webp',
   'img/evo_1_3.webp',
   'img/evo_2_1.webp',
