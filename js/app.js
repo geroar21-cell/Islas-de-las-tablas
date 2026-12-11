@@ -1,4 +1,4 @@
-/* Islas de las Tablas: lógica principal */
+/* Viaje X las islas: lógica principal */
 (function () {
   const app = document.getElementById('app');
   const overlay = document.getElementById('overlay');

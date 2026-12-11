@@ -1,6 +1,6 @@
 {
-  "name": "Islas de las Tablas",
-  "short_name": "Islas Tablas",
+  "name": "Viaje X las islas",
+  "short_name": "Viaje X",
   "description": "Juego para aprender las tablas de multiplicar del 1 al 10.",
   "start_url": "./",
   "scope": "./",

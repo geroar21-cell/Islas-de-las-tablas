@@ -1,4 +1,4 @@
-# 🏝️ Islas de las Tablas
+# 🏝️ Viaje X las islas
 
 Juego didáctico para aprender las tablas de multiplicar del 1 al 10 mediante **abstracción progresiva** y **gamificación**.
 
