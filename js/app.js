@@ -817,11 +817,8 @@
     const got = hasCard(p, n, l);
     const no = String((n - 1) * 3 + l).padStart(2, '0');
     const metal = ' ' + METALS[l];
-    if (!got) {
-      return h('div', { class: 'cc locked' + metal + (cls ? ' ' + cls : ''), style: icStyle(n) },
-        h('div', { class: 'cc-back' }, h('span', { class: 'cc-q' }, '?'), h('span', { class: 'cc-back-num' }, '×' + n)));
-    }
-    return h(onclick ? 'button' : 'div', { class: 'cc' + metal + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
+    // Los que faltan se ven igual, pero en gris claro: así se sabe qué cromo se gana en cada sitio.
+    return h(onclick ? 'button' : 'div', { class: 'cc' + (got ? '' : ' missing') + metal + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
       h('div', { class: 'cc-top' },
         h('span', { class: 'cc-num' }, '×' + n),
         h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, l).map(() => h('i')))),

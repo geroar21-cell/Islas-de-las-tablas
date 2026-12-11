@@ -1102,3 +1102,9 @@ body.calm .cc-glow { animation: none; }
 .cc.bronze .cc-gems i { background: linear-gradient(135deg, #f8d2ad, #b8692c); }
 .cc.silver .cc-gems i { background: linear-gradient(135deg, #ffffff, #8d9aa6); }
 .cc.gold .cc-gems i { background: linear-gradient(135deg, #fff6c2, #e0a800); }
+
+/* ===== v20 · cromos aún no conseguidos: el mismo cromo en gris claro ===== */
+.cc.missing { filter: grayscale(1) contrast(.75) brightness(1.12); opacity: .55; box-shadow: none; }
+.cc.missing::after, .cc.missing .cc-glow { animation: none; display: none; }
+.cc.missing .cc-art img { filter: none; }
+button.cc.missing:hover { transform: none; }
