@@ -321,7 +321,7 @@
   // Cada isla clava su bandera con una inclinación algo distinta.
   const FLAG_TILT = [0, -7, 5, -3, 8, -5, 3, -9, 6, -2, 4];
   // Punto de tierra libre de cada isla donde se clava el palo (en % del dibujo de la isla: x, y).
-  const FLAG_SPOT = [null, [74, 64], [80, 60], [82, 42], [80, 56], [83, 46], [80, 68], [82, 56], [85, 58], [83, 62], [85, 62]];
+  const FLAG_SPOT = [null, [83, 46], [84, 50], [82, 48], [81, 52], [83, 46], [80, 68], [87, 48], [85, 58], [83, 62], [85, 62]];
   // Alto de cada dibujo de isla (todos miden 520 de ancho).
   const ISLE_H = [0, 322, 381, 372, 317, 337, 322, 317, 345, 344, 332];
   function playerFlag(p, n) {
@@ -478,7 +478,7 @@
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { round.done = true; review ? showMap() : showIsland(n); } }, '✖'),
         pipsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
-        !review && level === 1 ? tableBtn(n, () => round && round.ks[round.idx], 'in-game') : null,
+        !review && level === 1 ? tableBtn(n, null, 'in-game') : null,
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
       review ? mascot('turtle', null, { small: true, pose: 'think' }) : null,
       round.showVisual ? mascot('parrot', t('cw_' + n), { small: true, pose: 'point', silent: true, cls: 'count-tip' }) : null,
