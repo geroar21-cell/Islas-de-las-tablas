@@ -134,6 +134,7 @@ window.I18N = {
     th_1: '1 coco', th_2: '2 ruedas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 brazos',
     th_6: '6 guisantes', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arándanos', th_10: '10 monedas',
     cw_1: '¡Cuenta los cocos!', cw_2: '¡Cuenta las ruedas!', cw_3: '¡Cuenta las hojas!', cw_4: '¡Cuenta las ruedas!', cw_5: '¡Cuenta los brazos!', cw_6: '¡Cuenta los guisantes!', cw_7: '¡Cuenta los puntos!', cw_8: '¡Cuenta las onzas!', cw_9: '¡Cuenta los arándanos!', cw_10: '¡Cuenta las monedas!',
+    tableBtn: 'Ver la tabla', tableTitle: 'Tabla del {n}',
   },
 };
 
@@ -212,6 +213,7 @@ window.I18N.en = {
   th_1: '1 coconut', th_2: '2 wheels', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 arms',
   th_6: '6 peas', th_7: '7 spots', th_8: '8 squares', th_9: '9 blueberries', th_10: '10 coins',
   cw_1: 'Count the coconuts!', cw_2: 'Count the wheels!', cw_3: 'Count the leaves!', cw_4: 'Count the wheels!', cw_5: 'Count the arms!', cw_6: 'Count the peas!', cw_7: 'Count the spots!', cw_8: 'Count the squares!', cw_9: 'Count the blueberries!', cw_10: 'Count the coins!',
+  tableBtn: 'See the table', tableTitle: '{n} times table',
 };
 
 /* ---------- Català · Valencià ---------- */
@@ -289,6 +291,7 @@ window.I18N.ca = {
   th_1: '1 coco', th_2: '2 rodes', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 braços',
   th_6: '6 pèsols', th_7: '7 punts', th_8: '8 quadradets', th_9: '9 nabius', th_10: '10 monedes',
   cw_1: 'Compta els cocos!', cw_2: 'Compta les rodes!', cw_3: 'Compta les fulles!', cw_4: 'Compta les rodes!', cw_5: 'Compta els braços!', cw_6: 'Compta els pèsols!', cw_7: 'Compta els punts!', cw_8: 'Compta els quadradets!', cw_9: 'Compta els nabius!', cw_10: 'Compta les monedes!',
+  tableBtn: 'Veure la taula', tableTitle: 'Taula del {n}',
 };
 
 /* ---------- Galego ---------- */
@@ -366,6 +369,7 @@ window.I18N.gl = {
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 brazos',
   th_6: '6 chícharos', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arandos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as follas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os brazos!', cw_6: 'Conta os chícharos!', cw_7: 'Conta os puntos!', cw_8: 'Conta as onzas!', cw_9: 'Conta os arandos!', cw_10: 'Conta as moedas!',
+  tableBtn: 'Ver a táboa', tableTitle: 'Táboa do {n}',
 };
 
 /* ---------- Euskara ---------- */
@@ -443,6 +447,7 @@ window.I18N.eu = {
   th_1: '1 koko', th_2: '2 gurpil', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 beso',
   th_6: '6 ilar', th_7: '7 puntu', th_8: '8 ontza', th_9: '9 ahabi', th_10: '10 txanpon',
   cw_1: 'Zenbatu kokoak!', cw_2: 'Zenbatu gurpilak!', cw_3: 'Zenbatu hostoak!', cw_4: 'Zenbatu gurpilak!', cw_5: 'Zenbatu besoak!', cw_6: 'Zenbatu ilarrak!', cw_7: 'Zenbatu puntuak!', cw_8: 'Zenbatu ontzak!', cw_9: 'Zenbatu ahabiak!', cw_10: 'Zenbatu txanponak!',
+  tableBtn: 'Ikusi taula', tableTitle: '{n}aren taula',
 };
 
 /* ---------- Français ---------- */
@@ -521,6 +526,7 @@ window.I18N.fr = {
   th_1: '1 noix de coco', th_2: '2 roues', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 bras',
   th_6: '6 petits pois', th_7: '7 points', th_8: '8 carrés', th_9: '9 myrtilles', th_10: '10 pièces',
   cw_1: 'Compte les noix de coco !', cw_2: 'Compte les roues !', cw_3: 'Compte les feuilles !', cw_4: 'Compte les roues !', cw_5: 'Compte les bras !', cw_6: 'Compte les petits pois !', cw_7: 'Compte les points !', cw_8: 'Compte les carrés !', cw_9: 'Compte les myrtilles !', cw_10: 'Compte les pièces !',
+  tableBtn: 'Voir la table', tableTitle: 'Table de {n}',
 };
 
 /* ---------- Italiano ---------- */
@@ -598,6 +604,7 @@ window.I18N.it = {
   th_1: '1 noce di cocco', th_2: '2 ruote', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 braccia',
   th_6: '6 piselli', th_7: '7 puntini', th_8: '8 quadretti', th_9: '9 mirtilli', th_10: '10 monete',
   cw_1: 'Conta le noci di cocco!', cw_2: 'Conta le ruote!', cw_3: 'Conta le foglie!', cw_4: 'Conta le ruote!', cw_5: 'Conta le braccia!', cw_6: 'Conta i piselli!', cw_7: 'Conta i puntini!', cw_8: 'Conta i quadretti!', cw_9: 'Conta i mirtilli!', cw_10: 'Conta le monete!',
+  tableBtn: 'Vedi la tabellina', tableTitle: 'Tabellina del {n}',
 };
 
 /* ---------- Português ---------- */
@@ -675,6 +682,7 @@ window.I18N.pt = {
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 braços',
   th_6: '6 ervilhas', th_7: '7 pintas', th_8: '8 quadrados', th_9: '9 mirtilos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as folhas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os braços!', cw_6: 'Conta as ervilhas!', cw_7: 'Conta as pintas!', cw_8: 'Conta os quadrados!', cw_9: 'Conta os mirtilos!', cw_10: 'Conta as moedas!',
+  tableBtn: 'Ver a tabuada', tableTitle: 'Tabuada do {n}',
 };
 
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */

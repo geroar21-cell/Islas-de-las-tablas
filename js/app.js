@@ -57,7 +57,7 @@
     keyHandler = null;
     window.Voice.stop();
   }
-  document.addEventListener('keydown', (e) => { if (keyHandler) keyHandler(e); });
+  document.addEventListener('keydown', (e) => { if (keyHandler && !overlay.classList.contains('open')) keyHandler(e); });
 
   function screen(...children) {
     cleanup();
@@ -348,9 +348,28 @@
       h('div', { class: 'island-head' },
         h('div', { class: 'big-icon' }, A.theme(n)),
         h('div', { class: 'island-title' }, '×' + n),
-        h('div', { class: 'island-sub' }, t('th_' + n))),
+        h('div', { class: 'island-sub' }, t('th_' + n)),
+        tableBtn(n)),
       h('div', { class: 'levels' }, cards),
       mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true, pose: pr.conquered ? 'party' : 'point' })));
+  }
+
+  /* ---------- tabla de apoyo ---------- */
+  function tableBtn(n, k, cls) {
+    return h('button', { class: 'table-btn ' + (cls || ''), 'aria-label': t('tableBtn'),
+      onclick: () => { window.Sound.tap(); showTable(n, typeof k === 'function' ? k() : k); } },
+      h('span', { class: 'tb-grid', 'aria-hidden': 'true' }, '×' + n), h('span', { class: 'tb-lbl' }, t('tableBtn')));
+  }
+  function showTable(n, k) {
+    const rows = range(1, 10).map((i) => h('div', { class: 'trow' + (i === k ? ' now' : ''),
+      onclick: () => window.Voice.say(n + ' × ' + i + ' = ' + n * i) },
+      h('span', { class: 'ta' }, n), h('span', { class: 'tx' }, '×'), h('span', { class: 'tb' }, i),
+      h('span', { class: 'tx' }, '='), h('span', { class: 'tr' }, n * i)));
+    openOverlay([
+      h('div', { class: 'modal-title' }, t('tableTitle', { n })),
+      h('div', { class: 'ttable', style: icStyle(n) }, rows),
+      h('button', { class: 'btn primary', onclick: closeOverlay }, t('ok')),
+    ], 'table-modal');
   }
 
   function warnSkip(n, l, rec) {
@@ -426,6 +445,7 @@
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { round.done = true; review ? showMap() : showIsland(n); } }, '✖'),
         pipsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
+        !review && level === 1 ? tableBtn(n, () => round && round.ks[round.idx], 'in-game') : null,
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
       review ? mascot('turtle', null, { small: true, pose: 'think' }) : null,
       round.showVisual ? mascot('parrot', t('cw_' + n), { small: true, pose: 'point', silent: true, cls: 'count-tip' }) : null,
@@ -455,7 +475,7 @@
   function tickTimer() {
     if (!round || round.done) return;
     const now = performance.now();
-    if (!round.locked) round.elapsed += now - round.last;
+    if (!round.locked && !overlay.classList.contains('open')) round.elapsed += now - round.last;
     round.last = now;
     const { timerEl, timerBar } = round.ui;
     if (round.limit) {

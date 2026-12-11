@@ -1003,3 +1003,30 @@ body.calm .pflag-cloth { animation: none; }
   .visual.size-m .group .art.obj.wide { height: 60px; }
   .visual.size-s .group .art.obj.wide { height: 38px; }
 }
+
+/* ===== v17: tabla de apoyo ===== */
+.table-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+  border: 0; border-radius: 999px; padding: 6px 14px 6px 6px; cursor: pointer;
+  background: #fff; color: var(--ink, #2b2b3a); font: inherit; font-weight: 800; font-size: 15px;
+  box-shadow: 0 3px 0 rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.08);
+}
+.table-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+.tb-grid {
+  display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 6px; border-radius: 10px;
+  background: var(--ic, #4aa3df); color: #fff; font-weight: 900; font-size: 15px;
+}
+.table-btn.in-game { margin: 0; padding: 4px; }
+.table-btn.in-game .tb-lbl { display: none; }
+.table-modal .ttable { display: grid; gap: 5px; margin: 10px auto 14px; width: min(300px, 100%); }
+.trow {
+  display: grid; grid-template-columns: 2.2ch 1.6ch 2.6ch 1.6ch 3.2ch; justify-content: center; gap: 4px; align-items: center; text-align: center;
+  padding: 6px 10px; border-radius: 12px; font-size: 22px; font-weight: 800; cursor: pointer;
+  background: color-mix(in srgb, var(--ic, #4aa3df) 10%, #fff);
+}
+.trow:nth-child(odd) { background: color-mix(in srgb, var(--ic, #4aa3df) 18%, #fff); }
+.trow .ta { color: var(--ic-ink, var(--ic, #333)); }
+.trow .tx { color: #9a9aa8; font-size: 18px; }
+.trow .tr { font-size: 24px; }
+.trow.now { outline: 3px solid var(--ic, #4aa3df); background: #fff; }
+@media (max-height: 700px) { .trow { padding: 3px 10px; font-size: 19px; } .trow .tr { font-size: 21px; } }
