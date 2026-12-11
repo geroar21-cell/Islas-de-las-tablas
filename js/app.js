@@ -319,9 +319,18 @@
   // Bandera de isla conquistada, con el personaje del jugador.
   // Cada isla clava su bandera con una inclinación algo distinta.
   const FLAG_TILT = [0, -7, 5, -3, 8, -5, 3, -9, 6, -2, 4];
+  // Punto de tierra libre de cada isla donde se clava el palo (en % del dibujo de la isla: x, y).
+  const FLAG_SPOT = [null, [74, 64], [80, 60], [82, 42], [80, 56], [83, 46], [80, 68], [82, 56], [85, 58], [83, 62], [85, 62]];
+  // Alto de cada dibujo de isla (todos miden 520 de ancho).
+  const ISLE_H = [0, 322, 381, 372, 317, 337, 322, 317, 345, 344, 332];
   function playerFlag(p, n) {
-    // Bandera clavada en el suelo, a un lado, para no tapar la isla; en el círculo, el personaje del jugador.
-    return h('span', { class: 'pflag2', 'aria-hidden': 'true', style: { '--tilt': (FLAG_TILT[n] || 0) + 'deg' } },
+    // Bandera clavada en la tierra, a un lado, para no tapar la isla; en el círculo, el personaje del jugador.
+    // El dibujo de la isla ocupa 128% de ancho desde -14% y se apoya abajo, en el 106% de alto ('contain', 'bottom').
+    const [fx, fy] = FLAG_SPOT[n] || [80, 60];
+    const ch = 128 * ISLE_H[n] / 520, y0 = 106 - ch;
+    const left = -14 + fx * 1.28, top = y0 + fy * ch / 100;
+    return h('span', { class: 'pflag2', 'aria-hidden': 'true',
+      style: { '--tilt': (FLAG_TILT[n] || 0) + 'deg', '--fx': left.toFixed(1) + '%', '--fb': (100 - top).toFixed(1) + '%' } },
       h('span', { class: 'pflag2-in' },
         A.img('conquest_flag', 'pflag2-img'),
         h('span', { class: 'pflag2-av' }, A.avatar(p.avatar))));
