@@ -1,6 +1,7 @@
 /* Panel docente: PIN, tiempos, exportar e importar el progreso. */
 (function () {
   const { h, openOverlay, closeOverlay, range, toast } = window.App;
+  const A = window.ART;
   const S = window.Store;
 
   function open() {
@@ -53,17 +54,22 @@
         h('th', null, '🏝️'), h('th', null, t('accuracy')), h('th', null, t('frequentErrors')),
         h('th', null, t('lastPlayed')),
         withTime ? h('th', null, '⏳ ' + t('timeLimit')) : null,
+        withTime ? h('th', null, '📌 ' + t('taskLabel')) : null,
+        withTime ? h('th', null, t('choicesMode')) : null,
         withTime ? h('th', null, '') : null)),
       h('tbody', null, list.map((p) => {
         const s = summary(p);
         return h('tr', null,
-          h('td', { class: 'sname' }, p.avatar + ' ' + p.name),
+          h('td', { class: 'sname' }, h('span', { class: 'tav' }, A.avatar(p.avatar)), p.name,
+            h('button', { class: 'mini-btn', title: t('report'), onclick: () => studentReport(p, withTime) }, '🖨️')),
           range(1, 10).map((n) => cellFor(p, n)),
           h('td', null, s.conquered + '/10'),
           h('td', null, s.acc === null ? '—' : s.acc + '%'),
           h('td', { class: 'errs' }, s.topErrors.map(errLabel).join(', ') || '—'),
           h('td', null, dateStr(p.lastPlayed)),
           withTime ? h('td', null, timeInput(p)) : null,
+          withTime ? h('td', null, taskInput(p)) : null,
+          withTime ? h('td', null, choicesInput(p)) : null,
           withTime ? h('td', null, h('button', { class: 'mini-btn danger', title: t('deletePlayer'), onclick: () => {
             if (confirm(t('confirmDelete', { name: p.name }))) { S.deleteProfile(p.id); panel('device'); }
           } }, '🗑️')) : null);
@@ -77,6 +83,84 @@
       S.save();
     });
     return h('span', null, inp, ' s');
+  }
+
+  // Tarea recomendada: isla + nivel. El loro se la indica al alumno al entrar.
+  function taskInput(p) {
+    const isl = h('select', { class: 'sel' }, h('option', { value: '' }, t('noTask')),
+      range(1, 10).map((n) => h('option', { value: n }, '×' + n)));
+    const lvl = h('select', { class: 'sel' }, [1, 2, 3].map((l) => h('option', { value: l }, t('level' + l))));
+    if (p.task) { isl.value = p.task.n; lvl.value = p.task.l; }
+    const save = () => {
+      p.task = isl.value ? { n: +isl.value, l: +lvl.value } : undefined;
+      if (!p.task) delete p.task;
+      lvl.disabled = !isl.value;
+      S.save();
+    };
+    lvl.disabled = !isl.value;
+    isl.addEventListener('change', save);
+    lvl.addEventListener('change', save);
+    return h('span', { class: 'task-in' }, isl, lvl);
+  }
+  // Respuesta con opciones (3 botones en lugar del teclado), para alumnado con NEE.
+  function choicesInput(p) {
+    const cb = h('input', { type: 'checkbox', class: 'chk' });
+    cb.checked = !!p.choices;
+    cb.addEventListener('change', () => { p.choices = cb.checked; S.save(); });
+    return h('label', { class: 'chk-wrap' }, cb);
+  }
+
+  /* ---- informes imprimibles ---- */
+  const medalsOf = (p) => Object.keys(p.got || p.medals || {}).length;
+  const starsOf = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].reduce((b, l) => b + (p.progress[n].levels[l].stars || 0), 0), 0);
+  const cardsOf = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => p.progress[n].levels[l].passed).length, 0);
+  const fmt = window.App.fmtTime;
+  function reportShell(title, body, back) {
+    openOverlay([
+      h('div', { class: 'modal-head no-print' },
+        h('button', { class: 'btn ghost', onclick: back }, '⬅'),
+        h('button', { class: 'btn primary', onclick: () => window.print() }, '🖨️ ' + t('printBtn'))),
+      h('div', { class: 'print-area' },
+        h('div', { class: 'rep-head' }, h('h2', null, title),
+          h('div', { class: 'muted' }, t('gameName') + ' · ' + t('generated', { d: new Date().toLocaleDateString(window.langInfo().locale) }))),
+        body),
+    ], 'teacher report');
+  }
+  function studentReport(p, fromDevice) {
+    const s = summary(p);
+    const allErr = Object.entries(p.stats.errors || {}).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    const levelCell = (lv) => (lv.passed ? '★'.repeat(lv.stars || 0) + '☆'.repeat(3 - (lv.stars || 0)) + (lv.bestTime ? '  ' + fmt(lv.bestTime) : '') : '—');
+    reportShell(p.name, [
+      h('div', { class: 'rep-stats' },
+        h('span', { class: 'rep-av' }, A.avatar(p.avatar)),
+        h('div', null, h('b', null, s.conquered + '/10'), h('small', null, t('islands'))),
+        h('div', null, h('b', null, s.acc === null ? '—' : s.acc + '%'), h('small', null, t('accuracy'))),
+        h('div', null, h('b', null, starsOf(p) + '/90'), h('small', null, t('starsLabel'))),
+        h('div', null, h('b', null, cardsOf(p) + '/30'), h('small', null, t('album'))),
+        h('div', null, h('b', null, medalsOf(p)), h('small', null, t('medals'))),
+        h('div', null, h('b', null, dateStr(p.lastPlayed)), h('small', null, t('lastPlayed')))),
+      h('table', { class: 'tt rep-table' },
+        h('thead', null, h('tr', null, h('th', null, ''), [1, 2, 3].map((l) => h('th', null, t('level' + l))), h('th', null, '🏝️'))),
+        h('tbody', null, range(1, 10).map((n) => h('tr', null,
+          h('td', null, h('b', null, '×' + n)),
+          [1, 2, 3].map((l) => h('td', null, levelCell(p.progress[n].levels[l]))),
+          h('td', null, p.progress[n].conquered ? '✔' : ''))))),
+      h('p', null, h('b', null, t('frequentErrors') + ': '), allErr.map(errLabel).join(' · ') || '—'),
+    ], () => panel(fromDevice ? 'device' : 'class'));
+  }
+  function classReport(list, fromDevice) {
+    reportShell(t('classReport'), [
+      h('table', { class: 'tt rep-table' },
+        h('thead', null, h('tr', null, h('th', null, t('student')), h('th', null, '🏝️'), h('th', null, t('accuracy')),
+          h('th', null, t('starsLabel')), h('th', null, t('album')), h('th', null, t('medals')), h('th', null, t('frequentErrors')), h('th', null, t('lastPlayed')))),
+        h('tbody', null, list.map((p) => {
+          const s = summary(p);
+          return h('tr', null, h('td', null, p.name), h('td', null, s.conquered + '/10'), h('td', null, s.acc === null ? '—' : s.acc + '%'),
+            h('td', null, starsOf(p)), h('td', null, cardsOf(p) + '/30'), h('td', null, medalsOf(p)),
+            h('td', null, s.topErrors.map(errLabel).join(', ') || '—'), h('td', null, dateStr(p.lastPlayed)));
+        }))),
+      classErrors(list),
+    ], () => panel(fromDevice ? 'device' : 'class'));
   }
 
   function classErrors(list) {
@@ -136,6 +220,7 @@
             } }, '✔'))),
         h('div', { class: 'teacher-row' },
           h('button', { class: 'btn primary', onclick: exportFile }, '📤 ' + t('exportFile')),
+          d.profiles.length ? h('button', { class: 'btn', onclick: () => classReport(d.profiles, true) }, '🖨️ ' + t('classReport')) : null,
           h('span', { class: 'muted' }, t('exportHelp'))),
       ];
     } else {
@@ -147,7 +232,8 @@
       body = [
         h('div', { class: 'teacher-row' },
           h('button', { class: 'btn primary', onclick: () => file.click() }, '📥 ' + t('importFiles')), file,
-          h('button', { class: 'btn ghost', onclick: () => { if (confirm(t('clearClass') + '?')) { d.classData = {}; S.save(); panel('class'); } } }, '🧹 ' + t('clearClass'))),
+          h('button', { class: 'btn ghost', onclick: () => { if (confirm(t('clearClass') + '?')) { d.classData = {}; S.save(); panel('class'); } } }, '🧹 ' + t('clearClass')),
+          merged.length ? h('button', { class: 'btn', onclick: () => classReport(merged, false) }, '🖨️ ' + t('classReport')) : null),
         progressTable(merged, false),
         h('p', { class: 'muted' }, t('legend')),
         classErrors(merged),

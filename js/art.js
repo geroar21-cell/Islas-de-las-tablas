@@ -92,6 +92,9 @@
   const AVATAR_IMG = {
     '🐬': 'dolphin', '🦊': 'fox', '🐼': 'panda', '🐸': 'frog', '🦁': 'lion', '🐨': 'koala', '🐯': 'tiger_face', '🦄': 'unicorn',
     '🐧': 'penguin', '🐝': 'honeybee', '🦉': 'owl', '🐳': 'spouting_whale', '🐵': 'monkey_face', '🦒': 'giraffe', '🐞': 'lady_beetle', '🐰': 'rabbit_face',
+    '🐱': 'cat_face', '🐶': 'dog_face', '🐹': 'hamster', '🐻': 'bear', '🐻‍❄️': 'polar_bear', '🐷': 'pig_face', '🐮': 'cow_face',
+    '🦓': 'zebra', '🐘': 'elephant', '🦛': 'hippopotamus', '🦘': 'kangaroo', '🦥': 'sloth', '🦦': 'otter', '🦔': 'hedgehog',
+    '🦩': 'flamingo', '🦚': 'peacock', '🐊': 'crocodile', '🦈': 'shark', '🦙': 'llama', '🦀': 'crab', '🐣': 'hatching_chick', '🦖': 't-rex',
   };
 
   function img(name, cls) {
@@ -162,7 +165,23 @@
     return s;
   }
 
+  /* ---------- cofre (SVG; la tapa se abre con CSS) ---------- */
+  const CHEST = '<ellipse cx="50" cy="92" rx="40" ry="5" fill="rgba(0,40,70,.18)"/>' +
+    '<rect x="10" y="46" width="80" height="44" rx="7" fill="#9a5a26"/><rect x="10" y="46" width="80" height="12" fill="#b46c32"/>' +
+    '<rect x="16" y="46" width="8" height="44" fill="#f2c200"/><rect x="76" y="46" width="8" height="44" fill="#f2c200"/>' +
+    '<rect x="41" y="52" width="18" height="20" rx="4" fill="#f2c200"/><circle cx="50" cy="60" r="3.2" fill="#6b3a14"/><rect x="48.6" y="60" width="2.8" height="7" fill="#6b3a14"/>' +
+    '<g class="lid"><path d="M10 46 V36 Q10 16 50 16 Q90 16 90 36 V46 Z" fill="#b46c32"/>' +
+    '<path d="M16 46 V34 Q17 21 24 19 V46 Z M84 46 V34 Q83 21 76 19 V46 Z" fill="#f2c200"/>' +
+    '<path d="M18 30 Q50 18 82 30" stroke="#d98a45" stroke-width="3" fill="none" opacity=".7"/></g>';
+  function chest(cls) {
+    const s = document.createElement('span');
+    s.className = 'art chest ' + (cls || '');
+    s.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true">' + CHEST + '</svg>';
+    return s;
+  }
+
   window.ART = {
+    chest,
     flag,
     island,
     img,

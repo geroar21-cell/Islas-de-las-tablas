@@ -193,11 +193,12 @@
   }
 
   function showNewProfile() {
-    let avatar = window.AVATARS[Math.floor(Math.random() * window.AVATARS.length)];
+    const starters = window.AVATARS.slice(0, window.STARTER_AVATARS);
+    let avatar = starters[Math.floor(Math.random() * starters.length)];
     const input = h('input', { class: 'name-input', maxlength: 20, placeholder: t('yourName'), autocomplete: 'off' });
     const grid = h('div', { class: 'avatar-grid' });
     function paint() {
-      grid.replaceChildren(...window.AVATARS.map((a) => h('button', {
+      grid.replaceChildren(...starters.map((a) => h('button', {
         class: 'avatar-opt' + (a === avatar ? ' sel' : ''), onclick: () => { avatar = a; window.Sound.tap(); paint(); },
       }, A.avatar(a))));
     }
@@ -237,8 +238,10 @@
     const p = profile();
     if (!p) return showProfiles();
     applySettings();
+    ensureAvatars(p);
     const conquered = range(1, 10).filter((n) => p.progress[n].conquered).length;
     const recIsland = recommendedIsland(p);
+    const hard = hardPairs(p);
     const islands = range(1, 10).map((n) => {
       const pr = p.progress[n];
       const th = window.THEMES[n];
@@ -260,11 +263,18 @@
       h('div', { class: 'map-progress' },
         A.img('desert_island', 'mp-icon'),
         h('div', { class: 'bar' }, h('div', { class: 'bar-fill', style: { width: conquered * 10 + '%' } })),
-        h('b', null, conquered + '/10')),
+        h('b', null, conquered + '/10'),
+        p.chests > 0 ? h('button', { class: 'chest-btn' + REC, 'aria-label': t('chestTitle'), onclick: () => showChest(showMap) },
+          A.chest('chest-mini'), h('span', { class: 'chest-count' }, p.chests)) : null),
       h('div', { class: 'sea' },
         A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
         h('div', { class: 'islands' }, islands)),
-      mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
+      hard.length >= 3 ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
+        A.turtle('hard-turtle'),
+        h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
+        h('span', { class: 'hard-count' }, Math.min(hard.length, 10))) : null,
+      p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true })
+        : mascot('parrot', t('parrotHello', { name: p.name }), { small: true })));
   }
 
   /* ---------- isla ---------- */
@@ -273,6 +283,7 @@
     return window.ART.icon(l === 2 ? 'steps' : 'flag', cls);
   }
   function recommendedIsland(p) {
+    if (p.task) return p.task.n;
     const open = range(1, 10).filter((n) => !p.progress[n].conquered);
     if (!open.length) return null;
     const started = open.find((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].passed));
@@ -294,14 +305,14 @@
     const pr = p.progress[n];
     const th = window.THEMES[n];
     if (!pr.visited) { pr.visited = true; window.Store.save(); showMedalToasts(checkMedals()); }
-    const rec = recommendedLevel(pr);
+    const rec = p.task && p.task.n === n ? p.task.l : recommendedLevel(pr);
     const cards = [1, 2, 3].map((l) => {
       const lv = pr.levels[l];
       return h('button', {
         class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? REC : '') + (l === 3 ? ' final' : ''),
         onclick: () => {
           window.Sound.tap();
-          if (rec !== null && l > rec) warnSkip(n, l, rec); else playLevel(n, l);
+          if (rec !== null && l > rec && !(p.task && p.task.n === n)) warnSkip(n, l, rec); else playLevel(n, l);
         },
       },
       h('div', { class: 'level-num' }, l),
@@ -358,8 +369,9 @@
     opts = opts || {};
     const review = !!opts.review;
     const ks = opts.ops || (level === 3 ? shuffle(range(1, 10)) : range(1, 10));
+    const choiceMode = !!p.choices;
     round = {
-      n, level, review, ks,
+      n, level, review, ks, hard: !!opts.hard, ns: opts.ns || null, choiceMode,
       idx: 0, input: '', results: [], locked: false,
       elapsed: 0, last: performance.now(),
       limit: !review && level === 3 ? window.Store.finalTime(p) * 1000 : null,
@@ -379,13 +391,14 @@
     const feedbackEl = h('div', { class: 'feedback' });
 
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✔'];
-    const pad = h('div', { class: 'keypad' }, keys.map((k) => h('button', {
+    const choicesEl = h('div', { class: 'choices' });
+    const pad = choiceMode ? choicesEl : h('div', { class: 'keypad' }, keys.map((k) => h('button', {
       class: 'key' + (k === '✔' ? ' ok' : k === '⌫' ? ' del' : ''),
       'aria-label': k === '⌫' ? t('erase') : k === '✔' ? t('check') : k,
       onclick: () => press(k),
     }, k)));
 
-    round.ui = { pipsEl, timerEl, timerBar, visualSlot, opEl, answerEl, solutionEl, feedbackEl };
+    round.ui = { pipsEl, timerEl, timerBar, visualSlot, opEl, answerEl, solutionEl, feedbackEl, choicesEl };
 
     screen(h('div', { class: 'screen screen-game' + (review ? ' review-mode' : ''), style: icStyle(n) },
       h('header', { class: 'game-top' },
@@ -399,7 +412,7 @@
       feedbackEl,
       pad));
 
-    keyHandler = (e) => {
+    keyHandler = choiceMode ? null : (e) => {
       if (/^[0-9]$/.test(e.key)) press(e.key);
       else if (e.key === 'Backspace') press('⌫');
       else if (e.key === 'Enter') press('✔');
@@ -435,8 +448,19 @@
   }
 
   function showQuestion() {
+    if (round.ns) round.n = round.ns[round.idx];
     const { n, ks, idx, ui } = round;
     const k = ks[idx];
+    if (round.choiceMode) {
+      ui.choicesEl.replaceChildren(...choiceOptions(n, k).map((v) => h('button', { class: 'choice', 'data-v': v, onclick: (e) => {
+        if (round.locked || round.done) return;
+        round.input = String(v); ui.answerEl.textContent = v;
+        submit();
+        [...ui.choicesEl.children].forEach((b) => {
+          if (+b.dataset.v === n * k) b.classList.add('good'); else if (b === e.currentTarget) b.classList.add('bad');
+        });
+      } }, v)));
+    }
     round.input = '';
     ui.answerEl.textContent = '';
     ui.answerEl.className = 'answer';
@@ -448,6 +472,16 @@
     if (round.showVisual) ui.visualSlot.replaceChildren(drawVisual(n, k));
     window.Voice.say(n + ' ' + t('times') + ' ' + k);
     round.locked = false;
+  }
+
+  // 3 opciones: la correcta y dos errores típicos (tabla vecina, factor vecino…)
+  function choiceOptions(n, k) {
+    const c = n * k;
+    const near = shuffle([n * (k + 1), n * (k - 1), (n + 1) * k, (n - 1) * k].filter((v) => v > 0 && v !== c));
+    const far = shuffle([c + 10, c - 10, n + k, c + 1, c - 1].filter((v) => v > 0 && v !== c));
+    const opts = [c];
+    near.concat(far).forEach((v) => { if (opts.length < 3 && !opts.includes(v)) opts.push(v); });
+    return shuffle(opts);
   }
 
   function press(k) {
@@ -465,7 +499,8 @@
     s.answers++;
     const key = round.n + 'x' + k;
     if (ok) {
-      if (!round.review && s.errors[key] > 0) flags(p).fixed = true;
+      if ((!round.review || round.hard) && s.errors[key] > 0) flags(p).fixed = true;
+      if (round.hard && s.errors[key] > 0) { s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
       s.correct++;
       s.streak = (s.streak || 0) + 1;
       s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
@@ -497,7 +532,11 @@
       ui.solutionEl.textContent = correct;
       ui.solutionEl.classList.add('show');
       setTimeout(() => window.Voice.say(n + ' ' + t('times') + ' ' + k + ', ' + correct), 350);
-      setTimeout(next, 2200);
+      // Pista conmutativa: si ya domina la otra tabla, la tortuga le recuerda que es lo mismo
+      const pk = profile().progress[k];
+      const comm = k !== n && pk && [1, 2, 3].some((l) => pk.levels[l].passed);
+      if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle'), h('span', null, t('hintComm', { a: n, b: k }))));
+      setTimeout(next, comm ? 3600 : 2200);
     }
     window.Store.save();
   }
@@ -531,6 +570,11 @@
     let improved = false;
     trackRound(p, r, perfect);
 
+    if (r.hard) {
+      p.hardRounds = (p.hardRounds || 0) + 1;
+      window.Store.save();
+      return showHardResult(r, errors, checkMedals());
+    }
     if (r.review) {
       if (perfect) { p.reviewed = true; p.reviewCount = (p.reviewCount || 0) + 1; }
       window.Store.save();
@@ -539,6 +583,8 @@
     }
 
     let newCard = null;
+    let chest = false;
+    let taskDone = false;
     const lvRec = p.progress[r.n].levels[r.level];
     lvRec.attempts = (lvRec.attempts || 0) + 1;
     if (!perfect) lvRec.fails = (lvRec.fails || 0) + 1;
@@ -565,10 +611,13 @@
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
       if (!hadCard) newCard = { n: r.n, l: r.level };
+      if (!hadCard && lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; chest = true; }
+      if (p.task && p.task.n === r.n && p.task.l === r.level) { delete p.task; taskDone = true; }
     }
     window.Store.save();
     const medals = checkMedals();
-    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals, newCard });
+    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals, newCard, chest });
+    if (taskDone) setTimeout(() => toast(A.img('party_popper'), t('taskDone')), 400);
   }
 
   /* ---------- resultado ---------- */
@@ -596,6 +645,11 @@
       res.newCard && !newlyConquered ? h('div', { class: 'new-card' },
         cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in'),
         h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), t(METAL_TXT[res.newCard.l]))) : null,
+      res.chest ? h('button', { class: 'chest-btn big' + REC, 'aria-label': t('chestTitle'), onclick: () => showChest(() => {
+          closeOverlay();
+          if (!profile().chests) document.querySelectorAll('.screen-result .chest-btn').forEach((b) => b.remove());
+        }) },
+        A.chest('chest-mini'), h('span', { class: 'lbl' }, t('chestTitle'))) : null,
       mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
@@ -671,8 +725,8 @@
   }
 
   /* ---------- cromos ----------
-     30 cromos: en cada isla, uno de bronce (Mira y cuenta: el objeto), uno de plata
-     (Paso a paso: el loro con el objeto) y uno de oro (Reto final: la isla).
+     30 cromos: en cada isla, uno de bronce (nivel fácil: el objeto), uno de plata
+     (nivel medio: el loro con el objeto) y uno de oro (nivel difícil: la isla).
      Se calculan a partir del progreso, así que valen también para partidas antiguas. */
   const METALS = { 1: 'bronze', 2: 'silver', 3: 'gold' };
   const METAL_TXT = { 1: 'cardB', 2: 'cardS', 3: 'cardG' };
@@ -749,6 +803,35 @@
   const anyLevel = (p, fn) => range(1, 10).some((n) => [1, 2, 3].some((l) => fn(p.progress[n].levels[l])));
   const F = (k) => (p) => !!(p.flags && p.flags[k]);
   const reviews = (p) => p.reviewCount || (p.reviewed ? 1 : 0);
+  const listCount = (p, list) => list.filter((n) => p.progress[n].conquered).length;
+  const levelsWith = (p, fn) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => fn(p.progress[n].levels[l])).length, 0);
+  // Progreso hacia cada medalla: [valor, objetivo]
+  const PROG = {
+    step: (p) => [levelsWith(p, (lv) => lv.passed), 1], island1: (p) => [conqueredCount(p), 1], island5: (p) => [conqueredCount(p), 5],
+    island10: (p) => [conqueredCount(p), 10], explorer: (p) => [range(1, 10).filter((n) => p.progress[n].visited).length, 10],
+    low: (p) => [listCount(p, [1, 2, 3, 4, 5]), 5], high: (p) => [listCount(p, [6, 7, 8, 9, 10]), 5],
+    easy: (p) => [listCount(p, [1, 2, 5, 10]), 4], hard: (p) => [listCount(p, [6, 7, 8]), 3],
+    stars3: (p) => [Math.max(0, ...range(1, 10).map((n) => Math.max(...[1, 2, 3].map((l) => p.progress[n].levels[l].stars || 0)))), 3],
+    stars45: (p) => [totalStars(p), 45], stars90: (p) => [totalStars(p), 90],
+    goldisland: (p) => [Math.max(...range(1, 10).map((n) => [1, 2, 3].filter((l) => p.progress[n].levels[l].stars === 3).length)), 3],
+    streak10: (p) => [p.stats.bestStreak || 0, 10], streak30: (p) => [p.stats.bestStreak || 0, 30], streak50: (p) => [p.stats.bestStreak || 0, 50],
+    correct100: (p) => [p.stats.correct, 100], correct500: (p) => [p.stats.correct, 500], correct1000: (p) => [p.stats.correct, 1000],
+    rounds10: (p) => [p.rounds || 0, 10], rounds50: (p) => [p.rounds || 0, 50],
+    days3: (p) => [(p.days || []).length, 3], days7: (p) => [(p.days || []).length, 7],
+    review1: (p) => [reviews(p), 1], review5: (p) => [reviews(p), 5],
+    cards1: (p) => [cardCount(p), 1], cards10: (p) => [cardCount(p), 10], cards30: (p) => [cardCount(p), 30], gold5: (p) => [metalCount(p, 3), 5],
+  };
+  function progressOf(m, p) {
+    if (p.got && p.got[m.id]) return [1, 1];
+    if (PROG[m.id]) { const [v, goal] = PROG[m.id](p); return [Math.min(v, goal), goal]; }
+    return [m.test(p) ? 1 : 0, 1];
+  }
+  function progBar(m, p, big) {
+    const [v, goal] = progressOf(m, p);
+    return h('div', { class: 'mprog' + (big ? ' big' : '') },
+      h('div', { class: 'mbar' }, h('span', { style: { width: Math.round((100 * v) / goal) + '%' } })),
+      h('div', { class: 'mcount' }, v >= goal ? '✔' : v + '/' + goal));
+  }
   const MEDALS = [
     // islas
     { id: 'step', cat: 'islands', icon: 'footprints', test: (p) => anyLevel(p, (lv) => lv.passed) },
@@ -839,7 +922,8 @@
             isNew ? h('span', { class: 'new-tag' }, t('newTag')) : null,
             h('div', { class: 'medal-ring' + (got ? ' on' : '') }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
             h('div', { class: 'medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
-            hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)));
+            hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)),
+            hidden ? null : progBar(m, p));
         }))))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
@@ -864,11 +948,91 @@
         got ? h('span', { class: 'big-medal-shine' }) : null),
       h('div', { class: 'big-medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
       hidden ? null : h('div', { class: 'big-medal-desc' }, t('md_' + m.id)),
+      hidden ? null : progBar(m, p, true),
       h('div', { class: 'big-medal-date' }, got ? t('gotOn', { d: date }) : t('notYet')),
       h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: showMedals }, A.img('left_arrow', 'bi')),
     ], 'medal-view');
     if (got && !isCalm()) setTimeout(() => confetti(), 500);
-    window.Voice.say(hidden ? t('secret') : t('m_' + m.id) + '. ' + t('md_' + m.id));
+  }
+
+  /* ---------- cofres de personajes ----------
+     Al principio hay pocos personajes; cada nivel superado por primera vez da un cofre
+     con un personaje al azar de los que faltan. Siempre toca algo y nunca se pierde nada. */
+  function ensureAvatars(p) {
+    if (!p.unlocked) {
+      p.unlocked = window.AVATARS.slice(0, window.STARTER_AVATARS);
+      if (!p.unlocked.includes(p.avatar)) p.unlocked.push(p.avatar);
+      // Para quien ya jugaba: cofres por los niveles que ya había superado (máx. 10)
+      p.chests = Math.min(levelsWith(p, (lv) => lv.passed), 10, lockedAvatars(p).length);
+      window.Store.save();
+    }
+    return p.unlocked;
+  }
+  function lockedAvatars(p) { return window.AVATARS.filter((a) => !(p.unlocked || []).includes(a)); }
+  function showChest(onClose) {
+    const p = profile();
+    ensureAvatars(p);
+    let opened = false;
+    const chest = A.chest('chest-big');
+    const stage = h('div', { class: 'chest-stage' }, h('div', { class: 'chest-rays' }), chest);
+    const info = h('div', { class: 'chest-info' }, t('chestTap'));
+    const actions = h('div', { class: 'row' });
+    const open = () => {
+      if (opened || !(p.chests > 0)) return;
+      const pool = lockedAvatars(p);
+      if (!pool.length) { p.chests = 0; window.Store.save(); return; }
+      opened = true;
+      const prize = pool[Math.floor(Math.random() * pool.length)];
+      p.unlocked.push(prize);
+      p.chests--;
+      window.Store.save();
+      chest.classList.add('open');
+      stage.classList.add('opened');
+      window.Sound.fanfare();
+      setTimeout(() => {
+        stage.appendChild(h('div', { class: 'chest-prize' }, A.avatar(prize)));
+        if (!isCalm()) confetti();
+        info.replaceChildren(h('b', null, t('newAvatar')));
+        actions.replaceChildren(...[
+          h('button', { class: 'btn primary' + REC, onclick: () => {
+            p.avatar = prize; flags(p).newLook = true; window.Store.save();
+            closeOverlay(); (onClose || showMap)(); showMedalToasts(checkMedals());
+          } }, h('span', { class: 'bi avatar-bi' }, A.avatar(prize)), h('span', null, t('useNow'))),
+          p.chests > 0 ? h('button', { class: 'btn', onclick: () => showChest(onClose) }, A.chest('bi'), h('span', { class: 'lbl' }, t('openAnother'))) : null,
+          h('button', { class: 'btn ghost', onclick: () => { closeOverlay(); (onClose || showMap)(); } }, '✔')].filter(Boolean));
+      }, 650);
+    };
+    chest.addEventListener('click', open);
+    openOverlay([
+      h('div', { class: 'modal-title' }, t('chestTitle')),
+      stage, info, actions,
+    ], 'chest-modal');
+  }
+
+  /* ---------- Mis difíciles: las operaciones que más falla, de cualquier tabla ---------- */
+  function hardPairs(p) {
+    return Object.entries(p.stats.errors || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1])
+      .map(([key]) => key.split('x').map(Number)).filter(([n, k]) => n >= 1 && n <= 10 && k >= 1 && k <= 10);
+  }
+  function startHard() {
+    const pairs = shuffle(hardPairs(profile()).slice(0, 10));
+    if (!pairs.length) return showMap();
+    startRound(pairs[0][0], 2, { review: true, hard: true, ops: pairs.map((x) => x[1]), ns: pairs.map((x) => x[0]) });
+  }
+  function showHardResult(r, errors, medals) {
+    const p = profile();
+    const more = hardPairs(p).length >= 3;
+    screen(h('div', { class: 'screen screen-result hard-result' },
+      h('div', { class: 'result-head' }, A.turtle('head-obj'), h('span', null, t('hardTitle'))),
+      h('div', { class: 'result-line' },
+        h('span', { class: 'chip good' }, '✔ ' + (r.results.length - errors.length)),
+        errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
+      mascot('turtle', errors.length ? t('turtleCalm') : t('hardDone')),
+      h('div', { class: 'actions' },
+        more ? h('button', { class: 'btn primary' + REC, onclick: startHard }, A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))) : null,
+        h('button', { class: 'btn' + (more ? ' ghost' : ' primary' + REC), 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
+    if (!errors.length) window.Sound.win();
+    showMedalToasts(medals);
   }
 
   /* ---------- cambiar personaje ---------- */
@@ -876,7 +1040,13 @@
     const p = profile();
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('artist_palette', 'title-icon'), t('changeAvatar')),
-      h('div', { class: 'avatar-grid' }, window.AVATARS.map((a) => h('button', {
+      h('div', { class: 'avatar-count' }, A.chest('chest-tiny'), ensureAvatars(p).length + '/' + window.AVATARS.length),
+      h('div', { class: 'avatar-grid' }, window.AVATARS.map((a) => !p.unlocked.includes(a)
+        ? h('button', { class: 'avatar-opt locked', 'aria-label': t('lockedAvatar'), onclick: (e) => {
+          window.Sound.tap(); const b = e.currentTarget; b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 500);
+          toast(A.chest('chest-mini'), t('lockedAvatar'));
+        } }, A.avatar(a), h('span', { class: 'lock-badge' }, A.img('locked')))
+        : h('button', {
         class: 'avatar-opt' + (a === p.avatar ? ' sel' : ''), onclick: () => {
           window.Sound.tap();
           if (a !== p.avatar) { p.avatar = a; flags(p).newLook = true; window.Store.save(); }
@@ -940,7 +1110,7 @@
   }
 
   /* ---------- API pública para teacher.js ---------- */
-  window.App = { h, openOverlay, closeOverlay, showProfiles, fmtTime, range, toast, MEDALS };
+  window.App = { h, openOverlay, closeOverlay, showProfiles, fmtTime, range, toast, MEDALS, ensureAvatars };
 
   /* ---------- inicio ---------- */
   showProfiles();

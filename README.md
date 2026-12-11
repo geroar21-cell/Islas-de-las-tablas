@@ -8,24 +8,31 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 
 | Nivel | Apoyo | Orden | Para superarlo |
 |---|---|---|---|
-| 1 · Mira y cuenta | Dibujo animado de la tabla (k objetos con n partes cada uno) | 1 → 10 | 10/10 a la primera |
-| 2 · Paso a paso | Sin dibujo | 1 → 10 | 10/10 a la primera |
-| 3 · 🚩 Reto final | Sin dibujo, con aviso «¡Ojo al tiempo!» | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** |
+| 1 · Nivel fácil | Dibujo animado de la tabla (k objetos con n partes cada uno) | 1 → 10 | 10/10 a la primera |
+| 2 · Nivel medio | Sin dibujo | 1 → 10 | 10/10 a la primera |
+| 3 · 🚩 Nivel difícil | Sin dibujo, con aviso «¡Ojo al tiempo!» | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** |
 
 - Las **estrellas** dependen del tiempo (con 10/10). Los umbrales están en `js/themes.js` (`STAR_TIMES`).
 - Si el alumno falla, se muestra la respuesta correcta. Al final de la ronda aparece **"Repasa los errores"**: una lista con el dibujo de cada error y, después, una mini-ronda para practicarlos. El repaso es opcional.
 - Mascotas: el 🦜 **loro** guía y celebra; la 🐢 **tortuga** acompaña en los errores y en el repaso.
-- Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
+- **Pista conmutativa**: si el alumno falla una operación cuya tabla «al revés» ya domina, la tortuga le recuerda que 7 × 2 = 2 × 7.
+- **Mis difíciles**: cuando hay al menos 3 operaciones falladas, aparece en el mapa una ronda especial con las que más le cuestan; cada acierto las va quitando de la lista.
+- **Respuesta con opciones**: el docente puede activar, para cada alumno, que responda eligiendo entre 3 opciones en lugar de escribir.
+- Gamificación: estrellas, cromos, medallas, cofres sorpresa y celebración con confeti.
 - Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
 
 ### Cromos y medallas
 
-- **30 cromos**: en cada isla, uno de **bronce** (Mira y cuenta: el objeto), uno de **plata**
-  (Paso a paso: el loro con el objeto) y uno de **oro** (Reto final: la isla).
+- **30 cromos**: en cada isla, uno de **bronce** (nivel fácil: el objeto), uno de **plata**
+  (nivel medio: el loro con el objeto) y uno de **oro** (nivel difícil: la isla).
 - **40 medallas distintas** en 6 grupos: islas, habilidad, constancia, esfuerzo, colección y secretos
   (los secretos se ven como «?» hasta conseguirlos). Como mucho salen 3 avisos seguidos.
   Las recién conseguidas aparecen como «¡Nueva!» (y un punto en el botón de medallas) hasta que se abren;
   al tocar una medalla se ve en grande, dando la vuelta y con brillo, con su explicación y la fecha.
+  Cada medalla tiene una **barrita de progreso** que muestra cuánto falta para conseguirla.
+- **Cofres de personajes**: al principio hay 8 personajes; los otros 30 aparecen en gris, bloqueados.
+  Cada nivel superado por primera vez da un cofre que, al abrirlo, desbloquea un personaje al azar.
+  Siempre toca algo y nunca se gasta ni se pierde nada. Los jugadores que ya tenían niveles superados reciben hasta 10 cofres.
 - Cada alumno puede **cambiar su personaje** en ⚙️ Ajustes.
 - Cromos y medallas se calculan a partir del progreso, así que valen también para las partidas anteriores.
 
@@ -49,8 +56,16 @@ La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y 
 
 - Botón 🔒 en la pantalla de inicio. **PIN inicial: 1234** (se puede cambiar).
 - **En este dispositivo**: progreso de cada alumno, porcentaje de aciertos, errores frecuentes, tiempo del nivel final por alumno, tiempo por defecto y borrado de jugadores.
+- **Recomendar tarea**: en la tabla de alumnos se elige una isla y un nivel; el loro se lo propone al alumno en el mapa y la tarea desaparece al superarla.
+- **Respuesta con opciones**: casilla por alumno para responder con 3 opciones.
+- **Informe imprimible** 🖨️: por alumno (niveles, estrellas, tiempos y errores frecuentes) y de toda la clase. Se imprime o se guarda como PDF desde el navegador.
 - **Exportar progreso**: descarga un archivo `.json` con los perfiles de ese dispositivo.
 - **Clase (importado)**: el docente importa los archivos de todos los dispositivos y ve a toda la clase en una tabla, junto con los errores más frecuentes del grupo.
+
+## Sin conexión
+
+El juego se puede **instalar como aplicación** («Añadir a pantalla de inicio» o el botón de instalar del navegador) y funciona **sin internet** después de la primera visita.
+Tras publicar una versión nueva puede hacer falta recargar dos veces para verla. Si cambias archivos, ejecuta `python3 tools/build-sw.py` antes de publicar.
 
 ## Privacidad
 
@@ -85,6 +100,8 @@ js/store.js     guardado local, exportar e importar
 js/sound.js     sonidos sintetizados y voz
 js/app.js       pantallas y lógica del juego
 js/teacher.js   panel docente
+sw.js           modo sin conexión (generado con tools/build-sw.py)
+manifest.webmanifest  instalación como aplicación
 fonts/          Nunito y OpenDyslexic (licencia SIL OFL)
 img/            imágenes 3D (Microsoft Fluent Emoji, licencia MIT)
 ```

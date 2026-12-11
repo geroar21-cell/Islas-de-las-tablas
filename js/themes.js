@@ -16,7 +16,11 @@ window.THEMES = {
 };
 
 /* Avatares para los perfiles */
-window.AVATARS = ['🐬', '🦊', '🐼', '🐸', '🦁', '🐨', '🐯', '🦄', '🐧', '🐝', '🦉', '🐳', '🐵', '🦒', '🐞', '🐰'];
+// Personajes: los 8 primeros están disponibles desde el principio; el resto sale en los cofres.
+window.AVATARS = ['🐬','🦊','🐼','🐸','🦁','🐨','🐧','🐰',
+  '🐯','🦄','🐝','🦉','🐳','🐵','🦒','🐞',
+  '🐱','🐶','🐹','🐻','🐻‍❄️','🐷','🐮','🦓','🐘','🦛','🦘','🦥','🦦','🦔','🦩','🦚','🐊','🦈','🦙','🦀','🐣','🦖'];
+window.STARTER_AVATARS = 8;
 
 /* Umbrales de tiempo (segundos para 10 operaciones) para conseguir estrellas.
    Solo se consiguen estrellas con 10/10. [3 estrellas, 2 estrellas]; si no, 1 estrella. */

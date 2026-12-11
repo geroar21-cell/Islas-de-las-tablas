@@ -12,9 +12,9 @@ window.I18N = {
     cancel: 'Cancelar',
     back: 'Volver',
     tableOf: 'Tabla del {n}',
-    level1: 'Mira y cuenta',
-    level2: 'Paso a paso',
-    level3: 'Reto final',
+    level1: "Nivel fácil",
+    level2: "Nivel medio",
+    level3: "Nivel difícil",
     watchTime: '¡Ojo al tiempo!',
     go: '¡Vamos!',
     finalInfo: 'Todas las de la tabla, desordenadas.',
@@ -103,7 +103,7 @@ window.I18N = {
     m_stars45: "Cazaestrellas", md_stars45: "Reúne 45 estrellas",
     m_stars90: "Constelación", md_stars90: "Reúne las 90 estrellas",
     m_lightning: "Rayo", md_lightning: "Supera una ronda en menos de 20 segundos",
-    m_spare: "Con tiempo de sobra", md_spare: "Supera un Reto final usando menos de la mitad del tiempo",
+    m_spare: "Con tiempo de sobra", md_spare: "Supera el nivel difícil usando menos de la mitad del tiempo",
     m_goldisland: "Isla de oro", md_goldisland: "3 estrellas en los 3 niveles de una isla",
     m_streak10: "Racha de 10", md_streak10: "10 aciertos seguidos",
     m_streak30: "Imparable", md_streak30: "30 aciertos seguidos",
@@ -129,6 +129,8 @@ window.I18N = {
     m_newlook: "Nuevo look", md_newlook: "Cambia tu personaje",
     m_polyglot: "Políglota", md_polyglot: "Juega en 2 idiomas",
     m_calm: "Zen", md_calm: "Juega una ronda en modo calma",
+    // Cofres, Mis difíciles, tareas e informes
+    chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo personaje!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
     th_1: '1 coco', th_2: '2 cerezas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 dedos',
     th_6: '6 patas', th_7: '7 colores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 monedas',
   },
@@ -138,7 +140,7 @@ window.I18N = {
 window.I18N.en = {
   gameName: 'Times Table Islands', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
   chooseAvatar: 'Choose your character', ok: 'OK', cancel: 'Cancel', back: 'Back',
-  tableOf: '{n} times table', level1: 'Look and count', level2: 'Step by step', level3: 'Final challenge',
+  tableOf: '{n} times table', level1: "Easy level", level2: "Medium level", level3: "Hard level",
   watchTime: 'Watch the time!', go: "Let's go!", finalInfo: 'The whole table, mixed up.',
   playAnyway: 'Play anyway', goRecommended: 'Go to recommended', retry: 'Again', map: 'Map',
   reviewErrors: 'Review your mistakes', practice: 'Practise', medals: 'Medals', album: 'Album', settings: 'Settings',
@@ -178,7 +180,7 @@ window.I18N.en = {
   m_stars45: "Star hunter", md_stars45: "Collect 45 stars",
   m_stars90: "Constellation", md_stars90: "Collect all 90 stars",
   m_lightning: "Lightning", md_lightning: "Pass a round in under 20 seconds",
-  m_spare: "Time to spare", md_spare: "Pass a Final challenge using less than half the time",
+  m_spare: "Time to spare", md_spare: "Pass a Hard level using less than half the time",
   m_goldisland: "Golden island", md_goldisland: "3 stars in all 3 levels of an island",
   m_streak10: "Streak of 10", md_streak10: "10 correct in a row",
   m_streak30: "Unstoppable", md_streak30: "30 correct in a row",
@@ -204,6 +206,8 @@ window.I18N.en = {
   m_newlook: "New look", md_newlook: "Change your character",
   m_polyglot: "Polyglot", md_polyglot: "Play in 2 languages",
   m_calm: "Zen", md_calm: "Play a round in calm mode",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New character!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
   th_1: '1 coconut', th_2: '2 cherries', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 fingers',
   th_6: '6 legs', th_7: '7 colours', th_8: '8 arms', th_9: '9 grapes', th_10: '10 coins',
 };
@@ -212,7 +216,7 @@ window.I18N.en = {
 window.I18N.ca = {
   gameName: 'Illes de les Taules', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
   chooseAvatar: 'Tria el teu personatge', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
-  tableOf: 'Taula del {n}', level1: 'Mira i compta', level2: 'Pas a pas', level3: 'Repte final',
+  tableOf: 'Taula del {n}', level1: "Nivell fàcil", level2: "Nivell mitjà", level3: "Nivell difícil",
   watchTime: 'Compte amb el temps!', go: 'Som-hi!', finalInfo: 'Tota la taula, desordenada.',
   playAnyway: 'Juga igualment', goRecommended: 'Ves al recomanat', retry: 'Una altra vegada', map: 'Mapa',
   reviewErrors: 'Repassa els errors', practice: 'Practica', medals: 'Medalles', album: 'Àlbum', settings: 'Ajustos',
@@ -252,7 +256,7 @@ window.I18N.ca = {
   m_stars45: "Caçaestrelles", md_stars45: "Reuneix 45 estrelles",
   m_stars90: "Constel·lació", md_stars90: "Reuneix les 90 estrelles",
   m_lightning: "Llamp", md_lightning: "Supera una ronda en menys de 20 segons",
-  m_spare: "Temps de sobra", md_spare: "Supera un Repte final amb menys de la meitat del temps",
+  m_spare: "Temps de sobra", md_spare: "Supera un nivell difícil amb menys de la meitat del temps",
   m_goldisland: "Illa d'or", md_goldisland: "3 estrelles en els 3 nivells d'una illa",
   m_streak10: "Ratxa de 10", md_streak10: "10 encerts seguits",
   m_streak30: "Imparable", md_streak30: "30 encerts seguits",
@@ -278,6 +282,8 @@ window.I18N.ca = {
   m_newlook: "Canvi de look", md_newlook: "Canvia el teu personatge",
   m_polyglot: "Políglota", md_polyglot: "Juga en 2 idiomes",
   m_calm: "Zen", md_calm: "Juga una ronda en mode calma",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou personatge!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
   th_1: '1 coco', th_2: '2 cireres', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 dits',
   th_6: '6 potes', th_7: '7 colors', th_8: '8 braços', th_9: '9 grans de raïm', th_10: '10 monedes',
 };
@@ -286,7 +292,7 @@ window.I18N.ca = {
 window.I18N.gl = {
   gameName: 'Illas das Táboas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolle o teu personaxe', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
-  tableOf: 'Táboa do {n}', level1: 'Mira e conta', level2: 'Paso a paso', level3: 'Reto final',
+  tableOf: 'Táboa do {n}', level1: "Nivel fácil", level2: "Nivel medio", level3: "Nivel difícil",
   watchTime: 'Ollo ao tempo!', go: 'Imos!', finalInfo: 'Toda a táboa, desordenada.',
   playAnyway: 'Xogar igualmente', goRecommended: 'Ir ao recomendado', retry: 'Outra vez', map: 'Mapa',
   reviewErrors: 'Repasa os erros', practice: 'Practicar', medals: 'Medallas', album: 'Álbum', settings: 'Axustes',
@@ -326,7 +332,7 @@ window.I18N.gl = {
   m_stars45: "Cazaestrelas", md_stars45: "Xunta 45 estrelas",
   m_stars90: "Constelación", md_stars90: "Xunta as 90 estrelas",
   m_lightning: "Raio", md_lightning: "Supera unha rolda en menos de 20 segundos",
-  m_spare: "Tempo de sobra", md_spare: "Supera un Reto final usando menos da metade do tempo",
+  m_spare: "Tempo de sobra", md_spare: "Supera un nivel difícil usando menos da metade do tempo",
   m_goldisland: "Illa de ouro", md_goldisland: "3 estrelas nos 3 niveis dunha illa",
   m_streak10: "Racha de 10", md_streak10: "10 acertos seguidos",
   m_streak30: "Imparable", md_streak30: "30 acertos seguidos",
@@ -352,6 +358,8 @@ window.I18N.gl = {
   m_newlook: "Novo look", md_newlook: "Cambia o teu personaxe",
   m_polyglot: "Políglota", md_polyglot: "Xoga en 2 idiomas",
   m_calm: "Zen", md_calm: "Xoga unha rolda en modo calma",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo personaxe!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
   th_1: '1 coco', th_2: '2 cereixas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 dedos',
   th_6: '6 patas', th_7: '7 cores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 moedas',
 };
@@ -360,7 +368,7 @@ window.I18N.gl = {
 window.I18N.eu = {
   gameName: 'Biderketa-taulen Uharteak', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
   chooseAvatar: 'Aukeratu zure pertsonaia', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
-  tableOf: '×{n} taula', level1: 'Begiratu eta zenbatu', level2: 'Pausoz pauso', level3: 'Azken erronka',
+  tableOf: '×{n} taula', level1: "Maila erraza", level2: "Maila ertaina", level3: "Maila zaila",
   watchTime: 'Kontuz denborarekin!', go: 'Goazen!', finalInfo: 'Taula osoa, nahastuta.',
   playAnyway: 'Jokatu hala ere', goRecommended: 'Joan gomendatura', retry: 'Berriro', map: 'Mapa',
   reviewErrors: 'Errepasatu akatsak', practice: 'Praktikatu', medals: 'Dominak', album: 'Albuma', settings: 'Ezarpenak',
@@ -400,7 +408,7 @@ window.I18N.eu = {
   m_stars45: "Izar-ehiztaria", md_stars45: "Bildu 45 izar",
   m_stars90: "Konstelazioa", md_stars90: "Bildu 90 izarrak",
   m_lightning: "Tximista", md_lightning: "Gainditu txanda bat 20 segundo baino gutxiagoan",
-  m_spare: "Denbora soberan", md_spare: "Gainditu Azken erronka bat denboraren erdia baino gutxiago erabiliz",
+  m_spare: "Denbora soberan", md_spare: "Gainditu maila zail bat denboraren erdia baino gutxiago erabiliz",
   m_goldisland: "Urrezko uhartea", md_goldisland: "3 izar uharte bateko 3 mailetan",
   m_streak10: "10eko bolada", md_streak10: "10 asmatze jarraian",
   m_streak30: "Geldiezina", md_streak30: "30 asmatze jarraian",
@@ -426,6 +434,8 @@ window.I18N.eu = {
   m_newlook: "Itxura berria", md_newlook: "Aldatu zure pertsonaia",
   m_polyglot: "Poliglota", md_polyglot: "Jokatu 2 hizkuntzatan",
   m_calm: "Zen", md_calm: "Jokatu txanda bat lasai moduan",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Pertsonaia berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
   th_1: '1 koko', th_2: '2 gerezi', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 hatz',
   th_6: '6 hanka', th_7: '7 kolore', th_8: '8 beso', th_9: '9 mahats-ale', th_10: '10 txanpon',
 };
@@ -434,7 +444,7 @@ window.I18N.eu = {
 window.I18N.fr = {
   gameName: 'Les Îles des Tables', who: 'Qui joue ?', newPlayer: 'Nouveau', yourName: 'Ton prénom',
   chooseAvatar: 'Choisis ton personnage', ok: 'OK', cancel: 'Annuler', back: 'Retour',
-  tableOf: 'Table de {n}', level1: 'Regarde et compte', level2: 'Pas à pas', level3: 'Défi final',
+  tableOf: 'Table de {n}', level1: "Niveau facile", level2: "Niveau moyen", level3: "Niveau difficile",
   watchTime: 'Attention au temps !', go: "C'est parti !", finalInfo: 'Toute la table, dans le désordre.',
   playAnyway: 'Jouer quand même', goRecommended: 'Aller au conseillé', retry: 'Encore', map: 'Carte',
   reviewErrors: 'Revois tes erreurs', practice: "S'entraîner", medals: 'Médailles', album: 'Album', settings: 'Réglages',
@@ -475,7 +485,7 @@ window.I18N.fr = {
   m_stars45: "Chasseur d'étoiles", md_stars45: "Rassemble 45 étoiles",
   m_stars90: "Constellation", md_stars90: "Rassemble les 90 étoiles",
   m_lightning: "Éclair", md_lightning: "Réussis une manche en moins de 20 secondes",
-  m_spare: "Temps à revendre", md_spare: "Réussis un Défi final en moins de la moitié du temps",
+  m_spare: "Temps à revendre", md_spare: "Réussis un niveau difficile en moins de la moitié du temps",
   m_goldisland: "Île d'or", md_goldisland: "3 étoiles aux 3 niveaux d'une île",
   m_streak10: "Série de 10", md_streak10: "10 bonnes réponses de suite",
   m_streak30: "Inarrêtable", md_streak30: "30 bonnes réponses de suite",
@@ -501,6 +511,8 @@ window.I18N.fr = {
   m_newlook: "Nouveau look", md_newlook: "Change de personnage",
   m_polyglot: "Polyglotte", md_polyglot: "Joue en 2 langues",
   m_calm: "Zen", md_calm: "Joue une manche en mode calme",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouveau personnage\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
   th_1: '1 noix de coco', th_2: '2 cerises', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 doigts',
   th_6: '6 pattes', th_7: '7 couleurs', th_8: '8 bras', th_9: '9 grains de raisin', th_10: '10 pièces',
 };
@@ -509,7 +521,7 @@ window.I18N.fr = {
 window.I18N.it = {
   gameName: 'Le Isole delle Tabelline', who: 'Chi gioca?', newPlayer: 'Nuovo', yourName: 'Il tuo nome',
   chooseAvatar: 'Scegli il tuo personaggio', ok: 'OK', cancel: 'Annulla', back: 'Indietro',
-  tableOf: 'Tabellina del {n}', level1: 'Guarda e conta', level2: 'Passo dopo passo', level3: 'Sfida finale',
+  tableOf: 'Tabellina del {n}', level1: "Livello facile", level2: "Livello medio", level3: "Livello difficile",
   watchTime: 'Occhio al tempo!', go: 'Via!', finalInfo: 'Tutta la tabellina, in disordine.',
   playAnyway: 'Gioca lo stesso', goRecommended: 'Vai al consigliato', retry: 'Ancora', map: 'Mappa',
   reviewErrors: 'Ripassa gli errori', practice: 'Esercitati', medals: 'Medaglie', album: 'Album', settings: 'Impostazioni',
@@ -549,7 +561,7 @@ window.I18N.it = {
   m_stars45: "Cacciatore di stelle", md_stars45: "Raccogli 45 stelle",
   m_stars90: "Costellazione", md_stars90: "Raccogli tutte le 90 stelle",
   m_lightning: "Fulmine", md_lightning: "Supera un round in meno di 20 secondi",
-  m_spare: "Tempo in avanzo", md_spare: "Supera una Sfida finale usando meno di metà del tempo",
+  m_spare: "Tempo in avanzo", md_spare: "Supera un livello difficile usando meno di metà del tempo",
   m_goldisland: "Isola d'oro", md_goldisland: "3 stelle in tutti e 3 i livelli di un'isola",
   m_streak10: "Serie di 10", md_streak10: "10 risposte giuste di fila",
   m_streak30: "Inarrestabile", md_streak30: "30 risposte giuste di fila",
@@ -575,6 +587,8 @@ window.I18N.it = {
   m_newlook: "Nuovo look", md_newlook: "Cambia il tuo personaggio",
   m_polyglot: "Poliglotta", md_polyglot: "Gioca in 2 lingue",
   m_calm: "Zen", md_calm: "Gioca un round in modalità calma",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo personaggio!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
   th_1: '1 noce di cocco', th_2: '2 ciliegie', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 dita',
   th_6: '6 zampe', th_7: '7 colori', th_8: '8 braccia', th_9: "9 acini d'uva", th_10: '10 monete',
 };
@@ -583,7 +597,7 @@ window.I18N.it = {
 window.I18N.pt = {
   gameName: 'Ilhas da Tabuada', who: 'Quem joga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolhe a tua personagem', ok: 'OK', cancel: 'Cancelar', back: 'Voltar',
-  tableOf: 'Tabuada do {n}', level1: 'Olha e conta', level2: 'Passo a passo', level3: 'Desafio final',
+  tableOf: 'Tabuada do {n}', level1: "Nível fácil", level2: "Nível médio", level3: "Nível difícil",
   watchTime: 'Atenção ao tempo!', go: 'Vamos!', finalInfo: 'Toda a tabuada, baralhada.',
   playAnyway: 'Jogar na mesma', goRecommended: 'Ir para o recomendado', retry: 'Outra vez', map: 'Mapa',
   reviewErrors: 'Revê os erros', practice: 'Praticar', medals: 'Medalhas', album: 'Caderneta', settings: 'Definições',
@@ -623,7 +637,7 @@ window.I18N.pt = {
   m_stars45: "Caçador de estrelas", md_stars45: "Junta 45 estrelas",
   m_stars90: "Constelação", md_stars90: "Junta as 90 estrelas",
   m_lightning: "Relâmpago", md_lightning: "Supera uma ronda em menos de 20 segundos",
-  m_spare: "Tempo de sobra", md_spare: "Supera um Desafio final usando menos de metade do tempo",
+  m_spare: "Tempo de sobra", md_spare: "Supera um nível difícil usando menos de metade do tempo",
   m_goldisland: "Ilha de ouro", md_goldisland: "3 estrelas nos 3 níveis de uma ilha",
   m_streak10: "Sequência de 10", md_streak10: "10 acertos seguidos",
   m_streak30: "Imparável", md_streak30: "30 acertos seguidos",
@@ -649,6 +663,8 @@ window.I18N.pt = {
   m_newlook: "Novo visual", md_newlook: "Muda a tua personagem",
   m_polyglot: "Poliglota", md_polyglot: "Joga em 2 línguas",
   m_calm: "Zen", md_calm: "Joga uma ronda no modo calmo",
+  // Cofres, Mis difíciles, tareas e informes
+  chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Nova personagem!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
   th_1: '1 coco', th_2: '2 cerejas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 dedos',
   th_6: '6 patas', th_7: '7 cores', th_8: '8 braços', th_9: '9 uvas', th_10: '10 moedas',
 };
