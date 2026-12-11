@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-49dafc9c61';
+const CACHE = 'islas-e52c0fca07';
 const FILES = [
   './',
   'index.html',
@@ -39,7 +39,6 @@ const FILES = [
   'img/coconut.webp',
   'img/coin.webp',
   'img/comet.webp',
-  'img/conquest_flag.webp',
   'img/cookie.webp',
   'img/count_1.webp',
   'img/count_10.webp',
@@ -89,6 +88,16 @@ const FILES = [
   'img/evo_8_3.webp',
   'img/eyes.webp',
   'img/fire.webp',
+  'img/flag_1.webp',
+  'img/flag_10.webp',
+  'img/flag_2.webp',
+  'img/flag_3.webp',
+  'img/flag_4.webp',
+  'img/flag_5.webp',
+  'img/flag_6.webp',
+  'img/flag_7.webp',
+  'img/flag_8.webp',
+  'img/flag_9.webp',
   'img/flamingo.webp',
   'img/flexed_biceps.webp',
   'img/flower_playing_cards.webp',

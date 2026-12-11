@@ -333,7 +333,7 @@
     return h('span', { class: 'pflag2', 'aria-hidden': 'true',
       style: { '--tilt': (FLAG_TILT[n] || 0) + 'deg', '--fx': left.toFixed(1) + '%', '--fb': (100 - top).toFixed(1) + '%' } },
       h('span', { class: 'pflag2-in' },
-        A.img('conquest_flag', 'pflag2-img'),
+        A.img('flag_' + n, 'pflag2-img'),
         h('span', { class: 'pflag2-av' }, A.avatar(p.avatar))));
   }
 
