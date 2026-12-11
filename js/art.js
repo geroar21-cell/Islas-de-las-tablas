@@ -140,7 +140,30 @@
     return wrap;
   }
 
+  /* ---------- banderas de cada lengua (SVG sencillo, 30×20) ---------- */
+  const FLAGS = {
+    es: '<rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/>',
+    en: '<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/>' +
+        '<path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/>' +
+        '<path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/>',
+    ca: '<rect width="30" height="20" fill="#fcdd09"/>' + [1, 3, 5, 7].map((i) => '<rect y="' + (i * 20 / 9).toFixed(2) + '" width="30" height="2.23" fill="#da121a"/>').join(''),
+    gl: '<rect width="30" height="20" fill="#fff"/><path d="M0 0L30 20" stroke="#0099cc" stroke-width="4.5"/>',
+    eu: '<rect width="30" height="20" fill="#d52b1e"/><path d="M0 0L30 20M30 0L0 20" stroke="#009b48" stroke-width="3"/>' +
+        '<path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="3"/>',
+    fr: '<rect width="30" height="20" fill="#ef4135"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#0055a4"/>',
+    it: '<rect width="30" height="20" fill="#ce2b37"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#009246"/>',
+    pt: '<rect width="30" height="20" fill="#da291c"/><rect width="12" height="20" fill="#046a38"/>' +
+        '<circle cx="12" cy="10" r="4.6" fill="#ffe000"/><path d="M9.8 7.6h4.4v3.6a2.2 2.2 0 0 1-4.4 0z" fill="#fff" stroke="#da291c" stroke-width=".8"/>',
+  };
+  function flag(code, cls) {
+    const s = document.createElement('span');
+    s.className = 'flag-ico ' + (cls || '');
+    s.innerHTML = '<svg viewBox="0 0 30 20" aria-hidden="true" preserveAspectRatio="none">' + (FLAGS[code] || '') + '</svg>';
+    return s;
+  }
+
   window.ART = {
+    flag,
     island,
     img,
     // Dibujo para contar: siempre con el número exacto de partes.

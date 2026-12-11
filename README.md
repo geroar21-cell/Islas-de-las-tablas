@@ -20,8 +20,8 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 
 ### Idiomas
 
-Español, English, Català · Valencià, Galego y Euskara. Cada alumno elige su idioma en ⚙️ Ajustes
-(se guarda en su perfil); el idioma elegido en la pantalla inicial es el que reciben los perfiles nuevos.
+Español, English, Català · Valencià, Galego, Euskara, Français, Italiano y Português. Cada alumno elige su idioma
+en ⚙️ Ajustes con el botón «Idioma», que despliega las lenguas con su bandera (se guarda en su perfil); el idioma elegido en la pantalla inicial es el que reciben los perfiles nuevos.
 La voz usa las voces del dispositivo en ese idioma; si el dispositivo no tiene ninguna, el juego no habla
 (es habitual en gallego y euskera). Para añadir otro idioma basta con copiar el bloque `es` de `js/i18n.js`.
 
@@ -67,7 +67,7 @@ python3 -m http.server 8000
 ```
 index.html
 css/styles.css
-js/i18n.js      textos en español, inglés, catalán/valenciano, gallego y euskera
+js/i18n.js      textos en 8 idiomas (es, en, ca, gl, eu, fr, it, pt)
 js/themes.js    nombres y colores de cada tabla, avatares y umbrales de estrellas
 js/art.js       dibujos SVG: objetos, loro, tortuga e iconos
 js/store.js     guardado local, exportar e importar

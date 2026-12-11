@@ -164,13 +164,23 @@
       h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, A.img('locked'))));
   }
 
-  // Selector de idioma: botones con el nombre de cada idioma en su propia lengua.
+  // Botón «Idioma» con bandera; al pulsarlo despliega la lista de lenguas con sus banderas.
   function langPicker(current, onPick, cls) {
-    return h('div', { class: 'lang-pick ' + (cls || ''), role: 'group', 'aria-label': t('language') },
-      window.LANGS.map((l) => h('button', { class: 'lang-btn' + (l.code === current ? ' on' : ''), lang: l.code,
-        'aria-pressed': l.code === current ? 'true' : 'false',
-        onclick: () => { window.Sound.tap(); onPick(l.code); } }, l.name)));
+    const cur = window.LANGS.find((l) => l.code === current) || window.LANGS[0];
+    const list = h('div', { class: 'lang-list', role: 'listbox', hidden: true },
+      window.LANGS.map((l) => h('button', { class: 'lang-btn' + (l.code === current ? ' on' : ''), lang: l.code, role: 'option',
+        'aria-selected': l.code === current ? 'true' : 'false',
+        onclick: () => { window.Sound.tap(); onPick(l.code); } }, A.flag(l.code), h('span', null, l.name))));
+    const toggle = h('button', { class: 'lang-toggle', 'aria-expanded': 'false', onclick: () => {
+      window.Sound.tap();
+      list.hidden = !list.hidden;
+      toggle.setAttribute('aria-expanded', String(!list.hidden));
+      wrap.classList.toggle('open', !list.hidden);
+    } }, A.flag(cur.code), h('span', { class: 'lang-label' }, t('language')), h('span', { class: 'caret' }, '▾'));
+    const wrap = h('div', { class: 'lang-menu ' + (cls || '') }, toggle, list);
+    return wrap;
   }
+
   function applySettingsFor(p) {
     window.setLang((p && p.settings.lang) || window.Store.data.lang || 'es');
     document.body.classList.toggle('dyslexia', !!(p && p.settings.dyslexia));
@@ -737,12 +747,10 @@
         return sel;
       })(),
       h('button', { class: 'btn ghost small', 'aria-label': t('voiceTry'), onclick: () => window.Voice.say(t('voiceSample'), true) }, '▶')) : null;
-    const langRow = h('div', { class: 'lang-row' },
-      h('div', { class: 'lang-title' }, A.img('world_map', 'ticon'), t('language')),
-      langPicker(window.LANG, (code) => {
-        p.settings.lang = code; window.Store.data.lang = code; delete p.settings.voiceName;
-        window.Store.save(); applySettings(); showMap(); showSettings();
-      }));
+    const langRow = langPicker(window.LANG, (code) => {
+      p.settings.lang = code; window.Store.data.lang = code; delete p.settings.voiceName;
+      window.Store.save(); applySettings(); showMap(); showSettings();
+    }, 'lang-settings');
     const noVoice = vs.length === 0 && 'speechSynthesis' in window ? h('div', { class: 'no-voice' }, t('noVoice')) : null;
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('gear', 'title-icon'), t('settings')),

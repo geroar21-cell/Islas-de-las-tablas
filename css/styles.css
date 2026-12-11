@@ -645,14 +645,23 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
 .voice-select { flex: 1; min-width: 0; font: inherit; font-size: 17px; padding: 10px 12px; border-radius: 14px; border: 2px solid #d5e4ee; background: #fff; color: inherit; }
 .voice-pick .btn.small { min-width: 52px; min-height: 48px; padding: 0 14px; font-size: 20px; }
 
-/* ===== v7: idiomas ===== */
-.lang-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.lang-btn { font: inherit; font-weight: 800; font-size: 16px; min-height: 44px; padding: 6px 14px; border-radius: 999px;
-  border: 2px solid #d5e4ee; background: #fff; color: inherit; cursor: pointer; }
-.lang-btn.on { background: #2fb37a; border-color: #2fb37a; color: #fff; box-shadow: 0 3px 0 #1f8a5c; }
-.lang-home { margin-top: 18px; opacity: .9; }
-.lang-home .lang-btn { font-size: 14px; min-height: 38px; padding: 4px 12px; }
-.lang-row { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; background: #f3f8fb; border-radius: 18px; }
-.lang-title { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; margin-bottom: 8px; }
-.lang-title .ticon { width: 28px; height: 28px; }
+/* ===== v7: idiomas (botón «Idioma» desplegable con banderas) ===== */
+.flag-ico { display: inline-block; width: 30px; height: 20px; flex: none; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 2px 3px rgba(0,0,0,.12); }
+.flag-ico svg { display: block; width: 100%; height: 100%; }
+.lang-menu { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-weight: 800; font-size: 17px;
+  min-height: 48px; padding: 6px 18px; border-radius: 999px; border: 2px solid #d5e4ee; background: #fff; color: inherit;
+  cursor: pointer; box-shadow: 0 3px 0 #d5e4ee; }
+.lang-toggle .caret { font-size: 14px; transition: transform .2s; }
+.lang-menu.open .lang-toggle .caret { transform: rotate(180deg); }
+.lang-list[hidden] { display: none; }
+.lang-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: min(440px, 100%);
+  padding: 10px; background: #f3f8fb; border-radius: 18px; }
+.lang-btn { display: flex; align-items: center; gap: 10px; font: inherit; font-weight: 800; font-size: 16px; min-height: 48px;
+  padding: 6px 12px; border-radius: 14px; border: 2px solid #d5e4ee; background: #fff; color: inherit; cursor: pointer; text-align: left; }
+.lang-btn.on { border-color: #2fb37a; box-shadow: 0 0 0 2px #2fb37a inset; }
+.lang-home { margin-top: 20px; }
+.lang-settings { width: 100%; margin-bottom: 10px; }
 .no-voice { margin-top: 10px; font-size: 15px; color: #6b7c8a; text-align: center; }
+@media (max-width: 420px) { .lang-btn { font-size: 15px; } }
