@@ -107,6 +107,10 @@ window.I18N = {
     // Voz
     times: 'por',
     // Objetos de cada tabla
+    // Logros y cromos
+    a_islands: "Conquistador", a_streak: "Racha", a_stars: "Estrellas", a_perfect: "Rondas perfectas", a_fast: "Supersónico", a_review: "Aprendo de mis errores", a_explorer: "Explorador", a_cards: "Coleccionista", a_gold: "Toque de oro",
+    ad_islands: "Conquista {x} islas", ad_streak: "{x} aciertos seguidos", ad_stars: "Consigue {x} estrellas", ad_perfect: "Supera {x} rondas", ad_fast: "3 estrellas en {x} niveles", ad_review: "Repasa tus errores {x} veces", ad_explorer: "Visita {x} islas", ad_cards: "Consigue {x} cromos", ad_gold: "Consigue {x} cromos dorados",
+    tier1: "Bronce", tier2: "Plata", tier3: "Oro", goldCard: "¡Cromo dorado!", cardNo: "Nº", maxed: "¡Completado!",
     th_1: '1 coco', th_2: '2 cerezas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 dedos',
     th_6: '6 patas', th_7: '7 colores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 monedas',
   },
@@ -146,6 +150,10 @@ window.I18N.en = {
   m_desc_fast: 'Get 3 stars', m_desc_review: 'Review your mistakes', m_desc_explorer: 'Visit all 10 islands',
   m_desc_triple: '3 stars in all 3 levels of an island',
   times: 'times',
+  // Logros y cromos
+  a_islands: "Conqueror", a_streak: "Streak", a_stars: "Stars", a_perfect: "Perfect rounds", a_fast: "Supersonic", a_review: "I learn from mistakes", a_explorer: "Explorer", a_cards: "Collector", a_gold: "Golden touch",
+  ad_islands: "Conquer {x} islands", ad_streak: "{x} correct in a row", ad_stars: "Get {x} stars", ad_perfect: "Pass {x} rounds", ad_fast: "3 stars in {x} levels", ad_review: "Review your mistakes {x} times", ad_explorer: "Visit {x} islands", ad_cards: "Collect {x} cards", ad_gold: "Collect {x} golden cards",
+  tier1: "Bronze", tier2: "Silver", tier3: "Gold", goldCard: "Golden card!", cardNo: "No.", maxed: "Completed!",
   th_1: '1 coconut', th_2: '2 cherries', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 fingers',
   th_6: '6 legs', th_7: '7 colours', th_8: '8 arms', th_9: '9 grapes', th_10: '10 coins',
 };
@@ -184,6 +192,10 @@ window.I18N.ca = {
   m_desc_fast: 'Aconsegueix 3 estrelles', m_desc_review: 'Repassa els teus errors', m_desc_explorer: 'Visita les 10 illes',
   m_desc_triple: "3 estrelles en els 3 nivells d'una illa",
   times: 'per',
+  // Logros y cromos
+  a_islands: "Conqueridor", a_streak: "Ratxa", a_stars: "Estrelles", a_perfect: "Rondes perfectes", a_fast: "Supersònic", a_review: "Aprenc dels errors", a_explorer: "Explorador", a_cards: "Col·leccionista", a_gold: "Toc d'or",
+  ad_islands: "Conquereix {x} illes", ad_streak: "{x} encerts seguits", ad_stars: "Aconsegueix {x} estrelles", ad_perfect: "Supera {x} rondes", ad_fast: "3 estrelles en {x} nivells", ad_review: "Repassa els errors {x} vegades", ad_explorer: "Visita {x} illes", ad_cards: "Aconsegueix {x} cromos", ad_gold: "Aconsegueix {x} cromos daurats",
+  tier1: "Bronze", tier2: "Plata", tier3: "Or", goldCard: "Cromo daurat!", cardNo: "Núm.", maxed: "Completat!",
   th_1: '1 coco', th_2: '2 cireres', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 dits',
   th_6: '6 potes', th_7: '7 colors', th_8: '8 braços', th_9: '9 grans de raïm', th_10: '10 monedes',
 };
@@ -222,6 +234,10 @@ window.I18N.gl = {
   m_desc_fast: 'Consegue 3 estrelas', m_desc_review: 'Repasa os teus erros', m_desc_explorer: 'Visita as 10 illas',
   m_desc_triple: '3 estrelas nos 3 niveis dunha illa',
   times: 'por',
+  // Logros y cromos
+  a_islands: "Conquistador", a_streak: "Racha", a_stars: "Estrelas", a_perfect: "Roldas perfectas", a_fast: "Supersónico", a_review: "Aprendo dos erros", a_explorer: "Explorador", a_cards: "Coleccionista", a_gold: "Toque de ouro",
+  ad_islands: "Conquista {x} illas", ad_streak: "{x} acertos seguidos", ad_stars: "Consegue {x} estrelas", ad_perfect: "Supera {x} roldas", ad_fast: "3 estrelas en {x} niveis", ad_review: "Repasa os erros {x} veces", ad_explorer: "Visita {x} illas", ad_cards: "Consegue {x} cromos", ad_gold: "Consegue {x} cromos dourados",
+  tier1: "Bronce", tier2: "Prata", tier3: "Ouro", goldCard: "Cromo dourado!", cardNo: "Nº", maxed: "Completado!",
   th_1: '1 coco', th_2: '2 cereixas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 dedos',
   th_6: '6 patas', th_7: '7 cores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 moedas',
 };
@@ -260,6 +276,10 @@ window.I18N.eu = {
   m_desc_fast: 'Lortu 3 izar', m_desc_review: 'Errepasatu zure akatsak', m_desc_explorer: 'Bisitatu 10 uharteak',
   m_desc_triple: '3 izar uharte bateko 3 mailetan',
   times: 'bider',
+  // Logros y cromos
+  a_islands: "Konkistatzailea", a_streak: "Bolada", a_stars: "Izarrak", a_perfect: "Txanda perfektuak", a_fast: "Supersonikoa", a_review: "Akatsetatik ikasten dut", a_explorer: "Esploratzailea", a_cards: "Bildumazalea", a_gold: "Urrezko ukitua",
+  ad_islands: "Konkistatu {x} uharte", ad_streak: "{x} asmatze jarraian", ad_stars: "Lortu {x} izar", ad_perfect: "Gainditu {x} txanda", ad_fast: "3 izar {x} mailatan", ad_review: "Errepasatu akatsak {x} aldiz", ad_explorer: "Bisitatu {x} uharte", ad_cards: "Lortu {x} kromo", ad_gold: "Lortu {x} urrezko kromo",
+  tier1: "Brontzea", tier2: "Zilarra", tier3: "Urrea", goldCard: "Urrezko kromoa!", cardNo: "Zk.", maxed: "Osatuta!",
   th_1: '1 koko', th_2: '2 gerezi', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 hatz',
   th_6: '6 hanka', th_7: '7 kolore', th_8: '8 beso', th_9: '9 mahats-ale', th_10: '10 txanpon',
 };
@@ -299,6 +319,10 @@ window.I18N.fr = {
   m_desc_fast: 'Obtiens 3 étoiles', m_desc_review: 'Revois tes erreurs', m_desc_explorer: 'Visite les 10 îles',
   m_desc_triple: "3 étoiles aux 3 niveaux d'une île",
   times: 'fois',
+  // Logros y cromos
+  a_islands: "Conquérant", a_streak: "Série", a_stars: "Étoiles", a_perfect: "Manches parfaites", a_fast: "Supersonique", a_review: "J'apprends de mes erreurs", a_explorer: "Explorateur", a_cards: "Collectionneur", a_gold: "Touche d'or",
+  ad_islands: "Conquiers {x} îles", ad_streak: "{x} bonnes réponses de suite", ad_stars: "Obtiens {x} étoiles", ad_perfect: "Réussis {x} manches", ad_fast: "3 étoiles dans {x} niveaux", ad_review: "Revois tes erreurs {x} fois", ad_explorer: "Visite {x} îles", ad_cards: "Obtiens {x} cartes", ad_gold: "Obtiens {x} cartes dorées",
+  tier1: "Bronze", tier2: "Argent", tier3: "Or", goldCard: "Carte dorée\u00a0!", cardNo: "N°", maxed: "Terminé\u00a0!",
   th_1: '1 noix de coco', th_2: '2 cerises', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 doigts',
   th_6: '6 pattes', th_7: '7 couleurs', th_8: '8 bras', th_9: '9 grains de raisin', th_10: '10 pièces',
 };
@@ -337,6 +361,10 @@ window.I18N.it = {
   m_desc_fast: 'Ottieni 3 stelle', m_desc_review: 'Ripassa i tuoi errori', m_desc_explorer: 'Visita tutte le 10 isole',
   m_desc_triple: "3 stelle in tutti e 3 i livelli di un'isola",
   times: 'per',
+  // Logros y cromos
+  a_islands: "Conquistatore", a_streak: "Serie", a_stars: "Stelle", a_perfect: "Round perfetti", a_fast: "Supersonico", a_review: "Imparo dagli errori", a_explorer: "Esploratore", a_cards: "Collezionista", a_gold: "Tocco d'oro",
+  ad_islands: "Conquista {x} isole", ad_streak: "{x} risposte giuste di fila", ad_stars: "Ottieni {x} stelle", ad_perfect: "Supera {x} round", ad_fast: "3 stelle in {x} livelli", ad_review: "Ripassa gli errori {x} volte", ad_explorer: "Visita {x} isole", ad_cards: "Ottieni {x} figurine", ad_gold: "Ottieni {x} figurine d'oro",
+  tier1: "Bronzo", tier2: "Argento", tier3: "Oro", goldCard: "Figurina d'oro!", cardNo: "N.", maxed: "Completato!",
   th_1: '1 noce di cocco', th_2: '2 ciliegie', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 dita',
   th_6: '6 zampe', th_7: '7 colori', th_8: '8 braccia', th_9: "9 acini d'uva", th_10: '10 monete',
 };
@@ -375,6 +403,10 @@ window.I18N.pt = {
   m_desc_fast: 'Consegue 3 estrelas', m_desc_review: 'Revê os teus erros', m_desc_explorer: 'Visita as 10 ilhas',
   m_desc_triple: '3 estrelas nos 3 níveis de uma ilha',
   times: 'vezes',
+  // Logros y cromos
+  a_islands: "Conquistador", a_streak: "Sequência", a_stars: "Estrelas", a_perfect: "Rondas perfeitas", a_fast: "Supersónico", a_review: "Aprendo com os erros", a_explorer: "Explorador", a_cards: "Colecionador", a_gold: "Toque de ouro",
+  ad_islands: "Conquista {x} ilhas", ad_streak: "{x} acertos seguidos", ad_stars: "Consegue {x} estrelas", ad_perfect: "Supera {x} rondas", ad_fast: "3 estrelas em {x} níveis", ad_review: "Revê os erros {x} vezes", ad_explorer: "Visita {x} ilhas", ad_cards: "Consegue {x} cromos", ad_gold: "Consegue {x} cromos dourados",
+  tier1: "Bronze", tier2: "Prata", tier3: "Ouro", goldCard: "Cromo dourado!", cardNo: "N.º", maxed: "Concluído!",
   th_1: '1 coco', th_2: '2 cerejas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 dedos',
   th_6: '6 patas', th_7: '7 cores', th_8: '8 braços', th_9: '9 uvas', th_10: '10 moedas',
 };

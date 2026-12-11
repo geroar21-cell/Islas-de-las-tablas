@@ -70,7 +70,7 @@
         deviceId: data.deviceId,
         profiles: data.profiles.map((p) => ({
           id: p.id, name: p.name, avatar: p.avatar, created: p.created, lastPlayed: p.lastPlayed,
-          timeLimit: p.timeLimit, progress: p.progress, stats: p.stats, medals: p.medals,
+          timeLimit: p.timeLimit, progress: p.progress, stats: p.stats, medals: p.ach || {}, perfectRounds: p.perfectRounds || 0, reviewCount: p.reviewCount || 0,
         })),
       };
     },

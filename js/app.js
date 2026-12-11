@@ -530,13 +530,16 @@
     let improved = false;
 
     if (r.review) {
-      if (perfect) { p.reviewed = true; }
+      if (perfect) { p.reviewed = true; p.reviewCount = (p.reviewCount || 0) + 1; }
       window.Store.save();
       const medals = checkMedals();
       return showReviewResult(r, errors, medals);
     }
 
+    let newCard = null;
     if (perfect) {
+      const hadCard = p.progress[r.n].levels[r.level].passed;
+      const hadGold = isGold(p, r.n);
       const [t3, t2] = window.STAR_TIMES[r.level];
       const sec = timeMs / 1000;
       stars = sec <= t3 ? 3 : sec <= t2 ? 2 : 1;
@@ -548,14 +551,15 @@
       if (r.level === 3 && !p.progress[r.n].conquered) {
         p.progress[r.n].conquered = true;
         p.progress[r.n].conqueredAt = Date.now();
-        p.cards[r.n] = Date.now();
         newlyConquered = true;
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
+      if (!hadCard) newCard = { n: r.n, l: r.level };
+      else if (r.level === 3 && !hadGold && isGold(p, r.n)) newCard = { n: r.n, l: 3, gold: true };
     }
     window.Store.save();
     const medals = checkMedals();
-    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals });
+    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals, newCard });
   }
 
   /* ---------- resultado ---------- */
@@ -580,6 +584,9 @@
     const body = perfect ? [
       h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, A.img('star')))),
       h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
+      res.newCard && !newlyConquered ? h('div', { class: 'new-card' },
+        cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in'),
+        h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), res.newCard.gold ? t('goldCard') : t('newCard'))) : null,
       mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
@@ -610,8 +617,8 @@
     confetti();
     openOverlay([
       h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('conquered')),
-      cardEl(n, true, 'big'),
-      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t('newCard')),
+      cardEl(n, 3, profile(), 'big flip-in'),
+      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), isGold(profile(), n) ? t('goldCard') : t('newCard')),
       h('button', { class: 'btn primary big-map' + REC, 'aria-label': t('map'), onclick: () => { closeOverlay(); showMap(); showMedalToasts(medals); } },
         window.ART.icon('map', 'bi'), h('span', null, t('map'))),
     ], 'celebrate');
@@ -654,64 +661,122 @@
     showMedalToasts(medals);
   }
 
-  /* ---------- medallas ---------- */
-  const MEDALS = [
-    { id: 'first', icon: 'desert_island', test: (p) => conqueredCount(p) >= 1 },
-    { id: 'five', icon: 'glowing_star', test: (p) => conqueredCount(p) >= 5 },
-    { id: 'all', icon: 'crown', test: (p) => conqueredCount(p) >= 10 },
-    { id: 'perfect', icon: 'hundred_points', test: (p) => (p.perfectRounds || 0) >= 1 },
-    { id: 'streak10', icon: 'fire', test: (p) => (p.stats.bestStreak || 0) >= 10 },
-    { id: 'streak30', icon: 'comet', test: (p) => (p.stats.bestStreak || 0) >= 30 },
-    { id: 'fast', icon: 'rocket', test: (p) => range(1, 10).some((n) => [1, 2, 3].some((l) => p.progress[n].levels[l].stars === 3)) },
-    { id: 'review', icon: 'turtle', test: (p) => !!p.reviewed },
-    { id: 'explorer', icon: 'world_map', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
-    { id: 'triple', icon: 'trophy', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
+  /* ---------- cromos ----------
+     30 cromos: uno por nivel superado de cada isla (1 objeto, 2 loro con el objeto, 3 la isla).
+     El cromo de la isla se vuelve dorado con 3 estrellas en el Reto final.
+     Se calculan a partir del progreso, así que valen también para partidas antiguas. */
+  const hasCard = (p, n, l) => !!p.progress[n].levels[l].passed;
+  const isGold = (p, n) => p.progress[n].levels[3].stars === 3;
+  const cardCount = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => hasCard(p, n, l)).length, 0);
+  const goldCount = (p) => range(1, 10).filter((n) => isGold(p, n)).length;
+
+  function cardArt(n, l) {
+    if (l === 1) return A.theme(n, 'cc-obj');
+    if (l === 2) return h('div', { class: 'cc-duo' }, A.parrot('cc-parrot'), A.theme(n, 'cc-small'));
+    return A.island(n);
+  }
+  function cardName(n, l) {
+    return l === 1 ? t('th_' + n) : l === 2 ? t('level2') : t('tableOf', { n });
+  }
+  function cardEl(n, l, p, cls, onclick) {
+    const got = hasCard(p, n, l);
+    const gold = got && l === 3 && isGold(p, n);
+    const no = String((n - 1) * 3 + l).padStart(2, '0');
+    const kind = got ? (gold ? ' gold' : '') : ' locked';
+    if (!got) {
+      return h('div', { class: 'cc' + kind + (cls ? ' ' + cls : ''), style: icStyle(n) },
+        h('div', { class: 'cc-back' }, h('span', { class: 'cc-q' }, '?'), h('span', { class: 'cc-back-num' }, '×' + n)));
+    }
+    return h(onclick ? 'button' : 'div', { class: 'cc' + kind + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
+      h('div', { class: 'cc-top' },
+        h('span', { class: 'cc-num' }, '×' + n),
+        h('span', { class: 'cc-lvl' }, l === 3 ? (gold ? A.img('star', 'cc-star') : A.icon('flag')) : l === 2 ? A.icon('steps') : A.theme(n))),
+      h('div', { class: 'cc-art' }, cardArt(n, l)),
+      h('div', { class: 'cc-foot' },
+        h('div', { class: 'cc-name' }, cardName(n, l)),
+        h('div', { class: 'cc-no' }, t('cardNo') + ' ' + no)));
+  }
+
+  function showAlbum() {
+    const p = profile();
+    const rows = range(1, 10).map((n) => h('div', { class: 'album-row', style: icStyle(n) },
+      h('div', { class: 'album-tag' }, '×' + n),
+      h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => showCard(n, l))))));
+    openOverlay([
+      h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
+      h('div', { class: 'album-count' },
+        h('span', { class: 'chip' }, A.img('flower_playing_cards', 'chip-icon'), cardCount(p) + '/30'),
+        h('span', { class: 'chip gold-chip' }, A.img('star', 'chip-icon'), goldCount(p) + '/10')),
+      h('div', { class: 'album2' }, rows),
+      h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
+    ], 'wide');
+  }
+  function showCard(n, l) {
+    window.Sound.pop();
+    openOverlay([
+      cardEl(n, l, profile(), 'big flip-in'),
+      h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: showAlbum }, A.img('left_arrow', 'bi')),
+    ], 'card-view');
+  }
+
+  /* ---------- logros (bronce, plata, oro) ---------- */
+  const totalStars = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].reduce((b, l) => b + (p.progress[n].levels[l].stars || 0), 0), 0);
+  const ACH = [
+    { id: 'islands', icon: 'desert_island', tiers: [2, 5, 10], val: (p) => conqueredCount(p) },
+    { id: 'streak', icon: 'fire', tiers: [10, 20, 30], val: (p) => p.stats.bestStreak || 0 },
+    { id: 'stars', icon: 'glowing_star', tiers: [10, 45, 90], val: totalStars },
+    { id: 'perfect', icon: 'hundred_points', tiers: [3, 10, 30], val: (p) => p.perfectRounds || 0 },
+    { id: 'fast', icon: 'rocket', tiers: [3, 10, 30], val: (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => p.progress[n].levels[l].stars === 3).length, 0) },
+    { id: 'review', icon: 'turtle', tiers: [2, 5, 15], val: (p) => p.reviewCount || (p.reviewed ? 1 : 0) },
+    { id: 'explorer', icon: 'world_map', tiers: [3, 6, 10], val: (p) => range(1, 10).filter((n) => p.progress[n].visited).length },
+    { id: 'cards', icon: 'flower_playing_cards', tiers: [5, 15, 30], val: cardCount },
+    { id: 'gold', icon: 'crown', tiers: [2, 5, 10], val: goldCount },
   ];
-  window.MEDALS = MEDALS;
+  window.MEDALS = ACH;
   function conqueredCount(p) { return range(1, 10).filter((n) => p.progress[n].conquered).length; }
+  const tierOf = (a, v) => a.tiers.filter((x) => v >= x).length;
   function checkMedals() {
     const p = profile();
+    const first = !p.ach;
+    if (first) p.ach = {};
     const fresh = [];
-    MEDALS.forEach((m) => {
-      if (!p.medals[m.id] && m.test(p)) { p.medals[m.id] = Date.now(); fresh.push(m); }
+    ACH.forEach((a) => {
+      const tier = tierOf(a, a.val(p));
+      if (tier > (p.ach[a.id] || 0)) {
+        if (!first) fresh.push({ a, tier });
+        p.ach[a.id] = tier;
+      }
     });
-    if (fresh.length) window.Store.save();
-    return fresh;
+    window.Store.save();
+    return fresh; // la primera vez (jugadores de versiones anteriores) no se lanzan avisos atrasados
   }
   function showMedalToasts(list) {
     (list || []).forEach((m, i) => setTimeout(() => {
-      toast(A.img(m.icon), t('newMedal'), t('m_' + m.id));
+      toast(h('span', { class: 'medal-ring tier' + m.tier }, A.img(m.a.icon)), t('newMedal'), t('a_' + m.a.id) + ' · ' + t('tier' + m.tier));
       window.Sound.win();
     }, 600 + i * 1800));
   }
   function showMedals() {
     const p = profile();
+    checkMedals();
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals')),
-      h('div', { class: 'medal-grid' }, MEDALS.map((m) => h('div', { class: 'medal' + (p.medals[m.id] ? ' got' : '') },
-        h('div', { class: 'medal-icon' }, A.img(m.icon)),
-        h('div', { class: 'medal-name' }, t('m_' + m.id)),
-        h('div', { class: 'medal-desc' }, t('m_desc_' + m.id))))),
+      h('div', { class: 'medal-grid' }, ACH.map((a) => {
+        const v = a.val(p);
+        const tier = tierOf(a, v);
+        const next = a.tiers[Math.min(tier, 2)];
+        const prev = tier === 0 ? 0 : a.tiers[tier - 1];
+        const pct = tier === 3 ? 100 : Math.round(100 * (v - prev) / (next - prev));
+        return h('div', { class: 'medal tier' + tier + (tier ? ' got' : '') },
+          h('div', { class: 'medal-ring tier' + tier }, A.img(a.icon)),
+          h('div', { class: 'medal-name' }, t('a_' + a.id)),
+          h('div', { class: 'medal-pips' }, [1, 2, 3].map((i) => h('span', { class: 'mpip t' + i + (i <= tier ? ' on' : '') }))),
+          h('div', { class: 'medal-desc' }, tier === 3 ? t('maxed') : t('ad_' + a.id, { x: next })),
+          h('div', { class: 'mbar' }, h('span', { style: { width: Math.max(0, Math.min(100, pct)) + '%' } })),
+          h('div', { class: 'mcount' }, tier === 3 ? '✔' : Math.min(v, next) + '/' + next));
+      })),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
-  }
-
-  /* ---------- álbum ---------- */
-  function showAlbum() {
-    const p = profile();
-    openOverlay([
-      h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
-      h('div', { class: 'album' }, range(1, 10).map((n) => cardEl(n, !!p.cards[n]))),
-      h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
-    ], 'wide');
-  }
-
-  function cardEl(n, got, cls) {
-    const th = window.THEMES[n];
-    return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: icStyle(n) },
-      h('div', { class: 'card-icon' }, got ? A.theme(n) : '?'),
-      h('div', { class: 'card-num' }, '×' + n),
-      h('div', { class: 'card-label' }, got ? t('th_' + n) : ''));
   }
 
   /* ---------- ajustes ---------- */

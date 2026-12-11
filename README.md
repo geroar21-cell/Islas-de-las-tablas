@@ -18,7 +18,15 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 - Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
 - Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
 
-### Idiomas
+### Cromos y logros
+
+- **30 cromos**: cada nivel superado de una isla da un cromo (1: el objeto · 2: el loro con el objeto · 3: la isla).
+  Con 3 estrellas en el Reto final, el cromo de la isla se vuelve **dorado** (10 dorados).
+- **9 logros con 3 grados** (bronce, plata y oro): islas, racha, estrellas, rondas superadas, rapidez,
+  repasos, exploración, cromos y cromos dorados. En la pantalla de medallas se ve la barra hacia el siguiente grado.
+- Todo se calcula a partir del progreso, así que vale también para las partidas anteriores.
+
+## Idiomas
 
 Español, English, Català · Valencià, Galego, Euskara, Français, Italiano y Português. Cada alumno elige su idioma
 en ⚙️ Ajustes con el botón «Idioma», que despliega las lenguas con su bandera (se guarda en su perfil); el idioma elegido en la pantalla inicial es el que reciben los perfiles nuevos.
