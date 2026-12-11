@@ -168,7 +168,7 @@
     const list = h('div', { class: 'profiles' },
       d.profiles.map((p) => h('button', { class: 'profile-btn', onclick: () => {
         window.Sound.unlock(); window.Sound.tap(); window.Store.select(p.id); showMap();
-      } }, h('span', { class: 'avatar' }, A.avatar(p.avatar)), h('span', { class: 'pname' }, p.name), islandsBadge(p))),
+      } }, h('span', { class: 'avatar av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)), h('span', { class: 'pname' }, p.name), islandsBadge(p))),
       h('button', { class: 'profile-btn new', onclick: showNewProfile },
         h('span', { class: 'avatar plus' }, '+'), h('span', { class: 'pname' }, t('newPlayer'))));
     screen(h('div', { class: 'screen screen-profiles' },
@@ -201,6 +201,13 @@
     document.body.classList.toggle('dyslexia', false);
     document.body.classList.toggle('calm', !!(p && p.settings.calm));
     document.body.classList.toggle('easy', false);
+  }
+  // Aro de la medalla del avatar: color de la isla más avanzada del jugador.
+  function medalColor(p) {
+    let top = 0;
+    range(1, 10).forEach((n) => { if ([1, 2, 3].some((l) => p.progress[n].levels[l].passed)) top = n; });
+    if (!top) return '#f2b45a';
+    return top === 1 ? '#c8b27a' : window.THEMES[top].color;
   }
   function islandsBadge(p) {
     const c = range(1, 10).filter((n) => p.progress[n].conquered).length;
@@ -242,7 +249,7 @@
     return h('header', { class: 'topbar' },
       backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, A.img('left_arrow')) :
         h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
-          h('span', { class: 'avatar-sm' }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
+          h('span', { class: 'avatar-sm av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
       h('button', { class: 'icon-btn', title: t('tables'), 'aria-label': t('tables'), onclick: () => { window.Sound.tap(); showTables(); } }, A.img('input_numbers')),
       h('button', { class: 'icon-btn medal-btn' + (unseenCount(p) ? ' has-new' : ''), title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),

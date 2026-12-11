@@ -1208,3 +1208,12 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
 }
 .tb-grid.tb-img { padding: 3px; background: #fff; }
 .tb-grid.tb-img .img3d, .tb-grid.tb-img img { width: 28px; height: 28px; display: block; }
+
+/* v29 avatar dentro de una medalla con el color de su isla más avanzada */
+.av-medal { --mc: #f2b45a; --rw: 6px; border-radius: 50%; position: relative; flex: none;
+  background: radial-gradient(circle at 50% 38%, #fffaf0 0 45%, #ffe8c2 78%);
+  box-shadow: 0 0 0 var(--rw) var(--mc), 0 0 0 calc(var(--rw) * 1.5) #fff, 0 calc(var(--rw) * .9) 0 calc(var(--rw) * 1.5) rgba(0, 0, 0, .16);
+  display: flex; align-items: center; justify-content: center; }
+.av-medal > .img3d { width: 74% !important; height: 74% !important; }
+.profile-btn .avatar.av-medal { margin: 9px auto 12px; }
+.avatar-sm.av-medal { --rw: 3px; width: 40px; height: 40px; margin: 4px; }
