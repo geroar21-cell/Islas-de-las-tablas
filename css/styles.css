@@ -828,9 +828,13 @@ body.calm .big-medal.got, body.calm .big-medal-shine, body.calm .medal.is-new { 
 
 /* ===== v11: cofres, Mis difíciles, pista, opciones, barras de medallas, informes ===== */
 /* cofre */
-.chest svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.chest .lid { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
-.chest.open .lid { transform: rotate(-38deg) translate(-4px, -6px); }
+.chest { position: relative; }
+.chest img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.chest .chest-open { opacity: 0; }
+.chest.open .chest-closed { opacity: 0; }
+.chest.open .chest-open { opacity: 1; animation: chest-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes chest-pop { from { transform: scale(.92) translateY(6px); } to { transform: none; } }
+.chest-big { filter: drop-shadow(0 10px 10px rgba(60, 30, 0, .25)); }
 .chest-mini { width: 38px; height: 38px; display: inline-block; }
 .chest-tiny { width: 26px; height: 26px; display: inline-block; vertical-align: middle; }
 .chest-big { width: min(220px, 56vw); height: min(220px, 56vw); display: block; cursor: pointer; animation: chestwobble 1.6s ease-in-out infinite; }
