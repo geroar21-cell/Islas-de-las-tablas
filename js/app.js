@@ -296,8 +296,8 @@
         A.turtle('hard-turtle', 'calm'),
         h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
         h('span', { class: 'hard-count' }, Math.min(hard.length, 10))) : null,
-      p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point' })
-        : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point' })));
+      p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point', cls: 'map-parrot' })
+        : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point', cls: 'map-parrot' })));
   }
 
   /* ---------- isla ---------- */

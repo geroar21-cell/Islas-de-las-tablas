@@ -1234,3 +1234,9 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
 .mart.mart-big .medal-q { font-size: 60px; }
 .big-medal { width: 240px; height: 240px; border-radius: 0; overflow: visible; }
 .big-medal-shine { inset: auto; left: 27.4%; top: 46.6%; width: 44%; height: 44%; }
+
+/* v31 en el móvil el loro de la pantalla principal va arriba, encima de las islas */
+@media (max-width: 720px) {
+  .screen-map > .topbar, .screen-map > .map-progress { order: -2; }
+  .screen-map > .map-parrot { order: -1; }
+}
