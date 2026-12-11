@@ -228,7 +228,7 @@
         h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
           h('span', { class: 'avatar-sm' }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
-      h('button', { class: 'icon-btn', title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
+      h('button', { class: 'icon-btn medal-btn' + (unseenCount(p) ? ' has-new' : ''), title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
       h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, A.img('flower_playing_cards')),
       h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, A.img('gear')));
   }
@@ -803,10 +803,15 @@
     const p = profile();
     const first = !p.got;
     if (first) p.got = {};
+    if (!p.seen) { p.seen = {}; Object.keys(p.got).forEach((id) => { p.seen[id] = 1; }); }
     const fresh = [];
     MEDALS.forEach((m) => {
-      if (!p.got[m.id] && m.test(p)) { p.got[m.id] = Date.now(); if (!first) fresh.push(m); }
+      if (!p.got[m.id] && m.test(p)) {
+        p.got[m.id] = Date.now();
+        if (first) p.seen[m.id] = 1; else fresh.push(m);
+      }
     });
+    refreshMedalDot();
     window.Store.save();
     return fresh.slice(0, 3); // como mucho 3 avisos seguidos; el resto se ve en Medallas
   }
@@ -828,13 +833,42 @@
         h('div', { class: 'medal-grid' }, MEDALS.filter((m) => m.cat === c).map((m) => {
           const got = !!p.got[m.id];
           const hidden = !got && m.cat === 'secret';
-          return h('div', { class: 'medal' + (got ? ' got' : '') + (hidden ? ' secret' : '') },
+          const isNew = got && !p.seen[m.id];
+          return h('button', { class: 'medal' + (got ? ' got' : '') + (hidden ? ' secret' : '') + (isNew ? ' is-new' : ''),
+            onclick: () => showMedal(m) },
+            isNew ? h('span', { class: 'new-tag' }, t('newTag')) : null,
             h('div', { class: 'medal-ring' + (got ? ' on' : '') }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
             h('div', { class: 'medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
             hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)));
         }))))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
+  }
+
+  const unseenCount = (p) => (p && p.got && p.seen ? Object.keys(p.got).filter((id) => !p.seen[id]).length : 0);
+  function refreshMedalDot() {
+    const n = unseenCount(profile());
+    document.querySelectorAll('.medal-btn').forEach((b) => b.classList.toggle('has-new', n > 0));
+  }
+  // Medalla en grande: da la vuelta y brilla. Al abrirla deja de ser «nueva».
+  function showMedal(m) {
+    const p = profile();
+    const got = !!p.got[m.id];
+    const hidden = !got && m.cat === 'secret';
+    if (got && !p.seen[m.id]) { p.seen[m.id] = 1; window.Store.save(); refreshMedalDot(); }
+    if (got) window.Sound.win(); else window.Sound.tap();
+    const date = got ? new Date(p.got[m.id]).toLocaleDateString(window.langInfo().locale) : '';
+    openOverlay([
+      h('div', { class: 'big-medal' + (got ? ' got' : ' off') },
+        h('div', { class: 'big-medal-ring' }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
+        got ? h('span', { class: 'big-medal-shine' }) : null),
+      h('div', { class: 'big-medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
+      hidden ? null : h('div', { class: 'big-medal-desc' }, t('md_' + m.id)),
+      h('div', { class: 'big-medal-date' }, got ? t('gotOn', { d: date }) : t('notYet')),
+      h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: showMedals }, A.img('left_arrow', 'bi')),
+    ], 'medal-view');
+    if (got && !isCalm()) setTimeout(() => confetti(), 500);
+    window.Voice.say(hidden ? t('secret') : t('m_' + m.id) + '. ' + t('md_' + m.id));
   }
 
   /* ---------- cambiar personaje ---------- */

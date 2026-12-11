@@ -24,6 +24,8 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
   (Paso a paso: el loro con el objeto) y uno de **oro** (Reto final: la isla).
 - **40 medallas distintas** en 6 grupos: islas, habilidad, constancia, esfuerzo, colección y secretos
   (los secretos se ven como «?» hasta conseguirlos). Como mucho salen 3 avisos seguidos.
+  Las recién conseguidas aparecen como «¡Nueva!» (y un punto en el botón de medallas) hasta que se abren;
+  al tocar una medalla se ve en grande, dando la vuelta y con brillo, con su explicación y la fecha.
 - Cada alumno puede **cambiar su personaje** en ⚙️ Ajustes.
 - Cromos y medallas se calculan a partir del progreso, así que valen también para las partidas anteriores.
 

@@ -87,6 +87,7 @@ window.I18N = {
     times: 'por',
     // Objetos de cada tabla
     // Cromos y medallas
+    newTag: "¡Nueva!", gotOn: "Conseguida el {d}", notYet: "Todavía no la tienes",
     cardB: "¡Cromo de bronce!", cardS: "¡Cromo de plata!", cardG: "¡Cromo de oro!", secret: "Secreto", changeAvatar: "Cambiar personaje", cardNo: "Nº", cat_islands: "Islas", cat_skill: "Habilidad", cat_steady: "Constancia", cat_effort: "Esfuerzo", cat_collection: "Colección", cat_secret: "Secretos",
     m_step: "Primer paso", md_step: "Supera tu primer nivel",
     m_island1: "Primera isla", md_island1: "Conquista una isla",
@@ -161,6 +162,7 @@ window.I18N.en = {
   exportHelp: 'Save the file and upload it in the teacher panel to see the whole class.', pinHelp: 'Initial PIN: 1234',
   times: 'times',
   // Cromos y medallas
+  newTag: "New!", gotOn: "Earned on {d}", notYet: "Not earned yet",
   cardB: "Bronze card!", cardS: "Silver card!", cardG: "Gold card!", secret: "Secret", changeAvatar: "Change character", cardNo: "No.", cat_islands: "Islands", cat_skill: "Skill", cat_steady: "Steady play", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
   m_step: "First step", md_step: "Pass your first level",
   m_island1: "First island", md_island1: "Conquer an island",
@@ -234,6 +236,7 @@ window.I18N.ca = {
   exportHelp: "Desa el fitxer i puja'l al tauler docent per a veure tota la classe.", pinHelp: 'PIN inicial: 1234',
   times: 'per',
   // Cromos y medallas
+  newTag: "Nova!", gotOn: "Aconseguida el {d}", notYet: "Encara no la tens",
   cardB: "Cromo de bronze!", cardS: "Cromo de plata!", cardG: "Cromo d'or!", secret: "Secret", changeAvatar: "Canvia el personatge", cardNo: "Núm.", cat_islands: "Illes", cat_skill: "Habilitat", cat_steady: "Constància", cat_effort: "Esforç", cat_collection: "Col·lecció", cat_secret: "Secrets",
   m_step: "Primer pas", md_step: "Supera el teu primer nivell",
   m_island1: "Primera illa", md_island1: "Conquereix una illa",
@@ -307,6 +310,7 @@ window.I18N.gl = {
   exportHelp: 'Garda o ficheiro e súbeo no panel docente para ver toda a clase.', pinHelp: 'PIN inicial: 1234',
   times: 'por',
   // Cromos y medallas
+  newTag: "Nova!", gotOn: "Conseguida o {d}", notYet: "Aínda non a tes",
   cardB: "Cromo de bronce!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Cambiar personaxe", cardNo: "Nº", cat_islands: "Illas", cat_skill: "Habilidade", cat_steady: "Constancia", cat_effort: "Esforzo", cat_collection: "Colección", cat_secret: "Segredos",
   m_step: "Primeiro paso", md_step: "Supera o teu primeiro nivel",
   m_island1: "Primeira illa", md_island1: "Conquista unha illa",
@@ -380,6 +384,7 @@ window.I18N.eu = {
   exportHelp: 'Gorde fitxategia eta igo irakaslearen panelera gela osoa ikusteko.', pinHelp: 'Hasierako PINa: 1234',
   times: 'bider',
   // Cromos y medallas
+  newTag: "Berria!", gotOn: "Noiz lortua: {d}", notYet: "Oraindik ez duzu",
   cardB: "Brontzezko kromoa!", cardS: "Zilarrezko kromoa!", cardG: "Urrezko kromoa!", secret: "Sekretua", changeAvatar: "Aldatu pertsonaia", cardNo: "Zk.", cat_islands: "Uharteak", cat_skill: "Trebetasuna", cat_steady: "Iraunkortasuna", cat_effort: "Ahalegina", cat_collection: "Bilduma", cat_secret: "Sekretuak",
   m_step: "Lehen urratsa", md_step: "Gainditu zure lehen maila",
   m_island1: "Lehen uhartea", md_island1: "Konkistatu uharte bat",
@@ -454,6 +459,7 @@ window.I18N.fr = {
   exportHelp: "Enregistre le fichier et importe-le dans l'espace enseignant pour voir toute la classe.", pinHelp: 'Code initial : 1234',
   times: 'fois',
   // Cromos y medallas
+  newTag: "Nouvelle\u00a0!", gotOn: "Obtenue le {d}", notYet: "Pas encore obtenue",
   cardB: "Carte en bronze\u00a0!", cardS: "Carte en argent\u00a0!", cardG: "Carte en or\u00a0!", secret: "Secret", changeAvatar: "Changer de personnage", cardNo: "N°", cat_islands: "Îles", cat_skill: "Habileté", cat_steady: "Régularité", cat_effort: "Effort", cat_collection: "Collection", cat_secret: "Secrets",
   m_step: "Premier pas", md_step: "Réussis ton premier niveau",
   m_island1: "Première île", md_island1: "Conquiers une île",
@@ -527,6 +533,7 @@ window.I18N.it = {
   exportHelp: 'Salva il file e caricalo nel pannello docente per vedere tutta la classe.', pinHelp: 'PIN iniziale: 1234',
   times: 'per',
   // Cromos y medallas
+  newTag: "Nuova!", gotOn: "Ottenuta il {d}", notYet: "Non ancora ottenuta",
   cardB: "Figurina di bronzo!", cardS: "Figurina d'argento!", cardG: "Figurina d'oro!", secret: "Segreto", changeAvatar: "Cambia personaggio", cardNo: "N.", cat_islands: "Isole", cat_skill: "Abilità", cat_steady: "Costanza", cat_effort: "Impegno", cat_collection: "Collezione", cat_secret: "Segreti",
   m_step: "Primo passo", md_step: "Supera il tuo primo livello",
   m_island1: "Prima isola", md_island1: "Conquista un'isola",
@@ -600,6 +607,7 @@ window.I18N.pt = {
   exportHelp: 'Guarda o ficheiro e carrega-o no painel do professor para ver toda a turma.', pinHelp: 'PIN inicial: 1234',
   times: 'vezes',
   // Cromos y medallas
+  newTag: "Nova!", gotOn: "Conquistada a {d}", notYet: "Ainda não a tens",
   cardB: "Cromo de bronze!", cardS: "Cromo de prata!", cardG: "Cromo de ouro!", secret: "Segredo", changeAvatar: "Mudar de personagem", cardNo: "N.º", cat_islands: "Ilhas", cat_skill: "Habilidade", cat_steady: "Constância", cat_effort: "Esforço", cat_collection: "Coleção", cat_secret: "Segredos",
   m_step: "Primeiro passo", md_step: "Supera o teu primeiro nível",
   m_island1: "Primeira ilha", md_island1: "Conquista uma ilha",

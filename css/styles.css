@@ -796,3 +796,32 @@ body.calm .cc::after { animation: none !important; display: none; }
 
 /* cambiar personaje */
 .avatar-change { width: 100%; justify-content: center; margin-top: 10px; }
+
+/* ===== v10: medallas nuevas y medalla en grande ===== */
+button.medal { font: inherit; color: inherit; border: 0; cursor: pointer; position: relative; transition: transform .15s; }
+button.medal:hover { transform: translateY(-3px); }
+.medal.is-new { box-shadow: 0 0 0 3px #ff8a5c, 0 0 18px rgba(255,138,92,.45); animation: newpulse 1.8s ease-in-out infinite; }
+@keyframes newpulse { 50% { box-shadow: 0 0 0 3px #ff8a5c, 0 0 28px rgba(255,138,92,.7); } }
+.new-tag { position: absolute; top: -8px; right: -6px; z-index: 2; background: #ff6b4a; color: #fff; font-weight: 900; font-size: 12px;
+  padding: 3px 8px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.15); transform: rotate(8deg); }
+.medal-btn { position: relative; }
+.medal-btn.has-new::after { content: ''; position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%;
+  background: #ff6b4a; border: 2px solid #fff; }
+.medal-view { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; max-width: 420px; }
+.big-medal { position: relative; width: 210px; height: 210px; border-radius: 50%; overflow: hidden; }
+.big-medal-ring { width: 100%; height: 100%; box-sizing: border-box; display: grid; place-items: center; padding: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fffdf2, #fff3c4 60%, #ffe58a); border: 10px solid #f2c200;
+  box-shadow: inset 0 0 0 6px #ffe98a, inset 0 -8px 0 rgba(180,130,0,.18); }
+.big-medal-ring .img3d { width: 100%; height: 100%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.2)); }
+.big-medal.got { animation: medalflip 1.1s cubic-bezier(.3, 1.3, .5, 1) both; }
+@keyframes medalflip { 0% { transform: perspective(700px) rotateY(-540deg) scale(.4); } 100% { transform: perspective(700px) rotateY(0) scale(1); } }
+.big-medal-shine { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.85) 47%, transparent 62%);
+  background-size: 260% 100%; animation: shine 2.8s ease-in-out .9s infinite; }
+.big-medal.off .big-medal-ring { background: #f3f6f8; border-color: #d9e1e6; box-shadow: inset 0 0 0 6px #eef2f5; }
+.big-medal.off .big-medal-ring .img3d { filter: grayscale(1); opacity: .4; }
+.big-medal .medal-q { font-size: 80px; }
+.big-medal-name { font-size: 28px; font-weight: 900; }
+.big-medal-desc { font-size: 19px; font-weight: 800; color: var(--ink-soft); }
+.big-medal-date { font-size: 15px; color: var(--ink-soft); }
+body.calm .big-medal.got, body.calm .big-medal-shine, body.calm .medal.is-new { animation: none; }
