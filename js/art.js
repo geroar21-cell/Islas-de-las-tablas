@@ -1,6 +1,6 @@
 /* Dibujos propios en SVG: objetos de cada tabla, mascotas e iconos.
-   En cada objeto, lo que se cuenta (cocos, cerezas, hojas, ruedas, dedos, patas,
-   colores, brazos, uvas, monedas) es exactamente el número de la tabla. */
+   En cada objeto, lo que se cuenta (coco, ruedas, hojas, ruedas, brazos, guisantes,
+   puntos, onzas, arándanos, monedas) es exactamente el número de la tabla. */
 (function () {
   const svg = (vb, body, cls) =>
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" class="' + (cls || '') + '" aria-hidden="true" focusable="false">' + body + '</svg>';
@@ -8,7 +8,45 @@
   /* ---------- objetos (viewBox 0 0 100 100) ---------- */
   const heart = 'M0 0 C-4 -6 -19 -12 -19 -23 C-19 -32 -8 -35 0 -27 C8 -35 19 -32 19 -23 C19 -12 4 -6 0 0Z';
   const pin = 'M0 -10 C3.2 -10 3.4 -6 2.2 -3.2 C5.2 -0.4 5.4 6 3.4 10 L-3.4 10 C-5.4 6 -5.2 -0.4 -2.2 -3.2 C-3.4 -6 -3.2 -10 0 -10Z';
-  const rainbow = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#3949ab', '#8e24aa'];
+
+
+  // Estrella de n puntas (para la estrella de mar y la corona de los arándanos).
+  function starPath(cx, cy, ro, ri, n) {
+    n = n || 5;
+    let d = '';
+    for (let i = 0; i < n * 2; i++) {
+      const r = i % 2 ? ri : ro;
+      const a = (-90 + (180 / n) * i) * Math.PI / 180;
+      d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(2) + ' ' + (cy + r * Math.sin(a)).toFixed(2);
+    }
+    return d + 'Z';
+  }
+  // Degradados compartidos por los dibujos (se añaden una vez al documento).
+  const rg = (id, stops, cx, cy) => '<radialGradient id="' + id + '" cx="' + (cx || .38) + '" cy="' + (cy || .32) + '" r=".75">' +
+    stops.map(([o, c]) => '<stop offset="' + o + '" stop-color="' + c + '"/>').join('') + '</radialGradient>';
+  const lg = (id, stops, x2, y2) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (x2 || 0) + '" y2="' + (y2 === undefined ? 1 : y2) + '">' +
+    stops.map(([o, c]) => '<stop offset="' + o + '" stop-color="' + c + '"/>').join('') + '</linearGradient>';
+  const DEFS = rg('gYel', [[0, '#fff8b0'], [.5, '#fdd835'], [1, '#e7a900']]) +
+    rg('gPea', [[0, '#d4f59a'], [.5, '#5cbf4a'], [1, '#1e7d3c']]) +
+    lg('gPod', [[0, '#43b766'], [.55, '#1e7d3c'], [1, '#11512a']]) +
+    lg('gPodIn', [[0, '#f0fadc'], [1, '#b8df8c']]) +
+    rg('gRed', [[0, '#ff8f80'], [.55, '#e53935'], [1, '#a31919']]) +
+    rg('gBlk', [[0, '#73767e'], [.6, '#26282b'], [1, '#0c0d0f']]) +
+    lg('gChoc', [[0, '#9a6136'], [1, '#5e3317']], 1, 1) +
+    lg('gChocTop', [[0, '#b37645'], [1, '#86512a']], 1, 1) +
+    rg('gBlue', [[0, '#a9c8ff'], [.5, '#3f7fe6'], [1, '#143f99']]) +
+    lg('gTray', [[0, '#ffffff'], [1, '#dce9fb']]) +
+    rg('gPink', [[0, '#ffb3d3'], [.55, '#ec5f9c'], [1, '#b42f6c']], .4, .3) +
+    lg('gGlass', [[0, '#e6f7ff'], [1, '#9fd3ea']]) +
+    lg('gTire', [[0, '#5a6069'], [1, '#1b1e23']], 1, 0);
+  function addDefs() {
+    const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    d.setAttribute('width', '0'); d.setAttribute('height', '0'); d.setAttribute('aria-hidden', 'true');
+    d.style.position = 'absolute';
+    d.innerHTML = '<defs>' + DEFS + '</defs>';
+    document.body.appendChild(d);
+  }
+  if (document.body) addDefs(); else document.addEventListener('DOMContentLoaded', addDefs);
 
   const OBJ = {
     1: // coco
@@ -28,52 +66,65 @@
         '<path d="M0 -3 L0 -21" stroke="#a5d6a7" stroke-width="2" stroke-linecap="round"/></g>').join('') +
       '<circle cx="50" cy="50" r="3" fill="#2f7d32"/>',
     4: // coche visto desde arriba: 4 ruedas
-      '<rect x="15" y="17" width="14" height="24" rx="5" fill="#2f3640"/><rect x="71" y="17" width="14" height="24" rx="5" fill="#2f3640"/>' +
-      '<rect x="15" y="61" width="14" height="24" rx="5" fill="#2f3640"/><rect x="71" y="61" width="14" height="24" rx="5" fill="#2f3640"/>' +
-      '<rect x="25" y="8" width="50" height="86" rx="18" fill="#ff7043"/>' +
-      '<rect x="32" y="25" width="36" height="15" rx="6" fill="#bfe8f5"/>' +
-      '<rect x="33" y="43" width="34" height="22" rx="5" fill="#f4511e"/>' +
-      '<rect x="33" y="68" width="34" height="11" rx="5" fill="#bfe8f5"/>',
-    5: // mano: 5 dedos separados
-      '<g fill="#f6c49a" stroke="#c97c4e" stroke-width="2.4">' +
-      '<rect x="15" y="48" width="12" height="34" rx="6" transform="rotate(-25 27 80)"/>' +
-      '<rect x="25" y="14" width="11" height="48" rx="5.5"/><rect x="40" y="5" width="11" height="56" rx="5.5"/>' +
-      '<rect x="55" y="9" width="11" height="52" rx="5.5"/><rect x="70" y="21" width="10" height="42" rx="5"/>' +
-      '<rect x="23" y="52" width="59" height="42" rx="18"/></g>' +
-      '<g fill="#fde2cc"><rect x="27.5" y="17" width="6" height="7" rx="3"/><rect x="42.5" y="8" width="6" height="7" rx="3"/>' +
-      '<rect x="57.5" y="12" width="6" height="7" rx="3"/><rect x="72" y="24" width="6" height="7" rx="3"/></g>',
-    6: // hormiga: 6 patas
-      '<g stroke="#4a2c17" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M46 40 L32 30 L24 17"/><path d="M54 40 L68 30 L76 17"/>' +
-      '<path d="M45 45 L28 47 L14 44"/><path d="M55 45 L72 47 L86 44"/>' +
-      '<path d="M46 50 L32 62 L24 77"/><path d="M54 50 L68 62 L76 77"/></g>' +
-      '<g stroke="#4a2c17" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M47 14 Q43 6 37 7"/><path d="M53 14 Q57 6 63 7"/></g>' +
-      '<circle cx="50" cy="20" r="8" fill="#5b3a1e"/><ellipse cx="50" cy="44" rx="7" ry="9" fill="#5b3a1e"/>' +
-      '<ellipse cx="50" cy="72" rx="12" ry="16" fill="#5b3a1e"/><ellipse cx="46" cy="66" rx="3" ry="5" fill="#8a5a33"/>',
-    7: // arcoíris: 7 colores
-      rainbow.map((c, i) => {
-        const r = 44 - i * 5.4;
-        return '<path d="M' + (50 - r) + ' 80 A' + r + ' ' + r + ' 0 0 1 ' + (50 + r) + ' 80" stroke="' + c + '" stroke-width="4.6" fill="none"/>';
-      }).join(''),
-    8: // pulpo: 8 brazos
-      '<g stroke="#c2549d" stroke-width="6.5" fill="none" stroke-linecap="round">' +
-      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const x0 = 27 + i * 6.6;
-        const x1 = 7 + i * 12.3;
-        const cx = (x0 + x1) / 2 + (i % 2 ? 6 : -6);
-        return '<path d="M' + x0 + ' 50 Q' + cx + ' 74 ' + x1 + ' 90"/>';
-      }).join('') + '</g>' +
-      '<ellipse cx="50" cy="34" rx="27" ry="25" fill="#d65db1"/>' +
-      '<ellipse cx="40" cy="22" rx="7" ry="4" fill="#e895cf" transform="rotate(-25 40 22)"/>' +
-      '<circle cx="41" cy="36" r="6" fill="#fff"/><circle cx="59" cy="36" r="6" fill="#fff"/>' +
-      '<circle cx="42" cy="37" r="3" fill="#2d1b2e"/><circle cx="60" cy="37" r="3" fill="#2d1b2e"/>',
-    9: // racimo de 9 uvas
-      '<path d="M50 28 L53 8" stroke="#6d4c2f" stroke-width="4" stroke-linecap="round"/>' +
-      '<path d="M53 13 Q70 2 84 12 Q68 22 53 13Z" fill="#6cbf4a"/>' +
-      [[23, 36], [41, 36], [59, 36], [77, 36], [32, 54], [50, 54], [68, 54], [41, 72], [59, 72]].map(([x, y]) =>
-        '<circle cx="' + x + '" cy="' + y + '" r="8.6" fill="#7b3fa0"/><circle cx="' + (x - 3) + '" cy="' + (y - 3) + '" r="2.4" fill="#c4a0de"/>').join(''),
+      '<ellipse cx="50" cy="93" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>' +
+      [[22, 29], [78, 29], [22, 73], [78, 73]].map(([x, y]) => '<rect x="' + (x - 8) + '" y="' + (y - 13) + '" width="16" height="26" rx="6" fill="url(#gTire)"/>' +
+        '<rect x="' + (x - 3) + '" y="' + (y - 9) + '" width="6" height="18" rx="3" fill="#8d939c"/>').join('') +
+      '<rect x="25" y="7" width="50" height="87" rx="20" fill="url(#gPink)"/>' +
+      '<rect x="31" y="23" width="38" height="17" rx="7" fill="url(#gGlass)"/>' +
+      '<rect x="32" y="43" width="36" height="23" rx="6" fill="#d0447f"/>' +
+      '<rect x="33" y="69" width="34" height="11" rx="5" fill="url(#gGlass)"/>' +
+      '<circle cx="34" cy="12.5" r="3.2" fill="#fff6b0"/><circle cx="66" cy="12.5" r="3.2" fill="#fff6b0"/>' +
+      '<path d="M31 14 Q50 8 69 14" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    5: // estrella de mar amarilla: 5 brazos
+      '<ellipse cx="50" cy="92" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>' +
+      '<path d="' + starPath(50, 52, 43, 17) + '" fill="url(#gYel)" stroke="#eab000" stroke-width="9" stroke-linejoin="round"/>' +
+      '<path d="' + starPath(50, 52, 43, 17) + '" fill="url(#gYel)"/>' +
+      [0, 1, 2, 3, 4].map((i) => [13, 22, 31].map((r, j) => {
+        const a = (-90 + 72 * i) * Math.PI / 180;
+        return '<circle cx="' + (50 + r * Math.cos(a)).toFixed(1) + '" cy="' + (52 + r * Math.sin(a)).toFixed(1) + '" r="' + (3.4 - j * 0.7) + '" fill="#fff7c2"/>';
+      }).join('')).join('') +
+      '<circle cx="45.5" cy="50" r="2.4" fill="#5a3b00"/><circle cx="54.5" cy="50" r="2.4" fill="#5a3b00"/>' +
+      '<path d="M46 56 Q50 59.5 54 56" stroke="#5a3b00" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+    6: // vaina abierta con 6 guisantes
+      '<ellipse cx="50" cy="90" rx="38" ry="4.5" fill="rgba(0,0,0,.12)"/>' +
+      '<path d="M4 58 C16 18 78 10 97 34 C92 76 34 94 4 58Z" fill="url(#gPod)"/>' +
+      '<path d="M11 56 C26 28 74 22 90 36 C84 66 38 78 11 56Z" fill="url(#gPodIn)"/>' +
+      [[18.5, 55], [31.5, 51], [44.5, 47.8], [57.5, 45.4], [70.5, 43.6], [83.5, 42]].map(([x, y]) =>
+        '<circle cx="' + x + '" cy="' + y + '" r="6" fill="url(#gPea)" stroke="#145a2a" stroke-width="1.1"/><ellipse cx="' + (x - 2) + '" cy="' + (y - 2.4) + '" rx="2" ry="1.3" fill="#fff" opacity=".75"/>').join('') +
+      '<path d="M10 64 C34 84 74 76 92 46" stroke="#7fd08c" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M4 58 C-1 48 2 38 10 33" stroke="#1b6b34" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M7 54 Q0 42 9 32 Q13 44 7 54Z" fill="#2e9a4f"/>',
+    7: // mariquita de 7 puntos negros
+      '<ellipse cx="50" cy="94" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>' +
+      '<g stroke="#26282b" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M45 16 Q40 7 33 8"/><path d="M55 16 Q60 7 67 8"/></g>' +
+      '<circle cx="33" cy="8" r="2.4" fill="#26282b"/><circle cx="67" cy="8" r="2.4" fill="#26282b"/>' +
+      '<circle cx="50" cy="26" r="14" fill="url(#gBlk)"/><circle cx="44.5" cy="22" r="3.6" fill="#fff"/><circle cx="55.5" cy="22" r="3.6" fill="#fff"/>' +
+      '<circle cx="45" cy="22.6" r="1.6" fill="#111"/><circle cx="56" cy="22.6" r="1.6" fill="#111"/>' +
+      '<circle cx="50" cy="60" r="33" fill="url(#gRed)"/>' +
+      '<path d="M50 27 V93" stroke="#26282b" stroke-width="2.4"/>' +
+      [[50, 41], [32, 52], [68, 52], [27, 70], [73, 70], [39, 84], [61, 84]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6.6" fill="url(#gBlk)"/>' +
+        '<circle cx="' + (x - 2.2) + '" cy="' + (y - 2.2) + '" r="1.5" fill="#fff" opacity=".55"/>').join('') +
+      '<ellipse cx="36" cy="38" rx="8" ry="4" fill="#fff" opacity=".35" transform="rotate(-35 36 38)"/>',
+    8: // tableta de chocolate de 8 onzas (2 × 4)
+      '<ellipse cx="50" cy="86" rx="40" ry="4.5" fill="rgba(0,0,0,.12)"/>' +
+      '<rect x="7" y="22" width="86" height="60" rx="7" fill="#4e2a12"/>' +
+      '<rect x="7" y="20" width="86" height="58" rx="7" fill="url(#gChoc)"/>' +
+      [0, 1].map((r) => [0, 1, 2, 3].map((c) => {
+        const x = 12 + c * 19.5, y = 25 + r * 25.5;
+        return '<rect x="' + x + '" y="' + y + '" width="17" height="22.5" rx="2.6" fill="#5c3216"/>' +
+          '<rect x="' + (x + 2.2) + '" y="' + (y + 2.2) + '" width="12.6" height="18" rx="2" fill="url(#gChocTop)"/>' +
+          '<path d="M' + (x + 3.4) + ' ' + (y + 4.4) + ' h9" stroke="#d6a070" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>';
+      }).join('')).join(''),
+    9: // bandeja con 9 arándanos (3 × 3)
+      '<ellipse cx="50" cy="94" rx="40" ry="4" fill="rgba(0,0,0,.12)"/>' +
+      '<rect x="6" y="6" width="88" height="86" rx="14" fill="url(#gTray)" stroke="#a9c7ee" stroke-width="2"/>' +
+      [22, 50, 78].map((y) => [22, 50, 78].map((x) =>
+        '<circle cx="' + x + '" cy="' + (y + 1.5) + '" r="12.5" fill="#d3e3f8"/>' +
+        '<circle cx="' + x + '" cy="' + y + '" r="10.8" fill="url(#gBlue)"/>' +
+        '<path d="' + starPath(x, y - 3, 3.4, 1.4) + '" fill="#163a80"/>' +
+        '<ellipse cx="' + (x - 4.2) + '" cy="' + (y + 1) + '" rx="2.2" ry="3.2" fill="#fff" opacity=".45" transform="rotate(25 ' + (x - 4.2) + ' ' + (y + 1) + ')"/>').join('')).join(''),
     10: // 10 monedas en una caja (5 + 5)
-      '<rect x="4" y="24" width="92" height="54" rx="9" fill="#8b5a2b"/><rect x="4" y="24" width="92" height="50" rx="9" fill="#b7793f"/><rect x="9" y="29" width="82" height="40" rx="6" fill="#6d4320"/><circle cx="17.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="39" r="7" fill="#ffc928"/><circle cx="17.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="39" r="7" fill="#ffc928"/><circle cx="33.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="39" r="7" fill="#ffc928"/><circle cx="50.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="39" r="7" fill="#ffc928"/><circle cx="66.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="39" r="7" fill="#ffc928"/><circle cx="83.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="17.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="58" r="7" fill="#ffc928"/><circle cx="17.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="58" r="7" fill="#ffc928"/><circle cx="33.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="58" r="7" fill="#ffc928"/><circle cx="50.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="58" r="7" fill="#ffc928"/><circle cx="66.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="58" r="7" fill="#ffc928"/><circle cx="83.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/>',
+      '<rect x="4" y="24" width="92" height="54" rx="9" fill="#b85400"/><rect x="4" y="24" width="92" height="50" rx="9" fill="#f57c00"/><rect x="9" y="29" width="82" height="40" rx="6" fill="#8f4300"/><circle cx="17.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="39" r="7" fill="#ffc928"/><circle cx="17.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="39" r="7" fill="#ffc928"/><circle cx="33.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="39" r="7" fill="#ffc928"/><circle cx="50.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="40.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="39" r="7" fill="#ffc928"/><circle cx="66.5" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="40.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="39" r="7" fill="#ffc928"/><circle cx="83.0" cy="39" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="36" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="17.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="17.0" cy="58" r="7" fill="#ffc928"/><circle cx="17.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="14.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="33.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="33.5" cy="58" r="7" fill="#ffc928"/><circle cx="33.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="30.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="50.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="50.0" cy="58" r="7" fill="#ffc928"/><circle cx="50.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="47.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="66.5" cy="59.5" r="7" fill="#c98a00"/><circle cx="66.5" cy="58" r="7" fill="#ffc928"/><circle cx="66.5" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="63.9" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/><circle cx="83.0" cy="59.5" r="7" fill="#c98a00"/><circle cx="83.0" cy="58" r="7" fill="#ffc928"/><circle cx="83.0" cy="58" r="4.7" fill="none" stroke="#e8a500" stroke-width="1.6"/><ellipse cx="80.4" cy="55" rx="2.4" ry="1.4" fill="#fff3b8"/>',
   };
 
   function el(markup, cls) {
@@ -84,10 +135,12 @@
   }
 
   /* ---------- imágenes 3D (Microsoft Fluent Emoji, licencia MIT; ver img/) ---------- */
-  const THEME_IMG = { 1: 'coconut', 2: 'cherries', 3: 'shamrock', 4: 'automobile', 5: 'raised_hand',
-    6: 'ant', 7: 'rainbow', 8: 'octopus', 9: 'grapes', 10: 'money_bag' };
+  const THEME_IMG = { 1: 'coconut', 2: 'bicycle', 3: 'shamrock', 4: 'automobile', 
+    10: 'money_bag' };
+  // Tono de la regleta para las imágenes 3D que no lo tienen.
+  const TINT = { 4: 'tint-pink' };
   // Tablas en las que la imagen 3D muestra exactamente el número a contar.
-  const COUNT_3D = { 1: true, 2: true, 3: true, 5: true };
+  const COUNT_3D = { 1: true, 2: true, 3: true };
   const ICON_IMG = { flag: 'triangular_flag', steps: 'footprints', map: 'world_map', clock: 'stopwatch' };
   const AVATAR_IMG = {
     '🐬': 'dolphin', '🦊': 'fox', '🐼': 'panda', '🐸': 'frog', '🦁': 'lion', '🐨': 'koala', '🐯': 'tiger_face', '🦄': 'unicorn',
@@ -111,29 +164,51 @@
   /* ---------- islas: base de arena + piezas 3D características ----------
      Cada pieza: [imagen, x (centro, %), base (desde abajo, %), ancho (%), clases extra] */
   const ISLANDS = {
-    1: [['palm_tree', 46, 26, 62], ['coconut', 70, 24, 18], ['coconut', 82, 26, 14]],
-    2: [['deciduous_tree', 50, 26, 62], ['cherries', 38, 50, 20], ['cherries', 62, 56, 18], ['cherries', 72, 26, 16]],
-    3: [['herb', 26, 25, 30], ['shamrock', 50, 26, 34], ['shamrock', 74, 24, 26], ['seedling', 64, 26, 18]],
-    4: [['sport_utility_vehicle', 50, 23, 72]],
-    5: [['rock', 50, 24, 46, 'stone'], ['raised_hand', 50, 52, 42, 'statue']],
-    6: [['mountain', 50, 25, 74], ['ant', 30, 25, 15], ['ant', 50, 47, 12, 'flipx'], ['ant', 68, 34, 13]],
-    7: [['rainbow', 52, 26, 78], ['herb', 22, 25, 18]],
-    8: [['rock', 32, 24, 34], ['octopus', 58, 22, 50], ['coral', 84, 24, 20]],
-    9: [['wood', 50, 25, 34], ['leafy_green', 36, 56, 34], ['leafy_green', 64, 58, 32], ['grapes', 34, 40, 24], ['grapes', 66, 42, 22]],
-    10: [['pirate_flag', 70, 34, 30, 'pole'], ['money_bag', 40, 25, 36], ['gem_stone', 62, 24, 20], ['coin', 22, 25, 16], ['coin', 78, 24, 13]],
+    1: [['sailboat', 70, 30, 38], ['coconut', 40, 22, 38], ['spiral_shell', 77, 21, 18]],
+    2: [['deciduous_tree', 24, 30, 40], ['rose', 84, 25, 16], ['bicycle', 57, 22, 48], ['rose', 12, 22, 12]],
+    3: [['seedling', 20, 29, 20], ['shamrock', 50, 27, 42], ['bug', 78, 22, 24]],
+    4: [['vertical_traffic_light', 18, 31, 20], ['automobile', 52, 21, 50, 'tint-pink'], ['fuel_pump', 84, 27, 18, 'tint-pink']],
+    5: [['umbrella_on_ground', 26, 26, 36], ['obj5', 57, 21, 36], ['bucket', 84, 24, 18, 'tint-yellow']],
+    6: [['broccoli', 21, 28, 26], ['obj6', 55, 22, 50], ['cucumber', 85, 24, 18]],
+    7: [['blossom', 21, 28, 22], ['obj7', 53, 20, 40], ['leafy_green', 82, 24, 24]],
+    8: [['hot_beverage', 22, 28, 26], ['obj8', 56, 22, 44], ['cookie', 85, 24, 18]],
+    9: [['leafy_green', 20, 28, 22], ['obj9', 52, 21, 38], ['blueberries', 82, 23, 22, 'tint-blue']],
+    10: [['money_bag', 26, 28, 30], ['obj10', 57, 20, 46], ['gem_stone', 87, 25, 14]],
   };
-  const ISLAND_BASE = svg('0 0 100 100',
-    '<ellipse cx="50" cy="79" rx="47" ry="15" fill="#ffffff" opacity=".35"/>' +
-    '<ellipse cx="50" cy="76" rx="42" ry="13" fill="#e2bd78"/>' +
-    '<ellipse cx="50" cy="73" rx="40" ry="11.5" fill="#f7e0a8"/>' +
-    '<ellipse cx="40" cy="70" rx="15" ry="3.2" fill="#fff6d8" opacity=".8"/>', 'island-base');
+  // Suelo de cada isla: [arriba, lado, brillo, detalle]
+  const tufts = (c) => [[22, 72], [70, 68], [52, 79], [33, 66]].map(([x, y]) =>
+    '<path d="M' + x + ' ' + y + ' l-2 -4 M' + x + ' ' + y + ' l0 -5 M' + x + ' ' + y + ' l2 -4" stroke="' + c + '" stroke-width="1.3" stroke-linecap="round"/>').join('');
+  const GROUND = {
+    1: ['#fbfaf5', '#dcd5c5', '#ffffff', ''],
+    2: ['#cfe8a8', '#8fbf5a', '#e8f6d2', '<path d="M12 78 Q50 63 88 78 L85 82 Q50 68 15 82Z" fill="#e2574c"/>' +
+      '<path d="M16 79.3 Q50 65.3 84 79.3" stroke="#fff" stroke-width="1.1" stroke-dasharray="3.5 3" fill="none"/>'],
+    3: ['#c2e58e', '#7cb342', '#e2f5c4', tufts('#6aa33a')],
+    4: ['#fbe0ec', '#e597bb', '#fff3f8', '<path d="M12 78 Q50 63 88 78 L85 82 Q50 68 15 82Z" fill="#6b6f76"/>' +
+      '<path d="M16 79.3 Q50 65.3 84 79.3" stroke="#fff" stroke-width="1.1" stroke-dasharray="3.5 3" fill="none"/>'],
+    5: ['#ffe680', '#ecbf2f', '#fff6c4', ''],
+    6: ['#4fae6b', '#1e7d3c', '#82d29b', tufts('#1b6b34')],
+    7: ['#55595f', '#26282b', '#7b8088', tufts('#6abf69')],
+    8: ['#c08a5a', '#6e4220', '#dcae80', '<circle cx="28" cy="74" r="1.6" fill="#ff7aa8"/><circle cx="70" cy="70" r="1.4" fill="#7ad0ff"/><circle cx="40" cy="80" r="1.5" fill="#ffe066"/><circle cx="64" cy="79" r="1.4" fill="#ff7aa8"/>'],
+    9: ['#d6eaff', '#7fb2ec', '#f2f8ff', ''],
+    10: ['#ffd194', '#f08a1c', '#ffe9c9', ''],
+  };
+  const islandBase = (n) => {
+    const [top, side, hi, extra] = GROUND[n];
+    return svg('0 0 100 100',
+      '<ellipse cx="50" cy="79" rx="47" ry="15" fill="#ffffff" opacity=".35"/>' +
+      '<ellipse cx="50" cy="76" rx="42" ry="13" fill="' + side + '"/>' +
+      '<ellipse cx="50" cy="73" rx="40" ry="11.5" fill="' + top + '"/>' +
+      '<ellipse cx="40" cy="70" rx="15" ry="3.2" fill="' + hi + '" opacity=".8"/>' + extra, 'island-base');
+  };
+
 
   function island(n) {
     const wrap = document.createElement('span');
     wrap.className = 'island-art';
-    wrap.innerHTML = ISLAND_BASE;
+    wrap.innerHTML = islandBase(n);
     ISLANDS[n].forEach(([name, x, b, w, extra]) => {
-      const piece = img(name, 'piece ' + (extra || ''));
+      const piece = name.startsWith('obj') ? el(svg('0 0 100 100', OBJ[name.slice(3)]), 'piece ' + (extra || ''))
+        : img(name, 'piece ' + (extra || ''));
       piece.style.left = x + '%';
       piece.style.bottom = b + '%';
       piece.style.width = w + '%';
@@ -188,8 +263,9 @@
     // Dibujo para contar: siempre con el número exacto de partes.
     obj: (n, cls) => (COUNT_3D[n] ? img(THEME_IMG[n], 'obj ' + (cls || '')) : el(svg('0 0 100 100', OBJ[n]), 'obj ' + (cls || ''))),
     // Imagen representativa de la tabla (mapa, cromos, cabeceras).
-    theme: (n, cls) => img(THEME_IMG[n], 'theme ' + (cls || '')),
-    parrot: (cls) => img('parrot', cls),
+    theme: (n, cls) => (THEME_IMG[n] ? img(THEME_IMG[n], 'theme ' + (TINT[n] || '') + ' ' + (cls || ''))
+      : el(svg('0 0 100 100', OBJ[n]), 'theme ' + (cls || ''))),
+    parrot: (cls) => img('parrot', 'flip ' + (cls || '')),
     turtle: (cls) => img('turtle', 'flip ' + (cls || '')),
     icon: (name, cls) => img(ICON_IMG[name] || name, 'icon ' + (cls || '')),
     avatar: (emoji, cls) => (AVATAR_IMG[emoji] ? img(AVATAR_IMG[emoji], 'avatar-img ' + (cls || '')) : document.createTextNode(emoji)),

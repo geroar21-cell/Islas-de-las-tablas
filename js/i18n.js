@@ -131,8 +131,8 @@ window.I18N = {
     m_calm: "Zen", md_calm: "Juega una ronda en modo calma",
     // Cofres, Mis difíciles, tareas e informes
     chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo personaje!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
-    th_1: '1 coco', th_2: '2 cerezas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 dedos',
-    th_6: '6 patas', th_7: '7 colores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 monedas',
+    th_1: '1 coco', th_2: '2 ruedas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 brazos',
+    th_6: '6 guisantes', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arándanos', th_10: '10 monedas',
   },
 };
 
@@ -208,8 +208,8 @@ window.I18N.en = {
   m_calm: "Zen", md_calm: "Play a round in calm mode",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New character!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
-  th_1: '1 coconut', th_2: '2 cherries', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 fingers',
-  th_6: '6 legs', th_7: '7 colours', th_8: '8 arms', th_9: '9 grapes', th_10: '10 coins',
+  th_1: '1 coconut', th_2: '2 wheels', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 arms',
+  th_6: '6 peas', th_7: '7 spots', th_8: '8 squares', th_9: '9 blueberries', th_10: '10 coins',
 };
 
 /* ---------- Català · Valencià ---------- */
@@ -284,8 +284,8 @@ window.I18N.ca = {
   m_calm: "Zen", md_calm: "Juga una ronda en mode calma",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou personatge!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
-  th_1: '1 coco', th_2: '2 cireres', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 dits',
-  th_6: '6 potes', th_7: '7 colors', th_8: '8 braços', th_9: '9 grans de raïm', th_10: '10 monedes',
+  th_1: '1 coco', th_2: '2 rodes', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 braços',
+  th_6: '6 pèsols', th_7: '7 punts', th_8: '8 quadradets', th_9: '9 nabius', th_10: '10 monedes',
 };
 
 /* ---------- Galego ---------- */
@@ -360,8 +360,8 @@ window.I18N.gl = {
   m_calm: "Zen", md_calm: "Xoga unha rolda en modo calma",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo personaxe!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
-  th_1: '1 coco', th_2: '2 cereixas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 dedos',
-  th_6: '6 patas', th_7: '7 cores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 moedas',
+  th_1: '1 coco', th_2: '2 rodas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 brazos',
+  th_6: '6 chícharos', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arandos', th_10: '10 moedas',
 };
 
 /* ---------- Euskara ---------- */
@@ -436,8 +436,8 @@ window.I18N.eu = {
   m_calm: "Zen", md_calm: "Jokatu txanda bat lasai moduan",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Pertsonaia berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
-  th_1: '1 koko', th_2: '2 gerezi', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 hatz',
-  th_6: '6 hanka', th_7: '7 kolore', th_8: '8 beso', th_9: '9 mahats-ale', th_10: '10 txanpon',
+  th_1: '1 koko', th_2: '2 gurpil', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 beso',
+  th_6: '6 ilar', th_7: '7 puntu', th_8: '8 ontza', th_9: '9 ahabi', th_10: '10 txanpon',
 };
 
 /* ---------- Français ---------- */
@@ -513,8 +513,8 @@ window.I18N.fr = {
   m_calm: "Zen", md_calm: "Joue une manche en mode calme",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouveau personnage\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
-  th_1: '1 noix de coco', th_2: '2 cerises', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 doigts',
-  th_6: '6 pattes', th_7: '7 couleurs', th_8: '8 bras', th_9: '9 grains de raisin', th_10: '10 pièces',
+  th_1: '1 noix de coco', th_2: '2 roues', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 bras',
+  th_6: '6 petits pois', th_7: '7 points', th_8: '8 carrés', th_9: '9 myrtilles', th_10: '10 pièces',
 };
 
 /* ---------- Italiano ---------- */
@@ -589,8 +589,8 @@ window.I18N.it = {
   m_calm: "Zen", md_calm: "Gioca un round in modalità calma",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo personaggio!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
-  th_1: '1 noce di cocco', th_2: '2 ciliegie', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 dita',
-  th_6: '6 zampe', th_7: '7 colori', th_8: '8 braccia', th_9: "9 acini d'uva", th_10: '10 monete',
+  th_1: '1 noce di cocco', th_2: '2 ruote', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 braccia',
+  th_6: '6 piselli', th_7: '7 puntini', th_8: '8 quadretti', th_9: '9 mirtilli', th_10: '10 monete',
 };
 
 /* ---------- Português ---------- */
@@ -665,8 +665,8 @@ window.I18N.pt = {
   m_calm: "Zen", md_calm: "Joga uma ronda no modo calmo",
   // Cofres, Mis difíciles, tareas e informes
   chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Nova personagem!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
-  th_1: '1 coco', th_2: '2 cerejas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 dedos',
-  th_6: '6 patas', th_7: '7 cores', th_8: '8 braços', th_9: '9 uvas', th_10: '10 moedas',
+  th_1: '1 coco', th_2: '2 rodas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 braços',
+  th_6: '6 ervilhas', th_7: '7 pintas', th_8: '8 quadrados', th_9: '9 mirtilos', th_10: '10 moedas',
 };
 
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */

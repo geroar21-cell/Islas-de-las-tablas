@@ -254,7 +254,7 @@
       },
       h('div', { class: 'island-shape' },
         A.island(n),
-        pr.conquered ? A.icon('flag', 'flag') : null),
+        pr.conquered ? playerFlag(p) : null),
       h('div', { class: 'island-num' }, '×' + n),
       h('div', { class: 'pips' }, pips));
     });
@@ -297,6 +297,13 @@
   function recommendedLevel(pr) {
     for (const l of [1, 2, 3]) if (!pr.levels[l].passed) return l;
     return null;
+  }
+
+  // Bandera de isla conquistada, con el personaje del jugador.
+  function playerFlag(p) {
+    return h('span', { class: 'pflag', 'aria-hidden': 'true' },
+      h('i', { class: 'pflag-pole' }),
+      h('span', { class: 'pflag-cloth' }, h('span', { class: 'pflag-av' }, A.avatar(p.avatar))));
   }
 
   function showIsland(n) {

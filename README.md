@@ -45,10 +45,15 @@ La voz usa las voces del dispositivo en ese idioma; si el dispositivo no tiene n
 
 ## Objeto de cada tabla
 
-En cada objeto se cuenta exactamente el número de la tabla. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, cerezas, trébol, mano) y dibujos propios (`js/art.js`) en el resto:
-×1 coco · ×2 cerezas · ×3 hojas de trébol · ×4 ruedas de coche · ×5 dedos · ×6 patas de hormiga · ×7 colores del arcoíris · ×8 brazos de pulpo · ×9 uvas · ×10 monedas (caja de 5 + 5).
+En cada objeto se cuenta exactamente el número de la tabla, con las partes bien separadas. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, bici, trébol) y dibujos propios con volumen (`js/art.js`) en el resto:
+×1 coco · ×2 ruedas de una bici roja · ×3 hojas de trébol · ×4 ruedas de un coche rosa · ×5 brazos de una estrella de mar · ×6 guisantes en su vaina · ×7 puntos de una mariquita · ×8 onzas de chocolate · ×9 arándanos en una bandeja (3 × 3) · ×10 monedas (caja de 5 + 5).
 
-Cada tabla tiene el color de su regleta Cuisenaire (1 blanco, 2 rojo, 3 verde claro, 4 morado, 5 amarillo, 6 verde oscuro, 7 negro, 8 marrón, 9 azul, 10 naranja): marco de la isla, etiqueta del número y pantallas de esa tabla.
+Cada isla es un pequeño mundo coherente con su objeto, con un suelo propio y los colores de su regleta:
+playa blanca con velero (×1), parque con carril bici (×2), prado (×3), carretera rosa (×4), playa dorada con sombrilla (×5),
+huerto de verduras (×6), jardín (×7), isla de los dulces (×8), huerto de arándanos (×9) e isla del tesoro (×10).
+Al conquistar una isla se planta en ella una bandera con el personaje del jugador.
+
+Cada tabla tiene el color de su regleta Cuisenaire (1 blanco, 2 rojo, 3 verde claro, 4 rosa, 5 amarillo, 6 verde oscuro, 7 negro, 8 marrón, 9 azul, 10 naranja): marco de la isla, etiqueta del número y pantallas de esa tabla.
 
 La opción recomendada en cada pantalla aparece marcada y "respirando" (crece y vuelve). En el mapa solo se mueven, muy despacio, el sol, las nubes y las olas.
 
