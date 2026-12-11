@@ -492,7 +492,7 @@ body.easy .operation, body.easy .answer, body.easy .solution.show { font-size: c
 .modal-title { display: flex; align-items: center; justify-content: center; }
 
 /* Perfiles */
-.logo-icon.img3d { width: 1.4em; height: 1.4em; }
+.logo-icon.img3d { width: 1.75em; height: 1.75em; }
 .profile-btn .avatar { width: 86px; height: 86px; display: flex; align-items: center; justify-content: center; font-size: 62px; }
 .profile-btn .avatar .img3d { width: 100%; height: 100%; }
 .profile-btn .avatar.plus { font-size: 64px; font-weight: 900; color: #8fb3c2; }
@@ -1200,3 +1200,9 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
 .best .best-icon { width: 18px; height: 18px; }
 .best .best-lbl { font-weight: 800; }
 .best b { color: var(--ink, #2b2b3a); font-weight: 900; }
+
+/* ===== v28 · logotipo de las palmeras en X: en móvil va encima del nombre ===== */
+@media (max-width: 520px) {
+  .logo { flex-direction: column; gap: 2px; margin-top: 10px; }
+  .logo .logo-icon.img3d { width: 2.6em; height: 2.6em; }
+}

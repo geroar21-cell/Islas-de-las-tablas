@@ -172,7 +172,7 @@
       h('button', { class: 'profile-btn new', onclick: showNewProfile },
         h('span', { class: 'avatar plus' }, '+'), h('span', { class: 'pname' }, t('newPlayer'))));
     screen(h('div', { class: 'screen screen-profiles' },
-      h('h1', { class: 'logo' }, A.img('desert_island', 'logo-icon'), t('gameName')),
+      h('h1', { class: 'logo' }, A.img('logo_x', 'logo-icon'), t('gameName')),
       mascot('parrot', t('who')),
       list,
       langPicker(window.Store.data.lang || 'es', (code) => { window.Store.data.lang = code; window.Store.save(); showProfiles(); }, 'lang-home'),
