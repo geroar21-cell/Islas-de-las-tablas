@@ -1217,3 +1217,20 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
 .av-medal > .img3d { width: 74% !important; height: 74% !important; }
 .profile-btn .avatar.av-medal { margin: 9px auto 12px; }
 .avatar-sm.av-medal { --rw: 3px; width: 40px; height: 40px; margin: 4px; }
+
+/* v30 medallas de logros: medalla dorada (cinta por categoría) con el icono en el disco */
+.mart { position: relative; display: block; width: 92px; height: 92px; margin: 0 auto 4px; flex: none; }
+.mart .mart-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mart .mart-ico { position: absolute; left: 49.4%; top: 68.6%; width: 30%; height: 30%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; }
+.mart .mart-ico .img3d { width: 100%; height: 100%; }
+.mart:not(.on) .mart-base { filter: grayscale(1) brightness(1.08); opacity: .5; }
+.mart:not(.on) .mart-ico .img3d { filter: grayscale(1); opacity: .4; }
+.mart .medal-q { font-size: 1.3em; line-height: 1; }
+.mart.mart-toast { width: 58px; height: 58px; margin: 0; }
+.mart.mart-big { width: 240px; height: 240px; margin: 0; }
+.mart.mart-big .mart-ico .img3d { filter: drop-shadow(0 5px 4px rgba(0,0,0,.2)); }
+.mart.mart-big:not(.on) .mart-ico .img3d { filter: grayscale(1); }
+.mart.mart-big .medal-q { font-size: 60px; }
+.big-medal { width: 240px; height: 240px; border-radius: 0; overflow: visible; }
+.big-medal-shine { inset: auto; left: 27.4%; top: 46.6%; width: 44%; height: 44%; }

@@ -1038,9 +1038,15 @@
   }
   function showMedalToasts(list, skip) {
     (list || []).forEach((m, i) => setTimeout(() => {
-      toast(h('span', { class: 'medal-ring on' }, A.img(m.icon)), t('newMedal'), t('m_' + m.id));
+      toast(medalArt(m, true, false, 'mart-toast'), t('newMedal'), t('m_' + m.id));
       window.Sound.win();
     }, 600 + (i + (skip || 0)) * 1800));
+  }
+  // Medalla dorada con la cinta del color de su categoría y el icono del logro en el centro.
+  function medalArt(m, got, hidden, cls) {
+    return h('span', { class: 'mart ' + (cls || '') + (got ? ' on' : '') },
+      A.img('medal_' + m.cat, 'mart-base'),
+      h('span', { class: 'mart-ico' }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)));
   }
   function showMedals() {
     const p = profile();
@@ -1058,7 +1064,7 @@
           return h('button', { class: 'medal' + (got ? ' got' : '') + (hidden ? ' secret' : '') + (isNew ? ' is-new' : ''),
             onclick: () => showMedal(m) },
             isNew ? h('span', { class: 'new-tag' }, t('newTag')) : null,
-            h('div', { class: 'medal-ring' + (got ? ' on' : '') }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
+            medalArt(m, got, hidden, 'mart-grid'),
             h('div', { class: 'medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
             hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)),
             hidden ? null : progBar(m, p));
@@ -1082,7 +1088,7 @@
     const date = got ? new Date(p.got[m.id]).toLocaleDateString(window.langInfo().locale) : '';
     openOverlay([
       h('div', { class: 'big-medal' + (got ? ' got' : ' off') },
-        h('div', { class: 'big-medal-ring' }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
+        medalArt(m, got, hidden, 'mart-big'),
         got ? h('span', { class: 'big-medal-shine' }) : null),
       h('div', { class: 'big-medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
       hidden ? null : h('div', { class: 'big-medal-desc' }, t('md_' + m.id)),
