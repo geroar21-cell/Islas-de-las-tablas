@@ -1160,3 +1160,12 @@ body.calm .pflag2-in { animation: none; }
 .table-modal .trow.now { background: #fff; }
 .table-modal .tm-btns { display: flex; justify-content: center; gap: 12px; }
 .table-modal .btn.primary { background: var(--ic); color: var(--ic-on, #fff); }
+
+/* ===== v25 · en Bronce, el botón de la tabla brilla suave en amarillo para invitar a usarlo ===== */
+.table-btn.in-game { animation: tb-glow 2.4s ease-in-out infinite; }
+@keyframes tb-glow {
+  0%, 100% { box-shadow: 0 3px 0 rgba(0,0,0,.12), 0 0 0 2px #ffe27a, 0 0 8px 2px rgba(255, 214, 64, .45); }
+  50% { box-shadow: 0 3px 0 rgba(0,0,0,.12), 0 0 0 3px #ffd84a, 0 0 18px 6px rgba(255, 214, 64, .75); }
+}
+body.calm .table-btn.in-game { animation: none; box-shadow: 0 3px 0 rgba(0,0,0,.12), 0 0 0 3px #ffd84a, 0 0 12px 4px rgba(255, 214, 64, .6); }
+@media (prefers-reduced-motion: reduce) { .table-btn.in-game { animation: none; box-shadow: 0 3px 0 rgba(0,0,0,.12), 0 0 0 3px #ffd84a, 0 0 12px 4px rgba(255, 214, 64, .6); } }
