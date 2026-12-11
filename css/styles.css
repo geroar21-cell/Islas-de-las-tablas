@@ -1125,3 +1125,9 @@ button.cc.missing:hover { transform: none; }
   50% { transform: translateX(-18.8%) rotate(calc(var(--tilt, 0deg) + 2deg)); } }
 body.calm .pflag2-in { animation: none; }
 @media (max-width: 520px) { .island:nth-child(even) .pflag2-in { left: 70%; } }
+
+/* ===== v22 · el cromo nuevo de la pantalla de resultado se puede tocar para verlo en grande ===== */
+.new-card button.cc { position: relative; }
+.new-card button.cc::before { content: ''; position: absolute; z-index: 4; right: -4px; bottom: -4px; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2323395b' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='M15 15l5 5M10 7.5v5M7.5 10h5'/%3E%3C/svg%3E") center / 62% no-repeat;
+  box-shadow: 0 2px 6px rgba(0,40,70,.25); }

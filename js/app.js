@@ -715,7 +715,7 @@
       h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, A.img('star')))),
       h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
       res.newCard && !newlyConquered ? h('div', { class: 'new-card' },
-        cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in'),
+        cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in', () => showCard(res.newCard.n, res.newCard.l, closeOverlay)),
         h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), t(METAL_TXT[res.newCard.l]))) : null,
       res.chest ? h('button', { class: 'chest-btn big' + REC, 'aria-label': t('chestTitle'), onclick: () => showChest(() => {
           closeOverlay();
@@ -845,11 +845,12 @@
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
   }
-  function showCard(n, l) {
+  // onBack: a dónde vuelve el botón (por defecto, al álbum). Pulsar fuera del cromo siempre cierra.
+  function showCard(n, l, onBack) {
     window.Sound.pop();
     openOverlay([
       cardEl(n, l, profile(), 'big flip-in'),
-      h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: showAlbum }, A.img('left_arrow', 'bi')),
+      h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: onBack || showAlbum }, A.img('left_arrow', 'bi')),
     ], 'card-view');
   }
 
