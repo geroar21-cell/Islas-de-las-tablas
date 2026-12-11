@@ -1109,13 +1109,19 @@ body.calm .cc-glow { animation: none; }
 .cc.missing .cc-art img { filter: none; }
 button.cc.missing:hover { transform: none; }
 
-/* ===== v21 · bandera de conquista (imagen), en la orilla derecha sin tapar la isla ===== */
-.pflag2 { position: absolute; right: -19%; bottom: 22%; height: 56%; aspect-ratio: 258 / 320; z-index: 3; pointer-events: none;
-  transform-origin: 28% 92%; animation: pflag2-sway 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(0,40,60,.3)); }
+/* ===== v21 · bandera de conquista (imagen) clavada en el suelo de la isla, sin taparla ===== */
+.pflag2 { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.pflag2-in { position: absolute; left: 76%; bottom: 30%; height: 50%; aspect-ratio: 223 / 256;
+  transform: translateX(-18.8%) rotate(var(--tilt, 0deg)); transform-origin: 18.8% 100%;
+  animation: pflag2-sway 3.2s ease-in-out infinite; filter: drop-shadow(0 3px 3px rgba(0,40,60,.3)); }
+/* agujerito donde se clava el palo */
+.pflag2-in::after { content: ''; position: absolute; left: 18.8%; bottom: -3%; width: 16%; height: 5%; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(40,25,10,.55), rgba(40,25,10,0)); }
 .pflag2-img, .pflag2-img img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.pflag2-av { position: absolute; left: 62.6%; top: 29.1%; width: 37%; aspect-ratio: 1; transform: translate(-50%, -50%);
+.pflag2-av { position: absolute; left: 56.7%; top: 36.4%; width: 42%; aspect-ratio: 1; transform: translate(-50%, -50%);
   border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
 .pflag2-av .img3d, .pflag2-av .avatar, .pflag2-av img { width: 92%; height: 92%; }
-@keyframes pflag2-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
-body.calm .pflag2 { animation: none; }
-@media (max-width: 520px) { .island:nth-child(even) .pflag2 { right: -6%; } }
+@keyframes pflag2-sway { 0%, 100% { transform: translateX(-18.8%) rotate(calc(var(--tilt, 0deg) - 1.5deg)); }
+  50% { transform: translateX(-18.8%) rotate(calc(var(--tilt, 0deg) + 2deg)); } }
+body.calm .pflag2-in { animation: none; }
+@media (max-width: 520px) { .island:nth-child(even) .pflag2-in { left: 70%; } }

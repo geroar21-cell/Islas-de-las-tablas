@@ -271,7 +271,7 @@
       },
       h('div', { class: 'island-shape' },
         A.island(n),
-        pr.conquered ? playerFlag(p) : null),
+        pr.conquered ? playerFlag(p, n) : null),
       h('div', { class: 'island-num' }, '×' + n),
       h('div', { class: 'pips' }, pips));
     });
@@ -317,11 +317,14 @@
   }
 
   // Bandera de isla conquistada, con el personaje del jugador.
-  function playerFlag(p) {
-    // Bandera clavada en la orilla, a un lado, para no tapar la isla; en el círculo, el personaje del jugador.
-    return h('span', { class: 'pflag2', 'aria-hidden': 'true' },
-      A.img('conquest_flag', 'pflag2-img'),
-      h('span', { class: 'pflag2-av' }, A.avatar(p.avatar)));
+  // Cada isla clava su bandera con una inclinación algo distinta.
+  const FLAG_TILT = [0, -7, 5, -3, 8, -5, 3, -9, 6, -2, 4];
+  function playerFlag(p, n) {
+    // Bandera clavada en el suelo, a un lado, para no tapar la isla; en el círculo, el personaje del jugador.
+    return h('span', { class: 'pflag2', 'aria-hidden': 'true', style: { '--tilt': (FLAG_TILT[n] || 0) + 'deg' } },
+      h('span', { class: 'pflag2-in' },
+        A.img('conquest_flag', 'pflag2-img'),
+        h('span', { class: 'pflag2-av' }, A.avatar(p.avatar))));
   }
 
   function showIsland(n) {
