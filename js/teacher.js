@@ -1,4 +1,4 @@
-/* Panel docente: PIN, tiempos, exportar e importar el progreso. */
+/* Zona de adultos: PIN, tiempos, exportar e importar el progreso. */
 (function () {
   const { h, openOverlay, closeOverlay, range, toast } = window.App;
   const A = window.ART;
@@ -172,14 +172,77 @@
   }
 
   /* ---- exportar / importar ---- */
-  function exportFile() {
-    const blob = new Blob([JSON.stringify(S.exportPayload(), null, 1)], { type: 'application/json' });
+  // El archivo exportado es una página que se lee bien al abrirla (resumen de cada jugador)
+  // y que lleva dentro los datos para importarlos en otro dispositivo.
+  const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function exportHtml(payload) {
+    const loc = window.langInfo().locale;
+    const stars = (lv) => (lv.passed ? '★'.repeat(lv.stars || 0) + '☆'.repeat(3 - (lv.stars || 0)) : '');
+    const players = payload.profiles.map((p) => {
+      const s = summary(p);
+      const allErr = Object.entries(p.stats.errors || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      const rows = range(1, 10).map((n) => {
+        const pr = p.progress[n];
+        const cells = [1, 2, 3].map((l) => {
+          const lv = pr.levels[l];
+          return '<td>' + (lv.passed ? '<span class="st">' + stars(lv) + '</span>' + (lv.bestTime ? '<small>' + fmt(lv.bestTime) + '</small>' : '') : '<span class="no">—</span>') + '</td>';
+        }).join('');
+        return '<tr' + (pr.conquered ? ' class="done"' : '') + '><th>×' + n + '</th>' + cells + '<td class="fl">' + (pr.conquered ? '🚩' : '') + '</td></tr>';
+      }).join('');
+      return '<section class="card"><header><span class="av">' + esc(p.avatar) + '</span><h2>' + esc(p.name) + '</h2></header>' +
+        '<div class="kpis">' +
+        '<div><b>' + s.conquered + '/10</b><small>' + esc(t('islands')) + '</small></div>' +
+        '<div><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b><small>' + esc(t('accuracy')) + '</small></div>' +
+        '<div><b>' + starsOf(p) + '/90</b><small>' + esc(t('starsLabel')) + '</small></div>' +
+        '<div><b>' + medalsOf(p) + '</b><small>' + esc(t('medals')) + '</small></div>' +
+        '<div><b>' + esc(dateStr(p.lastPlayed)) + '</b><small>' + esc(t('lastPlayed')) + '</small></div></div>' +
+        '<table><thead><tr><th></th><th>' + esc(t('level1')) + '</th><th>' + esc(t('level2')) + '</th><th>' + esc(t('level3')) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="err"><b>' + esc(t('frequentErrors')) + ':</b> ' + esc(allErr.map(errLabel).join(' · ') || '—') + '</p></section>';
+    }).join('');
+    const data = JSON.stringify(payload).replace(/</g, '\\u003c');
+    return '<!DOCTYPE html><html lang="' + esc(window.langInfo().code || 'es') + '"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(t('gameName')) + ' · ' + esc(t('progressTitle')) + '</title><style>' +
+      'body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eaf7fb;color:#1f3554}' +
+      '.top{background:linear-gradient(180deg,#7fd8ee,#3fb6d3);color:#fff;padding:22px 18px 26px;text-align:center}' +
+      '.top h1{margin:0;font-size:26px}.top p{margin:6px 0 0;opacity:.9}' +
+      'main{max-width:760px;margin:-14px auto 0;padding:0 12px 30px}' +
+      '.card{background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(0,60,90,.12);padding:16px;margin:14px 0}' +
+      '.card header{display:flex;align-items:center;gap:10px}.av{font-size:38px}.card h2{margin:0;font-size:24px}' +
+      '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}' +
+      '.kpis div{background:#f1f8fb;border-radius:14px;padding:8px;text-align:center}.kpis b{display:block;font-size:20px}.kpis small{color:#5b6f86}' +
+      'table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;text-align:center;border-bottom:1px solid #e6eef2}' +
+      'tbody th{text-align:left;font-size:17px}tr.done{background:#fff8dc}.st{color:#e8a400;letter-spacing:1px}td small{display:block;color:#5b6f86}.no{color:#b8c4cc}' +
+      '.err{margin:12px 0 0;color:#5b6f86}.note{font-size:14px;color:#5b6f86;text-align:center;margin-top:20px}' +
+      '@media print{body{background:#fff}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}' +
+      '</style></head><body><div class="top"><h1>' + esc(t('gameName')) + '</h1><p>' + esc(t('progressTitle')) + ' · ' +
+      esc(new Date(payload.exported).toLocaleString(loc)) + '</p></div><main>' + players +
+      '<p class="note">' + esc(t('exportNote')) + '</p></main>' +
+      '<script type="application/json" id="vxt-data">' + data + '</script></body></html>';
+  }
+  async function exportFile() {
+    const payload = S.exportPayload();
+    const names = payload.profiles.map((p) => p.name).join('-').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '').slice(0, 40);
+    const name = 'viaje-por-las-tablas-' + (names ? names + '-' : '') + new Date().toISOString().slice(0, 10) + '.html';
+    const blob = new Blob([exportHtml(payload)], { type: 'text/html' });
+    // En el móvil se abre el menú de compartir (WhatsApp, correo, Drive…); si no se puede, se descarga.
+    try {
+      const file = new File([blob], name, { type: 'text/html' });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        await navigator.share({ files: [file], title: t('gameName') });
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'islas-progreso-' + new Date().toISOString().slice(0, 10) + '-' + S.data.deviceId + '.json';
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  // Acepta el archivo nuevo (.html con los datos dentro) y el antiguo (.json).
+  function parseExport(text) {
+    const m = text.match(/<script type="application\/json" id="vxt-data">([\s\S]*?)<\/script>/);
+    return JSON.parse(m ? m[1] : text);
   }
   function importFiles(files, done) {
     let total = 0;
@@ -188,7 +251,7 @@
     [...files].forEach((f) => {
       const r = new FileReader();
       r.onload = () => {
-        try { total += S.importPayload(JSON.parse(r.result)); } catch (e) { /* archivo no válido */ }
+        try { total += S.importPayload(parseExport(r.result)); } catch (e) { /* archivo no válido */ }
         if (--pending === 0) { toast('📥', t('imported', { n: total })); done(); }
       };
       r.readAsText(f);
@@ -200,7 +263,7 @@
     const d = S.data;
     const tabs = h('div', { class: 'tabs' },
       h('button', { class: 'tab' + (tab === 'device' ? ' on' : ''), onclick: () => panel('device') }, '📱 ' + t('thisDevice')),
-      h('button', { class: 'tab' + (tab === 'class' ? ' on' : ''), onclick: () => panel('class') }, '🏫 ' + t('classView')));
+      h('button', { class: 'tab' + (tab === 'class' ? ' on' : ''), onclick: () => panel('class') }, '👥 ' + t('classView')));
     let body;
     if (tab === 'device') {
       const defInp = h('input', { type: 'number', min: 20, max: 600, step: 5, class: 'num', value: d.teacher.defaultTime });
@@ -227,7 +290,7 @@
       const local = d.profiles;
       const merged = Object.values(d.classData).filter((p) => !local.some((l) => l.id === p.id)).concat(local);
       merged.sort((a, b) => a.name.localeCompare(b.name, 'es'));
-      const file = h('input', { type: 'file', accept: '.json,application/json', multiple: true, style: { display: 'none' } });
+      const file = h('input', { type: 'file', accept: '.html,.htm,.json,text/html,application/json', multiple: true, style: { display: 'none' } });
       file.addEventListener('change', () => importFiles(file.files, () => panel('class')));
       body = [
         h('div', { class: 'teacher-row' },
@@ -240,7 +303,7 @@
       ];
     }
     openOverlay([
-      h('div', { class: 'modal-head' }, h('div', { class: 'modal-title' }, '👩‍🏫 ' + t('teacherPanel')),
+      h('div', { class: 'modal-head' }, h('div', { class: 'modal-title' }, '🔑 ' + t('teacherPanel')),
         h('button', { class: 'icon-btn', onclick: () => { closeOverlay(); window.App.showProfiles(); } }, '✖')),
       tabs, body,
     ], 'teacher');

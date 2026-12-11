@@ -57,23 +57,23 @@ window.I18N = {
     calm: 'Modo calma',
     easy: 'Lectura fácil',
     changePlayer: 'Cambiar jugador',
-    // Docente
-    teacher: 'Docente',
+    // Zona de adultos
+    teacher: 'Adulto',
     pin: 'PIN',
     wrongPin: 'PIN incorrecto',
-    teacherPanel: 'Panel docente',
+    teacherPanel: 'Panel de adultos',
     thisDevice: 'En este dispositivo',
-    classView: 'Clase (importado)',
+    classView: 'Grupo (importado)',
     exportFile: 'Exportar progreso',
     importFiles: 'Importar archivos',
-    clearClass: 'Vaciar clase',
+    clearClass: 'Vaciar grupo',
     timeLimit: 'Tiempo nivel final',
     defaultTime: 'Tiempo por defecto',
     changePin: 'Cambiar PIN',
     newPin: 'Nuevo PIN (4 cifras)',
     deletePlayer: 'Borrar jugador',
     confirmDelete: '¿Borrar a {name} y todo su progreso?',
-    student: 'Alumno/a',
+    student: 'Jugador/a',
     islands: 'Islas',
     frequentErrors: 'Errores frecuentes',
     accuracy: 'Aciertos',
@@ -81,7 +81,7 @@ window.I18N = {
     imported: 'Importados: {n} alumnos',
     lastPlayed: 'Último juego',
     legend: '🏝️ isla conquistada · 2/3 = niveles superados · · = sin empezar',
-    exportHelp: 'Guarda el archivo y súbelo en el panel del docente para ver a toda la clase.',
+    exportHelp: 'Se crea un archivo con el progreso: ábrelo para verlo, compártelo o súbelo en «Importar archivos» de otro dispositivo para reunir a varios jugadores.',
     pinHelp: 'PIN inicial: 1234',
     // Voz
     times: 'por',
@@ -130,11 +130,11 @@ window.I18N = {
     m_polyglot: "Políglota", md_polyglot: "Juega en 2 idiomas",
     m_calm: "Zen", md_calm: "Juega una ronda en modo calma",
     // Cofres, Mis difíciles, tareas e informes
-    chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo avatar!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: "Tu profe te propone:", taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: "Informe de la clase", choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
+    chestTitle: "¡Cofre sorpresa!", chestTap: "Toca el cofre para abrirlo", newAvatar: "¡Nuevo avatar!", useNow: "Usar ahora", openAnother: "Abrir otro", lockedAvatar: "Se consigue en los cofres", hardTitle: "Mis difíciles", hardInfo: "Las operaciones que más te cuestan", hardDone: "¡Cada vez te cuestan menos!", hintComm: "Recuerda: {a} × {b} = {b} × {a}", taskFrom: 'Reto propuesto:', taskDone: "¡Tarea cumplida!", taskLabel: "Tarea", noTask: "Ninguna", report: "Informe", printBtn: "Imprimir", classReport: 'Informe del grupo', choicesMode: "Respuesta con opciones", starsLabel: "Estrellas", timeLabel: "Mejor tiempo", levelsLabel: "Niveles", generated: "Generado el {d}",
     th_1: '1 coco', th_2: '2 ruedas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 brazos',
     th_6: '6 guisantes', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arándanos', th_10: '10 monedas',
     cw_1: '¡Cuenta los cocos!', cw_2: '¡Cuenta las ruedas!', cw_3: '¡Cuenta las hojas!', cw_4: '¡Cuenta las ruedas!', cw_5: '¡Cuenta los brazos!', cw_6: '¡Cuenta los guisantes!', cw_7: '¡Cuenta los puntos!', cw_8: '¡Cuenta las onzas!', cw_9: '¡Cuenta los arándanos!', cw_10: '¡Cuenta las monedas!',
-    tableBtn: 'Ver la tabla', tableTitle: 'Tabla del {n}', tables: 'Tablas', record: 'Récord', newRecord: '¡Nuevo récord!',
+    tableBtn: 'Ver la tabla', progressTitle: 'Progreso', exportNote: 'Para reunir el progreso de varios jugadores, sube este archivo en el juego: Panel de adultos › Grupo › Importar archivos.', tableTitle: 'Tabla del {n}', tables: 'Tablas', record: 'Récord', newRecord: '¡Nuevo récord!',
   },
 };
 
@@ -156,14 +156,14 @@ window.I18N.en = {
   sound: 'Sound', voice: 'Voice', voiceChoose: 'Choose voice', voiceTry: 'Try voice',
   voiceSample: 'Hi! Seven times four, twenty-eight.', noVoice: 'This device has no voice in this language.',
   language: 'Language', dyslexia: 'Easy font', calm: 'Calm mode', easy: 'Easy reading', changePlayer: 'Change player',
-  teacher: 'Teacher', pin: 'PIN', wrongPin: 'Wrong PIN', teacherPanel: 'Teacher panel', thisDevice: 'On this device',
-  classView: 'Class (imported)', exportFile: 'Export progress', importFiles: 'Import files', clearClass: 'Clear class',
+  teacher: 'Adult', pin: 'PIN', wrongPin: 'Wrong PIN', teacherPanel: 'Adult panel', thisDevice: 'On this device',
+  classView: 'Group (imported)', exportFile: 'Export progress', importFiles: 'Import files', clearClass: 'Clear group',
   timeLimit: 'Final level time', defaultTime: 'Default time', changePin: 'Change PIN', newPin: 'New PIN (4 digits)',
-  deletePlayer: 'Delete player', confirmDelete: 'Delete {name} and all their progress?', student: 'Student',
+  deletePlayer: 'Delete player', confirmDelete: 'Delete {name} and all their progress?', student: 'Player',
   islands: 'Islands', frequentErrors: 'Frequent mistakes', accuracy: 'Accuracy', noData: 'No data yet.',
   imported: 'Imported: {n} students', lastPlayed: 'Last played',
   legend: '🏝️ island conquered · 2/3 = levels passed · · = not started',
-  exportHelp: 'Save the file and upload it in the teacher panel to see the whole class.', pinHelp: 'Initial PIN: 1234',
+  exportHelp: 'A file with the progress is created: open it to see it, share it, or upload it with «Import files» on another device to gather several players.', pinHelp: 'Initial PIN: 1234',
   times: 'times',
   // Cromos y medallas
   newTag: "New!", gotOn: "Earned on {d}", notYet: "Not earned yet",
@@ -209,11 +209,11 @@ window.I18N.en = {
   m_polyglot: "Polyglot", md_polyglot: "Play in 2 languages",
   m_calm: "Zen", md_calm: "Play a round in calm mode",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New avatar!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: "Your teacher suggests:", taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: "Class report", choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
+  chestTitle: "Surprise chest!", chestTap: "Tap the chest to open it", newAvatar: "New avatar!", useNow: "Use now", openAnother: "Open another", lockedAvatar: "Found in chests", hardTitle: "My tricky ones", hardInfo: "The operations you find hardest", hardDone: "They get easier every time!", hintComm: "Remember: {a} × {b} = {b} × {a}", taskFrom: 'Suggested challenge:', taskDone: "Task done!", taskLabel: "Task", noTask: "None", report: "Report", printBtn: "Print", classReport: 'Group report', choicesMode: "Multiple-choice answers", starsLabel: "Stars", timeLabel: "Best time", levelsLabel: "Levels", generated: "Generated on {d}",
   th_1: '1 coconut', th_2: '2 wheels', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 arms',
   th_6: '6 peas', th_7: '7 spots', th_8: '8 squares', th_9: '9 blueberries', th_10: '10 coins',
   cw_1: 'Count the coconuts!', cw_2: 'Count the wheels!', cw_3: 'Count the leaves!', cw_4: 'Count the wheels!', cw_5: 'Count the arms!', cw_6: 'Count the peas!', cw_7: 'Count the spots!', cw_8: 'Count the squares!', cw_9: 'Count the blueberries!', cw_10: 'Count the coins!',
-  tableBtn: 'See the table', tableTitle: '{n} times table', tables: 'Times tables', record: 'Record', newRecord: 'New record!',
+  tableBtn: 'See the table', progressTitle: 'Progress', exportNote: 'To gather the progress of several players, upload this file in the game: Adult panel › Group › Import files.', tableTitle: '{n} times table', tables: 'Times tables', record: 'Record', newRecord: 'New record!',
 };
 
 /* ---------- Català · Valencià ---------- */
@@ -234,14 +234,14 @@ window.I18N.ca = {
   sound: 'So', voice: 'Veu', voiceChoose: 'Tria la veu', voiceTry: 'Prova la veu',
   voiceSample: 'Hola! Set per quatre, vint-i-vuit.', noVoice: 'Aquest dispositiu no té veu en aquest idioma.',
   language: 'Idioma', dyslexia: 'Lletra fàcil', calm: 'Mode calma', easy: 'Lectura fàcil', changePlayer: 'Canvia de jugador',
-  teacher: 'Docent', pin: 'PIN', wrongPin: 'PIN incorrecte', teacherPanel: 'Tauler docent', thisDevice: 'En aquest dispositiu',
-  classView: 'Classe (importat)', exportFile: 'Exporta el progrés', importFiles: 'Importa fitxers', clearClass: 'Buida la classe',
+  teacher: 'Adult', pin: 'PIN', wrongPin: 'PIN incorrecte', teacherPanel: "Tauler d'adults", thisDevice: 'En aquest dispositiu',
+  classView: 'Grup (importat)', exportFile: 'Exporta el progrés', importFiles: 'Importa fitxers', clearClass: 'Buida el grup',
   timeLimit: 'Temps del nivell final', defaultTime: 'Temps per defecte', changePin: 'Canvia el PIN', newPin: 'PIN nou (4 xifres)',
-  deletePlayer: 'Esborra el jugador', confirmDelete: 'Vols esborrar {name} i tot el seu progrés?', student: 'Alumne/a',
+  deletePlayer: 'Esborra el jugador', confirmDelete: 'Vols esborrar {name} i tot el seu progrés?', student: 'Jugador/a',
   islands: 'Illes', frequentErrors: 'Errors freqüents', accuracy: 'Encerts', noData: 'Encara no hi ha dades.',
   imported: 'Importats: {n} alumnes', lastPlayed: 'Últim joc',
   legend: '🏝️ illa conquerida · 2/3 = nivells superats · · = sense començar',
-  exportHelp: "Desa el fitxer i puja'l al tauler docent per a veure tota la classe.", pinHelp: 'PIN inicial: 1234',
+  exportHelp: "Es crea un fitxer amb el progrés: obre'l per veure'l, comparteix-lo o puja'l a «Importa fitxers» d'un altre dispositiu per reunir diversos jugadors.", pinHelp: 'PIN inicial: 1234',
   times: 'per',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Aconseguida el {d}", notYet: "Encara no la tens",
@@ -287,11 +287,11 @@ window.I18N.ca = {
   m_polyglot: "Políglota", md_polyglot: "Juga en 2 idiomes",
   m_calm: "Zen", md_calm: "Juga una ronda en mode calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou avatar!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: "El teu mestre et proposa:", taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: "Informe de la classe", choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca el cofre per obrir-lo", newAvatar: "Nou avatar!", useNow: "Fes-lo servir", openAnother: "Obre un altre", lockedAvatar: "Es troba als cofres", hardTitle: "Les més difícils", hardInfo: "Les operacions que més et costen", hardDone: "Cada vegada et costen menys!", hintComm: "Recorda: {a} × {b} = {b} × {a}", taskFrom: 'Repte proposat:', taskDone: "Tasca feta!", taskLabel: "Tasca", noTask: "Cap", report: "Informe", printBtn: "Imprimeix", classReport: 'Informe del grup', choicesMode: "Resposta amb opcions", starsLabel: "Estrelles", timeLabel: "Millor temps", levelsLabel: "Nivells", generated: "Generat el {d}",
   th_1: '1 coco', th_2: '2 rodes', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 braços',
   th_6: '6 pèsols', th_7: '7 punts', th_8: '8 quadradets', th_9: '9 nabius', th_10: '10 monedes',
   cw_1: 'Compta els cocos!', cw_2: 'Compta les rodes!', cw_3: 'Compta les fulles!', cw_4: 'Compta les rodes!', cw_5: 'Compta els braços!', cw_6: 'Compta els pèsols!', cw_7: 'Compta els punts!', cw_8: 'Compta els quadradets!', cw_9: 'Compta els nabius!', cw_10: 'Compta les monedes!',
-  tableBtn: 'Veure la taula', tableTitle: 'Taula del {n}', tables: 'Taules', record: 'Rècord', newRecord: 'Nou rècord!',
+  tableBtn: 'Veure la taula', progressTitle: 'Progrés', exportNote: "Per reunir el progrés de diversos jugadors, puja aquest fitxer al joc: Tauler d'adults › Grup › Importa fitxers.", tableTitle: 'Taula del {n}', tables: 'Taules', record: 'Rècord', newRecord: 'Nou rècord!',
 };
 
 /* ---------- Galego ---------- */
@@ -312,14 +312,14 @@ window.I18N.gl = {
   sound: 'Son', voice: 'Voz', voiceChoose: 'Escoller voz', voiceTry: 'Probar voz',
   voiceSample: 'Ola! Sete por catro, vinte e oito.', noVoice: 'Este dispositivo non ten voz neste idioma.',
   language: 'Idioma', dyslexia: 'Letra doada', calm: 'Modo calma', easy: 'Lectura fácil', changePlayer: 'Cambiar xogador',
-  teacher: 'Docente', pin: 'PIN', wrongPin: 'PIN incorrecto', teacherPanel: 'Panel docente', thisDevice: 'Neste dispositivo',
-  classView: 'Clase (importado)', exportFile: 'Exportar progreso', importFiles: 'Importar ficheiros', clearClass: 'Baleirar clase',
+  teacher: 'Adulto', pin: 'PIN', wrongPin: 'PIN incorrecto', teacherPanel: 'Panel de adultos', thisDevice: 'Neste dispositivo',
+  classView: 'Grupo (importado)', exportFile: 'Exportar progreso', importFiles: 'Importar ficheiros', clearClass: 'Baleirar grupo',
   timeLimit: 'Tempo do nivel final', defaultTime: 'Tempo por defecto', changePin: 'Cambiar PIN', newPin: 'Novo PIN (4 cifras)',
-  deletePlayer: 'Borrar xogador', confirmDelete: 'Borrar a {name} e todo o seu progreso?', student: 'Alumno/a',
+  deletePlayer: 'Borrar xogador', confirmDelete: 'Borrar a {name} e todo o seu progreso?', student: 'Xogador/a',
   islands: 'Illas', frequentErrors: 'Erros frecuentes', accuracy: 'Acertos', noData: 'Aínda sen datos.',
   imported: 'Importados: {n} alumnos', lastPlayed: 'Último xogo',
   legend: '🏝️ illa conquistada · 2/3 = niveis superados · · = sen comezar',
-  exportHelp: 'Garda o ficheiro e súbeo no panel docente para ver toda a clase.', pinHelp: 'PIN inicial: 1234',
+  exportHelp: 'Créase un ficheiro co progreso: ábreo para velo, compárteo ou súbeo en «Importar ficheiros» noutro dispositivo para reunir varios xogadores.', pinHelp: 'PIN inicial: 1234',
   times: 'por',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Conseguida o {d}", notYet: "Aínda non a tes",
@@ -365,11 +365,11 @@ window.I18N.gl = {
   m_polyglot: "Políglota", md_polyglot: "Xoga en 2 idiomas",
   m_calm: "Zen", md_calm: "Xoga unha rolda en modo calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: "O teu mestre proponche:", taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: "Informe da clase", choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
+  chestTitle: "Cofre sorpresa!", chestTap: "Toca o cofre para abrilo", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Conséguese nos cofres", hardTitle: "As miñas difíciles", hardInfo: "As operacións que máis che custan", hardDone: "Cada vez cústanche menos!", hintComm: "Lembra: {a} × {b} = {b} × {a}", taskFrom: 'Reto proposto:', taskDone: "Tarefa feita!", taskLabel: "Tarefa", noTask: "Ningunha", report: "Informe", printBtn: "Imprimir", classReport: 'Informe do grupo', choicesMode: "Resposta con opcións", starsLabel: "Estrelas", timeLabel: "Mellor tempo", levelsLabel: "Niveis", generated: "Xerado o {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 brazos',
   th_6: '6 chícharos', th_7: '7 puntos', th_8: '8 onzas', th_9: '9 arandos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as follas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os brazos!', cw_6: 'Conta os chícharos!', cw_7: 'Conta os puntos!', cw_8: 'Conta as onzas!', cw_9: 'Conta os arandos!', cw_10: 'Conta as moedas!',
-  tableBtn: 'Ver a táboa', tableTitle: 'Táboa do {n}', tables: 'Táboas', record: 'Récord', newRecord: 'Novo récord!',
+  tableBtn: 'Ver a táboa', progressTitle: 'Progreso', exportNote: 'Para reunir o progreso de varios xogadores, sube este ficheiro no xogo: Panel de adultos › Grupo › Importar ficheiros.', tableTitle: 'Táboa do {n}', tables: 'Táboas', record: 'Récord', newRecord: 'Novo récord!',
 };
 
 /* ---------- Euskara ---------- */
@@ -390,14 +390,14 @@ window.I18N.eu = {
   sound: 'Soinua', voice: 'Ahotsa', voiceChoose: 'Aukeratu ahotsa', voiceTry: 'Probatu ahotsa',
   voiceSample: 'Kaixo! Zazpi bider lau, hogeita zortzi.', noVoice: 'Gailu honek ez du ahotsik hizkuntza honetan.',
   language: 'Hizkuntza', dyslexia: 'Letra erraza', calm: 'Lasai modua', easy: 'Irakurketa erraza', changePlayer: 'Aldatu jokalaria',
-  teacher: 'Irakaslea', pin: 'PIN', wrongPin: 'PIN okerra', teacherPanel: 'Irakaslearen panela', thisDevice: 'Gailu honetan',
-  classView: 'Gela (inportatua)', exportFile: 'Esportatu aurrerapena', importFiles: 'Inportatu fitxategiak', clearClass: 'Hustu gela',
+  teacher: 'Heldua', pin: 'PIN', wrongPin: 'PIN okerra', teacherPanel: 'Helduen panela', thisDevice: 'Gailu honetan',
+  classView: 'Taldea (inportatua)', exportFile: 'Esportatu aurrerapena', importFiles: 'Inportatu fitxategiak', clearClass: 'Hustu taldea',
   timeLimit: 'Azken mailaren denbora', defaultTime: 'Denbora lehenetsia', changePin: 'Aldatu PINa', newPin: 'PIN berria (4 zifra)',
-  deletePlayer: 'Ezabatu jokalaria', confirmDelete: '{name} eta haren aurrerapen guztia ezabatu?', student: 'Ikaslea',
+  deletePlayer: 'Ezabatu jokalaria', confirmDelete: '{name} eta haren aurrerapen guztia ezabatu?', student: 'Jokalaria',
   islands: 'Uharteak', frequentErrors: 'Akats ohikoenak', accuracy: 'Asmatzeak', noData: 'Oraindik ez dago daturik.',
   imported: 'Inportatuak: {n} ikasle', lastPlayed: 'Azken jokoa',
   legend: '🏝️ uharte konkistatua · 2/3 = gainditutako mailak · · = hasi gabe',
-  exportHelp: 'Gorde fitxategia eta igo irakaslearen panelera gela osoa ikusteko.', pinHelp: 'Hasierako PINa: 1234',
+  exportHelp: 'Aurrerapenaren fitxategi bat sortzen da: ireki ikusteko, partekatu, edo igo beste gailu batean «Inportatu fitxategiak» atalean hainbat jokalari biltzeko.', pinHelp: 'Hasierako PINa: 1234',
   times: 'bider',
   // Cromos y medallas
   newTag: "Berria!", gotOn: "Noiz lortua: {d}", notYet: "Oraindik ez duzu",
@@ -443,11 +443,11 @@ window.I18N.eu = {
   m_polyglot: "Poliglota", md_polyglot: "Jokatu 2 hizkuntzatan",
   m_calm: "Zen", md_calm: "Jokatu txanda bat lasai moduan",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Avatar berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: "Zure irakasleak proposatzen du:", taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: "Gelaren txostena", choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
+  chestTitle: "Ezusteko kutxa!", chestTap: "Ukitu kutxa irekitzeko", newAvatar: "Avatar berria!", useNow: "Erabili orain", openAnother: "Ireki beste bat", lockedAvatar: "Kutxetan lortzen da", hardTitle: "Nire zailak", hardInfo: "Gehien kostatzen zaizkizun eragiketak", hardDone: "Gero eta errazago!", hintComm: "Gogoratu: {a} × {b} = {b} × {a}", taskFrom: 'Proposatutako erronka:', taskDone: "Zeregina eginda!", taskLabel: "Zeregina", noTask: "Bat ere ez", report: "Txostena", printBtn: "Inprimatu", classReport: 'Taldearen txostena', choicesMode: "Aukerak dituen erantzuna", starsLabel: "Izarrak", timeLabel: "Denborarik onena", levelsLabel: "Mailak", generated: "Sortua: {d}",
   th_1: '1 koko', th_2: '2 gurpil', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 beso',
   th_6: '6 ilar', th_7: '7 puntu', th_8: '8 ontza', th_9: '9 ahabi', th_10: '10 txanpon',
   cw_1: 'Zenbatu kokoak!', cw_2: 'Zenbatu gurpilak!', cw_3: 'Zenbatu hostoak!', cw_4: 'Zenbatu gurpilak!', cw_5: 'Zenbatu besoak!', cw_6: 'Zenbatu ilarrak!', cw_7: 'Zenbatu puntuak!', cw_8: 'Zenbatu ontzak!', cw_9: 'Zenbatu ahabiak!', cw_10: 'Zenbatu txanponak!',
-  tableBtn: 'Ikusi taula', tableTitle: '{n}aren taula', tables: 'Taulak', record: 'Errekorra', newRecord: 'Errekor berria!',
+  tableBtn: 'Ikusi taula', progressTitle: 'Aurrerapena', exportNote: 'Hainbat jokalariren aurrerapena biltzeko, igo fitxategi hau jokoan: Helduen panela › Taldea › Inportatu fitxategiak.', tableTitle: '{n}aren taula', tables: 'Taulak', record: 'Errekorra', newRecord: 'Errekor berria!',
 };
 
 /* ---------- Français ---------- */
@@ -469,14 +469,14 @@ window.I18N.fr = {
   sound: 'Son', voice: 'Voix', voiceChoose: 'Choisir la voix', voiceTry: 'Essayer la voix',
   voiceSample: 'Salut ! Sept fois quatre, vingt-huit.', noVoice: "Cet appareil n'a pas de voix dans cette langue.",
   language: 'Langue', dyslexia: 'Police facile', calm: 'Mode calme', easy: 'Lecture facile', changePlayer: 'Changer de joueur',
-  teacher: 'Enseignant', pin: 'Code PIN', wrongPin: 'Code incorrect', teacherPanel: 'Espace enseignant', thisDevice: 'Sur cet appareil',
-  classView: 'Classe (importée)', exportFile: 'Exporter la progression', importFiles: 'Importer des fichiers', clearClass: 'Vider la classe',
+  teacher: 'Adulte', pin: 'Code PIN', wrongPin: 'Code incorrect', teacherPanel: 'Espace adulte', thisDevice: 'Sur cet appareil',
+  classView: 'Groupe (importé)', exportFile: 'Exporter la progression', importFiles: 'Importer des fichiers', clearClass: 'Vider le groupe',
   timeLimit: 'Temps du niveau final', defaultTime: 'Temps par défaut', changePin: 'Changer le code', newPin: 'Nouveau code (4 chiffres)',
-  deletePlayer: 'Supprimer le joueur', confirmDelete: 'Supprimer {name} et toute sa progression ?', student: 'Élève',
+  deletePlayer: 'Supprimer le joueur', confirmDelete: 'Supprimer {name} et toute sa progression ?', student: 'Joueur',
   islands: 'Îles', frequentErrors: 'Erreurs fréquentes', accuracy: 'Réussite', noData: 'Pas encore de données.',
   imported: 'Importés : {n} élèves', lastPlayed: 'Dernière partie',
   legend: '🏝️ île conquise · 2/3 = niveaux réussis · · = pas commencé',
-  exportHelp: "Enregistre le fichier et importe-le dans l'espace enseignant pour voir toute la classe.", pinHelp: 'Code initial : 1234',
+  exportHelp: 'Un fichier de progression est créé : ouvre-le pour le voir, partage-le ou importe-le avec « Importer des fichiers » sur un autre appareil pour réunir plusieurs joueurs.', pinHelp: 'Code initial : 1234',
   times: 'fois',
   // Cromos y medallas
   newTag: "Nouvelle\u00a0!", gotOn: "Obtenue le {d}", notYet: "Pas encore obtenue",
@@ -522,11 +522,11 @@ window.I18N.fr = {
   m_polyglot: "Polyglotte", md_polyglot: "Joue en 2 langues",
   m_calm: "Zen", md_calm: "Joue une manche en mode calme",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouvel avatar\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: "Ton enseignant te propose\u00a0:", taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: "Rapport de la classe", choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
+  chestTitle: "Coffre surprise\u00a0!", chestTap: "Touche le coffre pour l'ouvrir", newAvatar: "Nouvel avatar\u00a0!", useNow: "Utiliser", openAnother: "En ouvrir un autre", lockedAvatar: "Se trouve dans les coffres", hardTitle: "Mes difficiles", hardInfo: "Les opérations qui te coûtent le plus", hardDone: "De plus en plus facile\u00a0!", hintComm: "Rappel\u00a0: {a} × {b} = {b} × {a}", taskFrom: 'Défi proposé\u00a0:', taskDone: "Mission accomplie\u00a0!", taskLabel: "Tâche", noTask: "Aucune", report: "Rapport", printBtn: "Imprimer", classReport: 'Rapport du groupe', choicesMode: "Réponses à choix", starsLabel: "Étoiles", timeLabel: "Meilleur temps", levelsLabel: "Niveaux", generated: "Généré le {d}",
   th_1: '1 noix de coco', th_2: '2 roues', th_3: '3 feuilles', th_4: '4 roues', th_5: '5 bras',
   th_6: '6 petits pois', th_7: '7 points', th_8: '8 carrés', th_9: '9 myrtilles', th_10: '10 pièces',
   cw_1: 'Compte les noix de coco !', cw_2: 'Compte les roues !', cw_3: 'Compte les feuilles !', cw_4: 'Compte les roues !', cw_5: 'Compte les bras !', cw_6: 'Compte les petits pois !', cw_7: 'Compte les points !', cw_8: 'Compte les carrés !', cw_9: 'Compte les myrtilles !', cw_10: 'Compte les pièces !',
-  tableBtn: 'Voir la table', tableTitle: 'Table de {n}', tables: 'Tables', record: 'Record', newRecord: 'Nouveau record !',
+  tableBtn: 'Voir la table', progressTitle: 'Progression', exportNote: 'Pour réunir la progression de plusieurs joueurs, importe ce fichier dans le jeu : Espace adulte › Groupe › Importer des fichiers.', tableTitle: 'Table de {n}', tables: 'Tables', record: 'Record', newRecord: 'Nouveau record !',
 };
 
 /* ---------- Italiano ---------- */
@@ -547,14 +547,14 @@ window.I18N.it = {
   sound: 'Suono', voice: 'Voce', voiceChoose: 'Scegli la voce', voiceTry: 'Prova la voce',
   voiceSample: 'Ciao! Sette per quattro, ventotto.', noVoice: 'Questo dispositivo non ha una voce in questa lingua.',
   language: 'Lingua', dyslexia: 'Carattere facile', calm: 'Modalità calma', easy: 'Lettura facile', changePlayer: 'Cambia giocatore',
-  teacher: 'Docente', pin: 'PIN', wrongPin: 'PIN errato', teacherPanel: 'Pannello docente', thisDevice: 'Su questo dispositivo',
-  classView: 'Classe (importata)', exportFile: 'Esporta i progressi', importFiles: 'Importa file', clearClass: 'Svuota la classe',
+  teacher: 'Adulto', pin: 'PIN', wrongPin: 'PIN errato', teacherPanel: 'Pannello adulti', thisDevice: 'Su questo dispositivo',
+  classView: 'Gruppo (importato)', exportFile: 'Esporta i progressi', importFiles: 'Importa file', clearClass: 'Svuota il gruppo',
   timeLimit: 'Tempo del livello finale', defaultTime: 'Tempo predefinito', changePin: 'Cambia PIN', newPin: 'Nuovo PIN (4 cifre)',
-  deletePlayer: 'Elimina giocatore', confirmDelete: 'Eliminare {name} e tutti i suoi progressi?', student: 'Alunno/a',
+  deletePlayer: 'Elimina giocatore', confirmDelete: 'Eliminare {name} e tutti i suoi progressi?', student: 'Giocatore',
   islands: 'Isole', frequentErrors: 'Errori frequenti', accuracy: 'Risposte giuste', noData: 'Ancora nessun dato.',
   imported: 'Importati: {n} alunni', lastPlayed: 'Ultima partita',
   legend: '🏝️ isola conquistata · 2/3 = livelli superati · · = non iniziata',
-  exportHelp: 'Salva il file e caricalo nel pannello docente per vedere tutta la classe.', pinHelp: 'PIN iniziale: 1234',
+  exportHelp: 'Viene creato un file con i progressi: aprilo per vederlo, condividilo o caricalo con «Importa file» su un altro dispositivo per riunire più giocatori.', pinHelp: 'PIN iniziale: 1234',
   times: 'per',
   // Cromos y medallas
   newTag: "Nuova!", gotOn: "Ottenuta il {d}", notYet: "Non ancora ottenuta",
@@ -600,11 +600,11 @@ window.I18N.it = {
   m_polyglot: "Poliglotta", md_polyglot: "Gioca in 2 lingue",
   m_calm: "Zen", md_calm: "Gioca un round in modalità calma",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo avatar!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: "Il tuo insegnante ti propone:", taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: "Resoconto della classe", choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
+  chestTitle: "Forziere a sorpresa!", chestTap: "Tocca il forziere per aprirlo", newAvatar: "Nuovo avatar!", useNow: "Usa ora", openAnother: "Aprine un altro", lockedAvatar: "Si trova nei forzieri", hardTitle: "Le mie difficili", hardInfo: "Le operazioni che ti costano di più", hardDone: "Sempre più facili!", hintComm: "Ricorda: {a} × {b} = {b} × {a}", taskFrom: 'Sfida proposta:', taskDone: "Compito fatto!", taskLabel: "Compito", noTask: "Nessuno", report: "Resoconto", printBtn: "Stampa", classReport: 'Report del gruppo', choicesMode: "Risposta a scelta", starsLabel: "Stelle", timeLabel: "Tempo migliore", levelsLabel: "Livelli", generated: "Generato il {d}",
   th_1: '1 noce di cocco', th_2: '2 ruote', th_3: '3 foglie', th_4: '4 ruote', th_5: '5 braccia',
   th_6: '6 piselli', th_7: '7 puntini', th_8: '8 quadretti', th_9: '9 mirtilli', th_10: '10 monete',
   cw_1: 'Conta le noci di cocco!', cw_2: 'Conta le ruote!', cw_3: 'Conta le foglie!', cw_4: 'Conta le ruote!', cw_5: 'Conta le braccia!', cw_6: 'Conta i piselli!', cw_7: 'Conta i puntini!', cw_8: 'Conta i quadretti!', cw_9: 'Conta i mirtilli!', cw_10: 'Conta le monete!',
-  tableBtn: 'Vedi la tabellina', tableTitle: 'Tabellina del {n}', tables: 'Tabelline', record: 'Record', newRecord: 'Nuovo record!',
+  tableBtn: 'Vedi la tabellina', progressTitle: 'Progressi', exportNote: 'Per riunire i progressi di più giocatori, carica questo file nel gioco: Pannello adulti › Gruppo › Importa file.', tableTitle: 'Tabellina del {n}', tables: 'Tabelline', record: 'Record', newRecord: 'Nuovo record!',
 };
 
 /* ---------- Português ---------- */
@@ -625,14 +625,14 @@ window.I18N.pt = {
   sound: 'Som', voice: 'Voz', voiceChoose: 'Escolher voz', voiceTry: 'Experimentar voz',
   voiceSample: 'Olá! Sete vezes quatro, vinte e oito.', noVoice: 'Este dispositivo não tem voz nesta língua.',
   language: 'Língua', dyslexia: 'Letra fácil', calm: 'Modo calmo', easy: 'Leitura fácil', changePlayer: 'Mudar de jogador',
-  teacher: 'Professor', pin: 'PIN', wrongPin: 'PIN errado', teacherPanel: 'Painel do professor', thisDevice: 'Neste dispositivo',
-  classView: 'Turma (importada)', exportFile: 'Exportar progresso', importFiles: 'Importar ficheiros', clearClass: 'Limpar turma',
+  teacher: 'Adulto', pin: 'PIN', wrongPin: 'PIN errado', teacherPanel: 'Painel de adultos', thisDevice: 'Neste dispositivo',
+  classView: 'Grupo (importado)', exportFile: 'Exportar progresso', importFiles: 'Importar ficheiros', clearClass: 'Limpar grupo',
   timeLimit: 'Tempo do nível final', defaultTime: 'Tempo predefinido', changePin: 'Mudar PIN', newPin: 'Novo PIN (4 algarismos)',
-  deletePlayer: 'Apagar jogador', confirmDelete: 'Apagar {name} e todo o seu progresso?', student: 'Aluno/a',
+  deletePlayer: 'Apagar jogador', confirmDelete: 'Apagar {name} e todo o seu progresso?', student: 'Jogador/a',
   islands: 'Ilhas', frequentErrors: 'Erros frequentes', accuracy: 'Acertos', noData: 'Ainda sem dados.',
   imported: 'Importados: {n} alunos', lastPlayed: 'Último jogo',
   legend: '🏝️ ilha conquistada · 2/3 = níveis superados · · = por começar',
-  exportHelp: 'Guarda o ficheiro e carrega-o no painel do professor para ver toda a turma.', pinHelp: 'PIN inicial: 1234',
+  exportHelp: 'É criado um ficheiro com o progresso: abre-o para o ver, partilha-o ou carrega-o em «Importar ficheiros» noutro dispositivo para reunir vários jogadores.', pinHelp: 'PIN inicial: 1234',
   times: 'vezes',
   // Cromos y medallas
   newTag: "Nova!", gotOn: "Conquistada a {d}", notYet: "Ainda não a tens",
@@ -678,11 +678,11 @@ window.I18N.pt = {
   m_polyglot: "Poliglota", md_polyglot: "Joga em 2 línguas",
   m_calm: "Zen", md_calm: "Joga uma ronda no modo calmo",
   // Cofres, Mis difíciles, tareas e informes
-  chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: "O teu professor propõe:", taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: "Relatório da turma", choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
+  chestTitle: "Baú surpresa!", chestTap: "Toca no baú para o abrir", newAvatar: "Novo avatar!", useNow: "Usar agora", openAnother: "Abrir outro", lockedAvatar: "Encontra-se nos baús", hardTitle: "As minhas difíceis", hardInfo: "As operações que mais te custam", hardDone: "Cada vez custam menos!", hintComm: "Lembra-te: {a} × {b} = {b} × {a}", taskFrom: 'Desafio proposto:', taskDone: "Tarefa cumprida!", taskLabel: "Tarefa", noTask: "Nenhuma", report: "Relatório", printBtn: "Imprimir", classReport: 'Relatório do grupo', choicesMode: "Resposta com opções", starsLabel: "Estrelas", timeLabel: "Melhor tempo", levelsLabel: "Níveis", generated: "Gerado a {d}",
   th_1: '1 coco', th_2: '2 rodas', th_3: '3 folhas', th_4: '4 rodas', th_5: '5 braços',
   th_6: '6 ervilhas', th_7: '7 pintas', th_8: '8 quadrados', th_9: '9 mirtilos', th_10: '10 moedas',
   cw_1: 'Conta os cocos!', cw_2: 'Conta as rodas!', cw_3: 'Conta as folhas!', cw_4: 'Conta as rodas!', cw_5: 'Conta os braços!', cw_6: 'Conta as ervilhas!', cw_7: 'Conta as pintas!', cw_8: 'Conta os quadrados!', cw_9: 'Conta os mirtilos!', cw_10: 'Conta as moedas!',
-  tableBtn: 'Ver a tabuada', tableTitle: 'Tabuada do {n}', tables: 'Tabuadas', record: 'Recorde', newRecord: 'Novo recorde!',
+  tableBtn: 'Ver a tabuada', progressTitle: 'Progresso', exportNote: 'Para reunir o progresso de vários jogadores, carrega este ficheiro no jogo: Painel de adultos › Grupo › Importar ficheiros.', tableTitle: 'Tabuada do {n}', tables: 'Tabuadas', record: 'Recorde', newRecord: 'Novo recorde!',
 };
 
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
