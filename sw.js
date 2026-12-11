@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-16d43b3061';
+const CACHE = 'islas-2b3433ae6c';
 const FILES = [
   './',
   'index.html',
@@ -16,6 +16,7 @@ const FILES = [
   'img/1st_place_medal.webp',
   'img/2nd_place_medal.webp',
   'img/3rd_place_medal.webp',
+  'img/anchor.webp',
   'img/apple-touch-icon.png',
   'img/artist_palette.webp',
   'img/automobile.webp',
@@ -27,6 +28,7 @@ const FILES = [
   'img/bowling.webp',
   'img/brain.webp',
   'img/broccoli.webp',
+  'img/broken_heart.webp',
   'img/bucket.webp',
   'img/bug.webp',
   'img/bullseye.webp',
@@ -37,6 +39,7 @@ const FILES = [
   'img/chest_open.webp',
   'img/clapping_hands.webp',
   'img/cloud.webp',
+  'img/cloud_with_lightning.webp',
   'img/coconut.webp',
   'img/coin.webp',
   'img/comet.webp',
@@ -58,6 +61,7 @@ const FILES = [
   'img/crocodile.webp',
   'img/crown.webp',
   'img/cucumber.webp',
+  'img/cyclone.webp',
   'img/deciduous_tree.webp',
   'img/desert_island.webp',
   'img/dog_face.webp',
@@ -150,6 +154,7 @@ const FILES = [
   'img/llama.webp',
   'img/locked.webp',
   'img/logo_x.webp',
+  'img/medal_chaos.webp',
   'img/medal_collection.webp',
   'img/medal_effort.webp',
   'img/medal_islands.webp',
@@ -177,6 +182,7 @@ const FILES = [
   'img/polar_bear.webp',
   'img/puzzle_piece.webp',
   'img/rabbit_face.webp',
+  'img/red_heart.webp',
   'img/rocket.webp',
   'img/rose.webp',
   'img/running_shoe.webp',
@@ -186,6 +192,7 @@ const FILES = [
   'img/shark.webp',
   'img/sloth.webp',
   'img/snail.webp',
+  'img/snow_capped_mountain.webp',
   'img/sparkles.webp',
   'img/speaker_high_volume.webp',
   'img/speaking_head.webp',
@@ -200,6 +207,7 @@ const FILES = [
   'img/t-rex.webp',
   'img/tear-off_calendar.webp',
   'img/tiger_face.webp',
+  'img/tornado.webp',
   'img/triangular_flag.webp',
   'img/trophy.webp',
   'img/tropical_fish.webp',

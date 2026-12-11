@@ -292,12 +292,14 @@
       h('div', { class: 'sea' },
         A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
         h('div', { class: 'islands' }, islands)),
+      chaosMapBtn(p),
       hard.length >= 3 ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
         A.turtle('hard-turtle', 'calm'),
         h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
         h('span', { class: 'hard-count' }, Math.min(hard.length, 10))) : null,
       p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point', cls: 'map-parrot' })
         : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point', cls: 'map-parrot' })));
+    if (chaosOpen(p) && !chaosData(p).intro) { const id = setTimeout(showChaosIntro, 700); cleanupFns.push(() => clearTimeout(id)); }
   }
 
   /* ---------- isla ---------- */
@@ -619,8 +621,11 @@
       // Pista conmutativa: si ya domina la otra tabla, la tortuga le recuerda que es lo mismo
       const pk = profile().progress[k];
       const comm = k !== n && pk && [1, 2, 3].some((l) => pk.levels[l].passed);
+      // Si no, pista con estrategia, pero solo en las operaciones que ya había fallado antes.
+      const strat = !comm && (profile().stats.errors[n + 'x' + k] || 0) >= 2 ? strategyHint(n, k) : null;
       if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, t('hintComm', { a: n, b: k }))));
-      afterVoice(next, comm ? 3600 : 2200);
+      else if (strat) ui.feedbackEl.replaceChildren(hintEl(strat));
+      afterVoice(next, comm || strat ? 3600 : 2200);
     }
     window.Store.save();
   }
@@ -951,6 +956,8 @@
     rounds10: (p) => [p.rounds || 0, 10], rounds50: (p) => [p.rounds || 0, 50],
     days3: (p) => [(p.days || []).length, 3], days7: (p) => [(p.days || []).length, 7],
     review1: (p) => [reviews(p), 1], review5: (p) => [reviews(p), 5],
+    chaos1: (p) => [chaosBest(p), 1], chaos5: (p) => [chaosBest(p), 5], chaos10: (p) => [chaosBest(p), 10], chaos20: (p) => [chaosBest(p), 20],
+    chaosstreak: (p) => [(p.chaos && p.chaos.bestStreak) || 0, 25],
     cards1: (p) => [cardCount(p), 1], cards10: (p) => [cardCount(p), 10], cards30: (p) => [cardCount(p), 30], gold5: (p) => [metalCount(p, 3), 5],
   };
   function progressOf(m, p) {
@@ -1005,6 +1012,13 @@
     { id: 'cards10', cat: 'collection', icon: 'puzzle_piece', test: (p) => cardCount(p) >= 10 },
     { id: 'cards30', cat: 'collection', icon: 'books', test: (p) => cardCount(p) >= 30 },
     { id: 'gold5', cat: 'collection', icon: 'money_bag', test: (p) => metalCount(p, 3) >= 5 },
+    // caos (la categoría se ve al abrirse la Isla del caos)
+    { id: 'chaos1', cat: 'chaos', icon: 'cyclone', test: (p) => chaosBest(p) >= 1 },
+    { id: 'chaos5', cat: 'chaos', icon: 'tornado', test: (p) => chaosBest(p) >= 5 },
+    { id: 'chaos10', cat: 'chaos', icon: 'mountain', test: (p) => chaosBest(p) >= 10 },
+    { id: 'chaos20', cat: 'chaos', icon: 'snow_capped_mountain', test: (p) => chaosBest(p) >= 20 },
+    { id: 'chaoslives', cat: 'chaos', icon: 'red_heart', test: F('chaosLives') },
+    { id: 'chaosstreak', cat: 'chaos', icon: 'cloud_with_lightning', test: (p) => ((p.chaos && p.chaos.bestStreak) || 0) >= 25 },
     // secretos (se ven como «?» hasta conseguirlos)
     { id: 'early', cat: 'secret', icon: 'sunrise', test: F('early') },
     { id: 'night', cat: 'secret', icon: 'crescent_moon', test: F('night') },
@@ -1012,7 +1026,7 @@
     { id: 'polyglot', cat: 'secret', icon: 'globe_showing_europe-africa', test: (p) => (p.langs || []).length >= 2 },
     { id: 'calm', cat: 'secret', icon: 'butterfly', test: F('calm') },
   ];
-  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'secret'];
+  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'chaos', 'secret'];
   window.MEDALS = MEDALS;
   function checkMedals() {
     const p = profile();
@@ -1051,11 +1065,13 @@
   function showMedals() {
     const p = profile();
     checkMedals();
-    const gotN = MEDALS.filter((m) => p.got[m.id]).length;
+    const cats = CATS.filter((c) => c !== 'chaos' || chaosOpen(p));
+    const shown = MEDALS.filter((m) => cats.includes(m.cat));
+    const gotN = shown.filter((m) => p.got[m.id]).length;
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals'),
-        h('span', { class: 'chip medal-total' }, gotN + '/' + MEDALS.length)),
-      h('div', { class: 'medal-scroll' }, CATS.map((c) => h('section', { class: 'medal-cat' },
+        h('span', { class: 'chip medal-total' }, gotN + '/' + shown.length)),
+      h('div', { class: 'medal-scroll' }, cats.map((c) => h('section', { class: 'medal-cat' },
         h('h3', { class: 'medal-cat-title' }, t('cat_' + c)),
         h('div', { class: 'medal-grid' }, MEDALS.filter((m) => m.cat === c).map((m) => {
           const got = !!p.got[m.id];
@@ -1177,6 +1193,367 @@
         h('button', { class: 'btn' + (more ? ' ghost' : ' primary' + REC), 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
     if (!errors.length) window.Sound.win();
     showMedalToasts(medals);
+  }
+
+  /* ---------- Isla del caos ----------
+     Se abre al conquistar las 10 islas. Multiplicaciones mezcladas de todas las tablas (casi nunca ×1 ni ×10),
+     3 vidas y un tiempo para conseguir X aciertos. Los niveles no se acaban: cada uno pide algo más
+     y, a partir del nivel 6, aparecen preguntas con hueco (7 × _ = 56). */
+  let chaos = null;
+  function chaosData(p) {
+    if (!p.chaos) p.chaos = { level: 1, best: 0, bestStreak: 0, plays: 0 };
+    return p.chaos;
+  }
+  const chaosOpen = (p) => conqueredCount(p) >= 10;
+  const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
+  // Lo que pide cada nivel: aciertos, segundos, tablas que salen y proporción de preguntas con hueco.
+  function chaosCfg(L) {
+    const target = Math.min(10 + 2 * (L - 1), 30) + Math.max(0, Math.min(L - 15, 10));
+    const spa = Math.max(2.5, 8 - 0.4 * (L - 1));
+    const secs = Math.max(30, Math.round((target * spa) / 5) * 5);
+    const tables = L === 1 ? [2, 3, 4, 5] : L <= 4 ? range(2, 4 + L) : range(2, 9);
+    const gap = L < 6 ? 0 : Math.min(0.1 + 0.04 * (L - 6), 0.35);
+    return { target, secs, tables, gap, gapFirst: L >= 10 };
+  }
+  const chaosSecs = (cfg) => (isCalm() ? Math.round((cfg.secs * 1.5) / 5) * 5 : cfg.secs);
+  // Rangos: cambian cada 3 niveles superados y, tras «Leyenda del caos», siguen con II, III…
+  const rankIdx = (best) => Math.floor(best / 3) + 1;
+  function rankName(best) {
+    const i = rankIdx(best);
+    if (i <= 7) return t('rank_' + i);
+    const R = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+    const n = i - 6;
+    return t('rank_7') + ' ' + (n <= 10 ? R[n] : n);
+  }
+  function chaosArt(cls) {
+    return h('span', { class: 'chaos-art ' + (cls || '') }, A.img('cyclone', 'ca-swirl'), A.img('volcano', 'ca-isle'));
+  }
+  function chaosMapBtn(p) {
+    if (!chaosOpen(p)) {
+      return h('div', { class: 'chaos-btn locked' }, A.img('locked', 'cb-lock'),
+        h('span', { class: 'cb-txt' }, h('b', null, '? ? ?'), h('small', null, t('chaosLocked'))));
+    }
+    const cd = chaosData(p);
+    return h('button', { class: 'chaos-btn' + (cd.best ? '' : REC), onclick: () => { window.Sound.tap(); showChaosHome(); } },
+      chaosArt('cb-art'),
+      h('span', { class: 'cb-txt' }, h('b', null, t('chaosName')), h('small', null, t('chaosLevel', { n: cd.level }) + ' · ' + rankName(cd.best))),
+      h('span', { class: 'cb-go' }, '➜'));
+  }
+  function showChaosIntro() {
+    const p = profile();
+    chaosData(p).intro = true;
+    window.Store.save();
+    window.Sound.fanfare();
+    openOverlay([
+      h('div', { class: 'celebrate-title' }, t('chaosAppear')),
+      chaosArt('chaos-art-big'),
+      h('p', { class: 'chaos-intro-txt' }, t('chaosIntro')),
+      h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); showChaosHome(); } },
+        A.img('cyclone', 'bi'), h('span', null, t('chaosName'))),
+    ], 'chaos-modal');
+    window.Voice.say(t('chaosAppear') + ' ' + t('chaosIntro'));
+  }
+  function chaosLadder(cd) {
+    const L = cd.level;
+    const from = Math.max(1, L - 2);
+    const steps = range(from, from + 4).map((n) => h('div', { class: 'cl-step' + (n < L ? ' done' : n === L ? ' now' : ' next') },
+      n < L ? h('span', { class: 'cl-ok' }, '✔') : n > L ? A.img('locked', 'cl-lock') : null,
+      h('b', null, n)));
+    return h('div', { class: 'chaos-ladder' }, steps, h('div', { class: 'cl-step more' }, '…'));
+  }
+  function showChaosHome() {
+    const p = profile();
+    const cd = chaosData(p);
+    const cfg = chaosCfg(cd.level);
+    screen(h('div', { class: 'screen screen-chaos' },
+      topBar(showMap),
+      h('div', { class: 'chaos-hero' },
+        chaosArt('chaos-art-big'),
+        h('h2', { class: 'chaos-title' }, t('chaosName')),
+        h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))),
+      chaosLadder(cd),
+      h('div', { class: 'chaos-goal' },
+        h('div', { class: 'cg-level' }, t('chaosLevel', { n: cd.level })),
+        h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
+        h('div', { class: 'cg-lives', 'aria-label': t('lives') + ': 3' }, [1, 2, 3].map(() => A.img('red_heart', 'heart')))),
+      cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
+        h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
+        h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
+      h('button', { class: 'btn primary big-go' + REC, onclick: startChaos }, t('go'))));
+    window.Voice.say(t('chaosLevel', { n: cd.level }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
+  }
+
+  function chaosQuestion(cs, p) {
+    const cfg = cs.cfg;
+    const hard = hardPairs(p);
+    for (let tries = 0; tries < 40; tries++) {
+      let n, k;
+      if (hard.length && Math.random() < 0.25) [n, k] = hard[Math.floor(Math.random() * Math.min(hard.length, 12))];
+      else {
+        n = Math.random() < 0.05 ? (Math.random() < 0.5 ? 1 : 10) : cfg.tables[Math.floor(Math.random() * cfg.tables.length)];
+        k = Math.random() < 0.06 ? (Math.random() < 0.5 ? 1 : 10) : 2 + Math.floor(Math.random() * 8);
+      }
+      const id = Math.min(n, k) + 'x' + Math.max(n, k);
+      if (cs.recent.includes(id) && tries < 39) continue;
+      cs.recent.push(id);
+      if (cs.recent.length > 8) cs.recent.shift();
+      const swap = Math.random() < 0.5;
+      const a = swap ? k : n;
+      const b = swap ? n : k;
+      let gap = 0; // 0 = falta el resultado; 1 = falta el primer número; 2 = falta el segundo
+      if (Math.random() < cfg.gap) gap = cfg.gapFirst && Math.random() < 0.5 ? 1 : 2;
+      return { n, k, a, b, c: n * k, gap, ans: gap === 0 ? n * k : gap === 1 ? a : b };
+    }
+  }
+  function chaosChoices(q) {
+    if (!q.gap) return choiceOptions(q.n, q.k);
+    const opts = [q.ans];
+    shuffle([q.ans + 1, q.ans - 1, q.ans + 2, q.ans - 2]).forEach((v) => { if (opts.length < 3 && v >= 1 && v <= 10) opts.push(v); });
+    return shuffle(opts);
+  }
+  // Pista con estrategia para la tabla «más útil» de la operación (×9, ×5, ×2…).
+  function strategyHint(n, k) {
+    const s = [9, 5, 2, 4, 8, 6, 3, 7].find((x) => x === n || x === k);
+    if (!s) return null;
+    const o = s === n ? k : n;
+    if (o === 1 || o === 10) return null;
+    return t('hint' + s, { k: o, c: s * o, d: 2 * o, q: 4 * o, t: 10 * o, f: 5 * o });
+  }
+  function hintEl(text) {
+    return h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, text));
+  }
+
+  function startChaos() {
+    const p = profile();
+    const cd = chaosData(p);
+    const cfg = chaosCfg(cd.level);
+    chaos = {
+      L: cd.level, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, lost: 0, streak: 0, best: 0, fails: 0,
+      elapsed: 0, last: performance.now(), locked: false, done: false, input: '', recent: [], q: null, choiceMode: !!p.choices,
+    };
+    cd.plays = (cd.plays || 0) + 1;
+    p.lastPlayed = Date.now();
+    window.Store.save();
+
+    const heartsEl = h('div', { class: 'chaos-hearts', 'aria-label': t('lives') }, [1, 2, 3].map(() => A.img('red_heart', 'heart')));
+    const countEl = h('div', { class: 'chaos-count' });
+    const countBar = h('div', { class: 'chaos-cbar' }, h('div', { class: 'chaos-cbar-fill' }));
+    const streakEl = h('div', { class: 'chaos-streak' });
+    const timerEl = h('div', { class: 'timer countdown' });
+    const timerBar = h('div', { class: 'tbar' }, h('div', { class: 'tbar-fill' }));
+    const questionEl = h('div', { class: 'question' });
+    const answerEl = h('div', { class: 'answer', 'aria-live': 'polite' });
+    const solutionEl = h('div', { class: 'solution' });
+    const feedbackEl = h('div', { class: 'feedback' });
+    const choicesEl = h('div', { class: 'choices' });
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✔'];
+    const pad = chaos.choiceMode ? choicesEl : h('div', { class: 'keypad' }, keys.map((k) => h('button', {
+      class: 'key' + (k === '✔' ? ' ok' : k === '⌫' ? ' del' : ''),
+      'aria-label': k === '⌫' ? t('erase') : k === '✔' ? t('check') : k,
+      onclick: () => chaosPress(k),
+    }, k)));
+    chaos.ui = { heartsEl, countEl, countBar, streakEl, timerEl, timerBar, questionEl, answerEl, solutionEl, feedbackEl, choicesEl };
+
+    screen(h('div', { class: 'screen screen-game chaos-game' },
+      h('header', { class: 'game-top' },
+        h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { chaos.done = true; showChaosHome(); } }, '✖'),
+        heartsEl,
+        h('div', { class: 'timer-wrap' }, timerEl, timerBar),
+        h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
+      h('div', { class: 'chaos-progress' }, A.img('bullseye', 'tiny'), countBar, countEl, streakEl),
+      questionEl,
+      feedbackEl,
+      pad));
+
+    keyHandler = chaos.choiceMode ? null : (e) => {
+      if (/^[0-9]$/.test(e.key)) chaosPress(e.key);
+      else if (e.key === 'Backspace') chaosPress('⌫');
+      else if (e.key === 'Enter') chaosPress('✔');
+    };
+    const iv = setInterval(chaosTick, 100);
+    cleanupFns.push(() => clearInterval(iv));
+    chaosUpdateBar();
+    chaosShowQuestion();
+  }
+  function chaosTick() {
+    const cs = chaos;
+    if (!cs || cs.done) return;
+    const now = performance.now();
+    if (!cs.locked && !overlay.classList.contains('open')) cs.elapsed += now - cs.last;
+    cs.last = now;
+    const left = Math.max(0, cs.limit - cs.elapsed);
+    cs.ui.timerEl.textContent = '⏳ ' + Math.ceil(left / 1000);
+    cs.ui.timerBar.firstChild.style.width = (left / cs.limit) * 100 + '%';
+    cs.ui.timerEl.classList.toggle('hurry', left < 10000);
+    if (left <= 0) chaosEnd('time');
+  }
+  function chaosUpdateBar() {
+    const cs = chaos;
+    cs.ui.countEl.textContent = cs.ok + '/' + cs.cfg.target;
+    cs.ui.countBar.firstChild.style.width = Math.min(100, (100 * cs.ok) / cs.cfg.target) + '%';
+    cs.ui.streakEl.replaceChildren(...(cs.streak >= 3 ? [A.img('fire', 'tiny'), h('b', null, cs.streak)] : []));
+  }
+  function chaosShowQuestion() {
+    const cs = chaos;
+    const p = profile();
+    const q = cs.q = chaosQuestion(cs, p);
+    const ui = cs.ui;
+    cs.input = '';
+    ui.answerEl.textContent = '';
+    ui.answerEl.className = 'answer';
+    ui.solutionEl.textContent = '';
+    ui.solutionEl.className = 'solution';
+    ui.feedbackEl.replaceChildren();
+    const op = (s) => h('span', { class: 'operation' }, s);
+    const eq = () => h('span', { class: 'eq' }, '=');
+    if (q.gap === 0) ui.questionEl.replaceChildren(op(q.a + ' × ' + q.b), eq(), ui.answerEl, ui.solutionEl);
+    else if (q.gap === 2) ui.questionEl.replaceChildren(op(q.a + ' ×'), ui.answerEl, ui.solutionEl, eq(), op(q.c));
+    else ui.questionEl.replaceChildren(ui.answerEl, ui.solutionEl, op('× ' + q.b), eq(), op(q.c));
+    ui.questionEl.classList.toggle('gap-q', q.gap > 0);
+    if (cs.choiceMode) {
+      ui.choicesEl.replaceChildren(...chaosChoices(q).map((v) => h('button', { class: 'choice', 'data-v': v, onclick: (e) => {
+        if (cs.locked || cs.done) return;
+        cs.input = String(v); ui.answerEl.textContent = v;
+        chaosSubmit();
+        [...ui.choicesEl.children].forEach((b) => {
+          if (+b.dataset.v === q.ans) b.classList.add('good'); else if (b === e.currentTarget) b.classList.add('bad');
+        });
+      } }, v)));
+    }
+    if (q.gap === 0) window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b);
+    cs.locked = false;
+  }
+  function chaosPress(k) {
+    const cs = chaos;
+    if (!cs || cs.locked || cs.done) return;
+    if (k === '⌫') cs.input = cs.input.slice(0, -1);
+    else if (k === '✔') { if (cs.input !== '') chaosSubmit(); return; }
+    else if (cs.input.length < 3) cs.input = (cs.input === '0' ? '' : cs.input) + k;
+    window.Sound.tap();
+    cs.ui.answerEl.textContent = cs.input;
+  }
+  function chaosRecord(q, ok) {
+    const p = profile();
+    const s = p.stats;
+    s.answers++;
+    const key = q.n + 'x' + q.k;
+    if (ok) {
+      if (s.errors[key] > 0) { flags(p).fixed = true; s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
+      s.correct++;
+      s.streak = (s.streak || 0) + 1;
+      s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
+    } else {
+      s.streak = 0;
+      s.errors[key] = (s.errors[key] || 0) + 1;
+    }
+    return s.errors[key] || 0;
+  }
+  function chaosAfter(fn, minMs) {
+    const t0 = Date.now();
+    const tick = () => {
+      if (!chaos || chaos.done) return;
+      const busy = 'speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending);
+      if (busy && Date.now() - t0 < 9000) { const id = setTimeout(tick, 150); cleanupFns.push(() => clearTimeout(id)); return; }
+      const id = setTimeout(fn, busy ? 0 : 200);
+      cleanupFns.push(() => clearTimeout(id));
+    };
+    const id = setTimeout(tick, Math.max(0, minMs - 200));
+    cleanupFns.push(() => clearTimeout(id));
+  }
+  function chaosSubmit() {
+    const cs = chaos;
+    const q = cs.q;
+    const ui = cs.ui;
+    const ok = parseInt(cs.input, 10) === q.ans;
+    cs.locked = true;
+    const errs = chaosRecord(q, ok);
+    if (ok) {
+      cs.ok++;
+      cs.streak++;
+      cs.best = Math.max(cs.best, cs.streak);
+      window.Sound.correct();
+      ui.answerEl.classList.add('good');
+      chaosUpdateBar();
+      const id = setTimeout(() => { if (cs.done) return; if (cs.ok >= cs.cfg.target) chaosEnd('win'); else chaosShowQuestion(); }, 450);
+      cleanupFns.push(() => clearTimeout(id));
+    } else {
+      cs.lives--;
+      cs.lost++;
+      cs.fails++;
+      cs.streak = 0;
+      chaosUpdateBar();
+      window.Sound.wrong();
+      ui.answerEl.classList.add('bad');
+      ui.solutionEl.textContent = q.ans;
+      ui.solutionEl.classList.add('show');
+      const heart = ui.heartsEl.children[cs.lives];
+      if (heart) heart.classList.add('lost');
+      setTimeout(() => window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c), 300);
+      // Pista solo en algunos fallos: el primero de la partida y las operaciones que ya había fallado antes.
+      const hint = cs.lives > 0 && (cs.fails === 1 || errs >= 2) ? strategyHint(q.n, q.k) : null;
+      if (hint) ui.feedbackEl.replaceChildren(hintEl(hint));
+      if (cs.lives <= 0) chaosAfter(() => chaosEnd('lives'), 1800);
+      else chaosAfter(chaosShowQuestion, hint ? 3800 : 2000);
+    }
+    window.Store.save();
+  }
+  function chaosEnd(why) {
+    const cs = chaos;
+    if (!cs || cs.done) return;
+    cs.done = true;
+    const p = profile();
+    const cd = chaosData(p);
+    trackRound(p, null, why === 'win');
+    const res = { why, L: cs.L, ok: cs.ok, target: cs.cfg.target, timeMs: Math.round(cs.elapsed), streak: cs.best, lives: Math.max(0, cs.lives) };
+    if (cs.best > (cd.bestStreak || 0)) {
+      if (cd.bestStreak) res.newStreak = { prev: cd.bestStreak };
+      cd.bestStreak = cs.best;
+    }
+    if (why === 'win') {
+      const prevRank = rankIdx(cd.best);
+      cd.best = Math.max(cd.best, cs.L);
+      cd.level = cs.L + 1;
+      if (rankIdx(cd.best) > prevRank) res.newRank = true;
+      if (!cs.lost) flags(p).chaosLives = true;
+      if (lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; res.chest = true; }
+    }
+    window.Store.save();
+    res.medals = checkMedals();
+    showChaosResult(res);
+  }
+  function showChaosResult(res) {
+    const win = res.why === 'win';
+    const cd = chaosData(profile());
+    const body = [
+      win ? h('div', { class: 'chaos-win' }, t('chaosWin', { n: res.L }))
+        : h('div', { class: 'timeup' }, res.why === 'time' ? '⏳ ' + t('timeUp') : t('chaosNoLives')),
+      h('div', { class: 'result-line' },
+        h('span', { class: 'chip good' }, '✔ ' + res.ok + '/' + res.target),
+        h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), res.streak),
+        h('span', { class: 'chip' }, [1, 2, 3].map((i) => A.img(i <= res.lives ? 'red_heart' : 'broken_heart', 'chip-icon')))),
+      res.newStreak ? h('div', { class: 'record-banner' },
+        h('span', { class: 'record-title' }, A.img('fire', 'record-icon'), t('newBestStreak')),
+        h('span', { class: 'record-sub' }, h('s', null, res.newStreak.prev), ' → ', h('b', null, res.streak))) : null,
+      res.newRank ? h('div', { class: 'record-banner rank-banner' },
+        h('span', { class: 'record-title' }, A.img('anchor', 'record-icon'), t('newRank')),
+        h('span', { class: 'record-sub' }, h('b', null, rankName(cd.best)))) : null,
+      res.chest ? h('button', { class: 'chest-btn big' + REC, 'aria-label': t('chestTitle'), onclick: () => showChest(() => {
+          closeOverlay();
+          if (!profile().chests) document.querySelectorAll('.screen-result .chest-btn').forEach((b) => b.remove());
+        }) },
+        A.chest('chest-mini'), h('span', { class: 'lbl' }, t('chestTitle'))) : null,
+      win ? mascot('parrot', res.newRank ? t('newRank') : t('parrotGreat'), { pose: 'party' }) : mascot('turtle', t('turtleCalm')),
+    ];
+    screen(h('div', { class: 'screen screen-result chaos-result' },
+      h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, t('chaosName')), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
+      body,
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn primary' + REC, onclick: startChaos },
+          win ? A.img('cyclone', 'bi') : A.img('counterclockwise_arrows_button', 'bi'),
+          h('span', { class: 'lbl' }, win ? t('chaosLevel', { n: cd.level }) : t('retry'))),
+        h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi')))));
+    if (win) { window.Sound.win(); confetti(); }
+    showMedalToasts(res.medals);
   }
 
   /* ---------- cambiar personaje ---------- */

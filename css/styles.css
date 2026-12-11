@@ -1240,3 +1240,81 @@ body.calm .record-banner, body.calm .record-icon { animation: none; }
   .screen-map > .topbar, .screen-map > .map-progress { order: -2; }
   .screen-map > .map-parrot { order: -1; }
 }
+
+/* v32 Isla del caos */
+:root { --chaos: #6b3fd6; --chaos-dk: #4a2a9e; --chaos-lt: #efe8ff; }
+.chaos-art { position: relative; display: inline-block; width: 64px; height: 64px; flex: none; }
+.chaos-art .ca-swirl { position: absolute; left: 4%; top: -6%; width: 92%; height: 92%; opacity: .9; animation: chaos-spin 9s linear infinite; }
+.chaos-art .ca-isle { position: absolute; left: 10%; bottom: 0; width: 80%; height: 80%; }
+.chaos-art .ca-swirl img, .chaos-art .ca-isle img { width: 100%; height: 100%; }
+@keyframes chaos-spin { to { transform: rotate(-360deg); } }
+body.calm .chaos-art .ca-swirl { animation: none; }
+.chaos-art.chaos-art-big { width: 170px; height: 170px; }
+.chaos-art.head-obj { width: 56px; height: 56px; }
+.chaos-art.cb-art { width: 62px; height: 62px; }
+/* botón en el mapa */
+.chaos-btn { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 560px; margin: 4px auto 0; padding: 10px 18px 10px 12px;
+  border: 0; border-radius: 24px; font: inherit; color: #fff; text-align: left; cursor: pointer;
+  background: linear-gradient(135deg, #7c4dff, var(--chaos) 55%, #3b1f86); box-shadow: 0 6px 0 var(--chaos-dk), 0 10px 24px rgba(74, 42, 158, .35); }
+.chaos-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--chaos-dk); }
+.chaos-btn .cb-txt { display: flex; flex-direction: column; flex: 1; line-height: 1.15; }
+.chaos-btn .cb-txt b { font-size: 24px; font-weight: 900; }
+.chaos-btn .cb-txt small { font-size: 16px; font-weight: 800; opacity: .85; }
+.chaos-btn .cb-go { font-size: 28px; font-weight: 900; }
+.chaos-btn.locked { cursor: default; color: #7d8a93; background: repeating-linear-gradient(45deg, #e9eef1 0 12px, #e2e8ec 12px 24px);
+  box-shadow: inset 0 0 0 3px #d5dde2; }
+.chaos-btn.locked .cb-lock { width: 44px; height: 44px; opacity: .7; }
+.chaos-btn.locked b { letter-spacing: 4px; }
+/* pantalla de la isla */
+.screen-chaos { background: radial-gradient(ellipse at 50% 20%, #f3edff, transparent 70%); }
+.chaos-hero { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.chaos-title { margin: 0; font-size: 34px; font-weight: 900; color: var(--chaos-dk); }
+.chaos-rank { display: inline-flex; align-items: center; gap: 6px; padding: 4px 14px; border-radius: 30px; background: var(--chaos-lt);
+  color: var(--chaos-dk); font-weight: 900; font-size: 18px; }
+.chaos-ladder { display: flex; align-items: flex-end; gap: 6px; }
+.cl-step { position: relative; width: 50px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  border-radius: 12px 12px 4px 4px; background: #e6e0f5; color: #8a7fb0; font-weight: 900; font-size: 18px; padding: 4px 0; }
+.cl-step:nth-child(1) { height: 40px; } .cl-step:nth-child(2) { height: 52px; } .cl-step:nth-child(3) { height: 64px; }
+.cl-step:nth-child(4) { height: 76px; } .cl-step:nth-child(5) { height: 88px; } .cl-step.more { height: 100px; background: none; font-size: 28px; color: #b6abd6; }
+.cl-step.done { background: #cdbcf7; color: var(--chaos-dk); }
+.cl-step.now { background: var(--chaos); color: #fff; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--chaos), 0 6px 16px rgba(74, 42, 158, .4); }
+.cl-step .cl-ok { font-size: 16px; }
+.cl-step .cl-lock { width: 20px; height: 20px; opacity: .55; }
+.chaos-goal { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border-radius: 22px; padding: 12px 26px;
+  box-shadow: var(--shadow); }
+.cg-level { font-size: 28px; font-weight: 900; color: var(--chaos-dk); }
+.cg-txt { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 900; }
+.cg-lives { display: flex; gap: 4px; }
+.cg-lives .heart { width: 34px; height: 34px; }
+.chaos-recs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chaos-recs .chip { font-size: 18px; padding: 6px 14px; }
+.chaos-recs .chip-icon { width: 24px; height: 24px; }
+.chaos-intro-txt { max-width: 440px; margin: 6px auto 14px; font-size: 19px; font-weight: 800; line-height: 1.35; color: var(--ink-soft); }
+.modal.chaos-modal { background: linear-gradient(#fff, #f3edff); }
+/* partida */
+.chaos-game { background: linear-gradient(#f6f2ff, #ece4ff); }
+.chaos-hearts { display: flex; gap: 4px; }
+.chaos-hearts .heart { width: 34px; height: 34px; transition: transform .3s, opacity .3s, filter .3s; }
+.chaos-hearts .heart.lost { filter: grayscale(1); opacity: .3; transform: scale(.75); animation: heart-lost .5s; }
+@keyframes heart-lost { 0% { transform: scale(1.4); filter: none; opacity: 1; } 100% { transform: scale(.75); } }
+.chaos-progress { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; font-weight: 900; font-size: 22px; }
+.chaos-cbar { flex: 1; height: 16px; border-radius: 10px; background: #ddd2f7; overflow: hidden; }
+.chaos-cbar-fill { height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, #9b7bff, var(--chaos)); transition: width .3s; }
+.chaos-count { min-width: 60px; text-align: right; color: var(--chaos-dk); }
+.chaos-streak { display: inline-flex; align-items: center; gap: 2px; min-width: 52px; color: #e8590c; }
+.question.gap-q .answer { min-width: 1.6em; }
+/* resultado */
+.chaos-result { background: radial-gradient(ellipse at 50% 15%, #f3edff, transparent 70%); }
+.chaos-win { font-size: 32px; font-weight: 900; color: var(--chaos-dk); }
+.rank-banner { background: linear-gradient(135deg, #efe6ff, #dccdfd) !important; color: var(--chaos-dk); }
+@media (max-width: 520px) {
+  .chaos-art.chaos-art-big { width: 130px; height: 130px; }
+  .chaos-title { font-size: 28px; }
+  .cl-step { width: 42px; }
+  .cg-txt { font-size: 18px; }
+  .chaos-btn .cb-txt b { font-size: 21px; }
+  .chaos-btn .cb-txt small { font-size: 14px; }
+  .chaos-hearts .heart { width: 26px; height: 26px; }
+}
+.chaos-result .result-head { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+.chaos-result .result-head .head-name { flex-basis: 100%; text-align: center; font-size: .7em; }
