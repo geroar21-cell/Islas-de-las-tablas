@@ -463,13 +463,14 @@
     const p = profile();
     const s = p.stats;
     s.answers++;
+    const key = round.n + 'x' + k;
     if (ok) {
+      if (!round.review && s.errors[key] > 0) flags(p).fixed = true;
       s.correct++;
       s.streak = (s.streak || 0) + 1;
       s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
     } else {
       s.streak = 0;
-      const key = round.n + 'x' + k;
       s.errors[key] = (s.errors[key] || 0) + 1;
     }
   }
@@ -528,6 +529,7 @@
     let stars = 0;
     let newlyConquered = false;
     let improved = false;
+    trackRound(p, r, perfect);
 
     if (r.review) {
       if (perfect) { p.reviewed = true; p.reviewCount = (p.reviewCount || 0) + 1; }
@@ -537,9 +539,17 @@
     }
 
     let newCard = null;
+    const lvRec = p.progress[r.n].levels[r.level];
+    lvRec.attempts = (lvRec.attempts || 0) + 1;
+    if (!perfect) lvRec.fails = (lvRec.fails || 0) + 1;
     if (perfect) {
       const hadCard = p.progress[r.n].levels[r.level].passed;
-      const hadGold = isGold(p, r.n);
+      const f = flags(p);
+      if (!hadCard && lvRec.attempts === 1) f.firstTry = true;
+      if ((lvRec.fails || 0) >= 1) f.retry = true;
+      if ((lvRec.fails || 0) >= 3) f.persist = true;
+      if (timeMs < 20000) f.lightning = true;
+      if (r.level === 3 && timeMs <= window.Store.finalTime(p) * 500) f.spare = true;
       const [t3, t2] = window.STAR_TIMES[r.level];
       const sec = timeMs / 1000;
       stars = sec <= t3 ? 3 : sec <= t2 ? 2 : 1;
@@ -555,7 +565,6 @@
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
       if (!hadCard) newCard = { n: r.n, l: r.level };
-      else if (r.level === 3 && !hadGold && isGold(p, r.n)) newCard = { n: r.n, l: 3, gold: true };
     }
     window.Store.save();
     const medals = checkMedals();
@@ -586,7 +595,7 @@
       h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
       res.newCard && !newlyConquered ? h('div', { class: 'new-card' },
         cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in'),
-        h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), res.newCard.gold ? t('goldCard') : t('newCard'))) : null,
+        h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), t(METAL_TXT[res.newCard.l]))) : null,
       mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat')),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
@@ -618,7 +627,7 @@
     openOverlay([
       h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('conquered')),
       cardEl(n, 3, profile(), 'big flip-in'),
-      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), isGold(profile(), n) ? t('goldCard') : t('newCard')),
+      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t('cardG')),
       h('button', { class: 'btn primary big-map' + REC, 'aria-label': t('map'), onclick: () => { closeOverlay(); showMap(); showMedalToasts(medals); } },
         window.ART.icon('map', 'bi'), h('span', null, t('map'))),
     ], 'celebrate');
@@ -662,13 +671,14 @@
   }
 
   /* ---------- cromos ----------
-     30 cromos: uno por nivel superado de cada isla (1 objeto, 2 loro con el objeto, 3 la isla).
-     El cromo de la isla se vuelve dorado con 3 estrellas en el Reto final.
+     30 cromos: en cada isla, uno de bronce (Mira y cuenta: el objeto), uno de plata
+     (Paso a paso: el loro con el objeto) y uno de oro (Reto final: la isla).
      Se calculan a partir del progreso, así que valen también para partidas antiguas. */
+  const METALS = { 1: 'bronze', 2: 'silver', 3: 'gold' };
+  const METAL_TXT = { 1: 'cardB', 2: 'cardS', 3: 'cardG' };
   const hasCard = (p, n, l) => !!p.progress[n].levels[l].passed;
-  const isGold = (p, n) => p.progress[n].levels[3].stars === 3;
-  const cardCount = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => hasCard(p, n, l)).length, 0);
-  const goldCount = (p) => range(1, 10).filter((n) => isGold(p, n)).length;
+  const metalCount = (p, l) => range(1, 10).filter((n) => hasCard(p, n, l)).length;
+  const cardCount = (p) => metalCount(p, 1) + metalCount(p, 2) + metalCount(p, 3);
 
   function cardArt(n, l) {
     if (l === 1) return A.theme(n, 'cc-obj');
@@ -680,17 +690,16 @@
   }
   function cardEl(n, l, p, cls, onclick) {
     const got = hasCard(p, n, l);
-    const gold = got && l === 3 && isGold(p, n);
     const no = String((n - 1) * 3 + l).padStart(2, '0');
-    const kind = got ? (gold ? ' gold' : '') : ' locked';
+    const metal = ' ' + METALS[l];
     if (!got) {
-      return h('div', { class: 'cc' + kind + (cls ? ' ' + cls : ''), style: icStyle(n) },
+      return h('div', { class: 'cc locked' + metal + (cls ? ' ' + cls : ''), style: icStyle(n) },
         h('div', { class: 'cc-back' }, h('span', { class: 'cc-q' }, '?'), h('span', { class: 'cc-back-num' }, '×' + n)));
     }
-    return h(onclick ? 'button' : 'div', { class: 'cc' + kind + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
+    return h(onclick ? 'button' : 'div', { class: 'cc' + metal + (cls ? ' ' + cls : ''), style: icStyle(n), onclick },
       h('div', { class: 'cc-top' },
         h('span', { class: 'cc-num' }, '×' + n),
-        h('span', { class: 'cc-lvl' }, l === 3 ? (gold ? A.img('star', 'cc-star') : A.icon('flag')) : l === 2 ? A.icon('steps') : A.theme(n))),
+        h('span', { class: 'cc-lvl' }, l === 3 ? A.icon('flag') : l === 2 ? A.icon('steps') : A.theme(n))),
       h('div', { class: 'cc-art' }, cardArt(n, l)),
       h('div', { class: 'cc-foot' },
         h('div', { class: 'cc-name' }, cardName(n, l)),
@@ -704,9 +713,8 @@
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => showCard(n, l))))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
-      h('div', { class: 'album-count' },
-        h('span', { class: 'chip' }, A.img('flower_playing_cards', 'chip-icon'), cardCount(p) + '/30'),
-        h('span', { class: 'chip gold-chip' }, A.img('star', 'chip-icon'), goldCount(p) + '/10')),
+      h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
+        h('span', { class: 'chip metal-chip ' + METALS[l] }, h('span', { class: 'metal-dot' }), metalCount(p, l) + '/10'))),
       h('div', { class: 'album2' }, rows),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
@@ -719,64 +727,130 @@
     ], 'card-view');
   }
 
-  /* ---------- logros (bronce, plata, oro) ---------- */
+  /* ---------- medallas: muchos logros distintos, siempre hay algo nuevo ---------- */
+  function flags(p) { if (!p.flags) p.flags = {}; return p.flags; }
+  function trackRound(p, r, perfect) {
+    const f = flags(p);
+    const now = new Date();
+    p.rounds = (p.rounds || 0) + 1;
+    const day = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    p.days = p.days || [];
+    if (!p.days.includes(day)) p.days.push(day);
+    if (p.days.length > 60) p.days = p.days.slice(-60);
+    if (now.getHours() < 9) f.early = true;
+    if (now.getHours() >= 20) f.night = true;
+    p.langs = p.langs || [];
+    if (!p.langs.includes(window.LANG)) p.langs.push(window.LANG);
+    if (isCalm()) f.calm = true;
+  }
+  const conqueredCount = (p) => range(1, 10).filter((n) => p.progress[n].conquered).length;
+  const conq = (p, list) => list.every((n) => p.progress[n].conquered);
   const totalStars = (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].reduce((b, l) => b + (p.progress[n].levels[l].stars || 0), 0), 0);
-  const ACH = [
-    { id: 'islands', icon: 'desert_island', tiers: [2, 5, 10], val: (p) => conqueredCount(p) },
-    { id: 'streak', icon: 'fire', tiers: [10, 20, 30], val: (p) => p.stats.bestStreak || 0 },
-    { id: 'stars', icon: 'glowing_star', tiers: [10, 45, 90], val: totalStars },
-    { id: 'perfect', icon: 'hundred_points', tiers: [3, 10, 30], val: (p) => p.perfectRounds || 0 },
-    { id: 'fast', icon: 'rocket', tiers: [3, 10, 30], val: (p) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => p.progress[n].levels[l].stars === 3).length, 0) },
-    { id: 'review', icon: 'turtle', tiers: [2, 5, 15], val: (p) => p.reviewCount || (p.reviewed ? 1 : 0) },
-    { id: 'explorer', icon: 'world_map', tiers: [3, 6, 10], val: (p) => range(1, 10).filter((n) => p.progress[n].visited).length },
-    { id: 'cards', icon: 'flower_playing_cards', tiers: [5, 15, 30], val: cardCount },
-    { id: 'gold', icon: 'crown', tiers: [2, 5, 10], val: goldCount },
+  const anyLevel = (p, fn) => range(1, 10).some((n) => [1, 2, 3].some((l) => fn(p.progress[n].levels[l])));
+  const F = (k) => (p) => !!(p.flags && p.flags[k]);
+  const reviews = (p) => p.reviewCount || (p.reviewed ? 1 : 0);
+  const MEDALS = [
+    // islas
+    { id: 'step', cat: 'islands', icon: 'footprints', test: (p) => anyLevel(p, (lv) => lv.passed) },
+    { id: 'island1', cat: 'islands', icon: 'desert_island', test: (p) => conqueredCount(p) >= 1 },
+    { id: 'island5', cat: 'islands', icon: 'sailboat', test: (p) => conqueredCount(p) >= 5 },
+    { id: 'island10', cat: 'islands', icon: 'crown', test: (p) => conqueredCount(p) >= 10 },
+    { id: 'explorer', cat: 'islands', icon: 'world_map', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
+    { id: 'low', cat: 'islands', icon: 'input_numbers', test: (p) => conq(p, [1, 2, 3, 4, 5]) },
+    { id: 'high', cat: 'islands', icon: 'volcano', test: (p) => conq(p, [6, 7, 8, 9, 10]) },
+    { id: 'easy', cat: 'islands', icon: 'clapping_hands', test: (p) => conq(p, [1, 2, 5, 10]) },
+    { id: 'hard', cat: 'islands', icon: 'flexed_biceps', test: (p) => conq(p, [6, 7, 8]) },
+    // habilidad
+    { id: 'firsttry', cat: 'skill', icon: 'bullseye', test: F('firstTry') },
+    { id: 'stars3', cat: 'skill', icon: 'star', test: (p) => anyLevel(p, (lv) => lv.stars === 3) },
+    { id: 'stars45', cat: 'skill', icon: 'sparkles', test: (p) => totalStars(p) >= 45 },
+    { id: 'stars90', cat: 'skill', icon: 'milky_way', test: (p) => totalStars(p) >= 90 },
+    { id: 'lightning', cat: 'skill', icon: 'high_voltage', test: F('lightning') },
+    { id: 'spare', cat: 'skill', icon: 'hourglass_done', test: F('spare') },
+    { id: 'goldisland', cat: 'skill', icon: 'trophy', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
+    // constancia
+    { id: 'streak10', cat: 'steady', icon: 'fire', test: (p) => (p.stats.bestStreak || 0) >= 10 },
+    { id: 'streak30', cat: 'steady', icon: 'comet', test: (p) => (p.stats.bestStreak || 0) >= 30 },
+    { id: 'streak50', cat: 'steady', icon: 'dragon', test: (p) => (p.stats.bestStreak || 0) >= 50 },
+    { id: 'correct100', cat: 'steady', icon: 'hundred_points', test: (p) => p.stats.correct >= 100 },
+    { id: 'correct500', cat: 'steady', icon: 'rocket', test: (p) => p.stats.correct >= 500 },
+    { id: 'correct1000', cat: 'steady', icon: 'gem_stone', test: (p) => p.stats.correct >= 1000 },
+    { id: 'rounds10', cat: 'steady', icon: 'running_shoe', test: (p) => (p.rounds || 0) >= 10 },
+    { id: 'rounds50', cat: 'steady', icon: 'brain', test: (p) => (p.rounds || 0) >= 50 },
+    { id: 'days3', cat: 'steady', icon: 'spiral_calendar', test: (p) => (p.days || []).length >= 3 },
+    { id: 'days7', cat: 'steady', icon: 'tear-off_calendar', test: (p) => (p.days || []).length >= 7 },
+    // esfuerzo
+    { id: 'retry', cat: 'effort', icon: 'seedling', test: F('retry') },
+    { id: 'persist', cat: 'effort', icon: 'snail', test: F('persist') },
+    { id: 'review1', cat: 'effort', icon: 'turtle', test: (p) => reviews(p) >= 1 },
+    { id: 'review5', cat: 'effort', icon: 'owl', test: (p) => reviews(p) >= 5 },
+    { id: 'fixed', cat: 'effort', icon: 'light_bulb', test: F('fixed') },
+    // colección
+    { id: 'cards1', cat: 'collection', icon: 'flower_playing_cards', test: (p) => cardCount(p) >= 1 },
+    { id: 'cards10', cat: 'collection', icon: 'puzzle_piece', test: (p) => cardCount(p) >= 10 },
+    { id: 'cards30', cat: 'collection', icon: 'books', test: (p) => cardCount(p) >= 30 },
+    { id: 'gold5', cat: 'collection', icon: 'money_bag', test: (p) => metalCount(p, 3) >= 5 },
+    // secretos (se ven como «?» hasta conseguirlos)
+    { id: 'early', cat: 'secret', icon: 'sunrise', test: F('early') },
+    { id: 'night', cat: 'secret', icon: 'crescent_moon', test: F('night') },
+    { id: 'newlook', cat: 'secret', icon: 'artist_palette', test: F('newLook') },
+    { id: 'polyglot', cat: 'secret', icon: 'globe_showing_europe-africa', test: (p) => (p.langs || []).length >= 2 },
+    { id: 'calm', cat: 'secret', icon: 'butterfly', test: F('calm') },
   ];
-  window.MEDALS = ACH;
-  function conqueredCount(p) { return range(1, 10).filter((n) => p.progress[n].conquered).length; }
-  const tierOf = (a, v) => a.tiers.filter((x) => v >= x).length;
+  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'secret'];
+  window.MEDALS = MEDALS;
   function checkMedals() {
     const p = profile();
-    const first = !p.ach;
-    if (first) p.ach = {};
+    const first = !p.got;
+    if (first) p.got = {};
     const fresh = [];
-    ACH.forEach((a) => {
-      const tier = tierOf(a, a.val(p));
-      if (tier > (p.ach[a.id] || 0)) {
-        if (!first) fresh.push({ a, tier });
-        p.ach[a.id] = tier;
-      }
+    MEDALS.forEach((m) => {
+      if (!p.got[m.id] && m.test(p)) { p.got[m.id] = Date.now(); if (!first) fresh.push(m); }
     });
     window.Store.save();
-    return fresh; // la primera vez (jugadores de versiones anteriores) no se lanzan avisos atrasados
+    return fresh.slice(0, 3); // como mucho 3 avisos seguidos; el resto se ve en Medallas
   }
   function showMedalToasts(list) {
     (list || []).forEach((m, i) => setTimeout(() => {
-      toast(h('span', { class: 'medal-ring tier' + m.tier }, A.img(m.a.icon)), t('newMedal'), t('a_' + m.a.id) + ' · ' + t('tier' + m.tier));
+      toast(h('span', { class: 'medal-ring on' }, A.img(m.icon)), t('newMedal'), t('m_' + m.id));
       window.Sound.win();
     }, 600 + i * 1800));
   }
   function showMedals() {
     const p = profile();
     checkMedals();
+    const gotN = MEDALS.filter((m) => p.got[m.id]).length;
     openOverlay([
-      h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals')),
-      h('div', { class: 'medal-grid' }, ACH.map((a) => {
-        const v = a.val(p);
-        const tier = tierOf(a, v);
-        const next = a.tiers[Math.min(tier, 2)];
-        const prev = tier === 0 ? 0 : a.tiers[tier - 1];
-        const pct = tier === 3 ? 100 : Math.round(100 * (v - prev) / (next - prev));
-        return h('div', { class: 'medal tier' + tier + (tier ? ' got' : '') },
-          h('div', { class: 'medal-ring tier' + tier }, A.img(a.icon)),
-          h('div', { class: 'medal-name' }, t('a_' + a.id)),
-          h('div', { class: 'medal-pips' }, [1, 2, 3].map((i) => h('span', { class: 'mpip t' + i + (i <= tier ? ' on' : '') }))),
-          h('div', { class: 'medal-desc' }, tier === 3 ? t('maxed') : t('ad_' + a.id, { x: next })),
-          h('div', { class: 'mbar' }, h('span', { style: { width: Math.max(0, Math.min(100, pct)) + '%' } })),
-          h('div', { class: 'mcount' }, tier === 3 ? '✔' : Math.min(v, next) + '/' + next));
-      })),
+      h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals'),
+        h('span', { class: 'chip medal-total' }, gotN + '/' + MEDALS.length)),
+      h('div', { class: 'medal-scroll' }, CATS.map((c) => h('section', { class: 'medal-cat' },
+        h('h3', { class: 'medal-cat-title' }, t('cat_' + c)),
+        h('div', { class: 'medal-grid' }, MEDALS.filter((m) => m.cat === c).map((m) => {
+          const got = !!p.got[m.id];
+          const hidden = !got && m.cat === 'secret';
+          return h('div', { class: 'medal' + (got ? ' got' : '') + (hidden ? ' secret' : '') },
+            h('div', { class: 'medal-ring' + (got ? ' on' : '') }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)),
+            h('div', { class: 'medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
+            hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)));
+        }))))),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
     ], 'wide');
+  }
+
+  /* ---------- cambiar personaje ---------- */
+  function showAvatarPicker() {
+    const p = profile();
+    openOverlay([
+      h('div', { class: 'modal-title' }, A.img('artist_palette', 'title-icon'), t('changeAvatar')),
+      h('div', { class: 'avatar-grid' }, window.AVATARS.map((a) => h('button', {
+        class: 'avatar-opt' + (a === p.avatar ? ' sel' : ''), onclick: () => {
+          window.Sound.tap();
+          if (a !== p.avatar) { p.avatar = a; flags(p).newLook = true; window.Store.save(); }
+          closeOverlay(); showMap(); showSettings(); showMedalToasts(checkMedals());
+        },
+      }, A.avatar(a)))),
+      h('button', { class: 'btn ghost', 'aria-label': t('back'), onclick: showSettings }, A.img('left_arrow', 'bi')),
+    ]);
   }
 
   /* ---------- ajustes ---------- */
@@ -823,8 +897,10 @@
       list,
       voiceRow,
       noVoice,
+      h('button', { class: 'btn avatar-change', onclick: showAvatarPicker },
+        h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), A.img('artist_palette', 'bi'), h('span', null, t('changeAvatar'))),
       h('div', { class: 'row' },
-        h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), h('span', null, t('changePlayer'))),
+        h('button', { class: 'btn ghost', onclick: showProfiles }, A.img('busts_in_silhouette', 'bi'), h('span', null, t('changePlayer'))),
         h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),
     ]);
   }
