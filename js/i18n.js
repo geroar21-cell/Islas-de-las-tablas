@@ -3,7 +3,7 @@
    Se usan pocas palabras: el juego se apoya en iconos. */
 window.I18N = {
   es: {
-    gameName: 'Viaje X las islas',
+    gameName: 'Viaje por las tablas',
     who: '¿Quién juega?',
     newPlayer: 'Nuevo',
     yourName: 'Tu nombre',
@@ -140,7 +140,7 @@ window.I18N = {
 
 /* ---------- English ---------- */
 window.I18N.en = {
-  gameName: 'Journey X the Islands', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
+  gameName: 'Times Tables Journey', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
   chooseAvatar: 'Choose your avatar', ok: 'OK', cancel: 'Cancel', back: 'Back',
   tableOf: '{n} times table', level1: "Bronze", diff1: "easy", level2: "Silver", diff2: "medium", level3: "Gold", diff3: "hard",
   watchTime: 'Watch the time!', go: "Let's go!", finalInfo: 'The whole table, mixed up.',
@@ -218,7 +218,7 @@ window.I18N.en = {
 
 /* ---------- Català · Valencià ---------- */
 window.I18N.ca = {
-  gameName: 'Viatge X les illes', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
+  gameName: 'Viatge per les taules', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
   chooseAvatar: 'Tria el teu avatar', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
   tableOf: 'Taula del {n}', level1: "Bronze", diff1: "fàcil", level2: "Plata", diff2: "mitjà", level3: "Or", diff3: "difícil",
   watchTime: 'Compte amb el temps!', go: 'Som-hi!', finalInfo: 'Tota la taula, desordenada.',
@@ -296,7 +296,7 @@ window.I18N.ca = {
 
 /* ---------- Galego ---------- */
 window.I18N.gl = {
-  gameName: 'Viaxe X as illas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
+  gameName: 'Viaxe polas táboas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolle o teu avatar', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
   tableOf: 'Táboa do {n}', level1: "Bronce", diff1: "fácil", level2: "Prata", diff2: "medio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Ollo ao tempo!', go: 'Imos!', finalInfo: 'Toda a táboa, desordenada.',
@@ -374,7 +374,7 @@ window.I18N.gl = {
 
 /* ---------- Euskara ---------- */
 window.I18N.eu = {
-  gameName: 'Bidaia X uharteetan', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
+  gameName: 'Biderketa-taulen bidaia', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
   chooseAvatar: 'Aukeratu zure avatarra', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
   tableOf: '×{n} taula', level1: "Brontzea", diff1: "erraza", level2: "Zilarra", diff2: "ertaina", level3: "Urrea", diff3: "zaila",
   watchTime: 'Kontuz denborarekin!', go: 'Goazen!', finalInfo: 'Taula osoa, nahastuta.',
@@ -452,7 +452,7 @@ window.I18N.eu = {
 
 /* ---------- Français ---------- */
 window.I18N.fr = {
-  gameName: 'Voyage X les îles', who: 'Qui joue ?', newPlayer: 'Nouveau', yourName: 'Ton prénom',
+  gameName: 'Voyage dans les tables', who: 'Qui joue ?', newPlayer: 'Nouveau', yourName: 'Ton prénom',
   chooseAvatar: 'Choisis ton avatar', ok: 'OK', cancel: 'Annuler', back: 'Retour',
   tableOf: 'Table de {n}', level1: "Bronze", diff1: "facile", level2: "Argent", diff2: "moyen", level3: "Or", diff3: "difficile",
   watchTime: 'Attention au temps !', go: "C'est parti !", finalInfo: 'Toute la table, dans le désordre.',
@@ -531,7 +531,7 @@ window.I18N.fr = {
 
 /* ---------- Italiano ---------- */
 window.I18N.it = {
-  gameName: 'Viaggio X le isole', who: 'Chi gioca?', newPlayer: 'Nuovo', yourName: 'Il tuo nome',
+  gameName: 'Viaggio tra le tabelline', who: 'Chi gioca?', newPlayer: 'Nuovo', yourName: 'Il tuo nome',
   chooseAvatar: 'Scegli il tuo avatar', ok: 'OK', cancel: 'Annulla', back: 'Indietro',
   tableOf: 'Tabellina del {n}', level1: "Bronzo", diff1: "facile", level2: "Argento", diff2: "medio", level3: "Oro", diff3: "difficile",
   watchTime: 'Occhio al tempo!', go: 'Via!', finalInfo: 'Tutta la tabellina, in disordine.',
@@ -609,7 +609,7 @@ window.I18N.it = {
 
 /* ---------- Português ---------- */
 window.I18N.pt = {
-  gameName: 'Viagem X as ilhas', who: 'Quem joga?', newPlayer: 'Novo', yourName: 'O teu nome',
+  gameName: 'Viagem pela tabuada', who: 'Quem joga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolhe o teu avatar', ok: 'OK', cancel: 'Cancelar', back: 'Voltar',
   tableOf: 'Tabuada do {n}', level1: "Bronze", diff1: "fácil", level2: "Prata", diff2: "médio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Atenção ao tempo!', go: 'Vamos!', finalInfo: 'Toda a tabuada, baralhada.',
