@@ -133,11 +133,13 @@
     const size = k <= 2 ? 'l' : k <= 5 ? 'm' : 's';
     const wrap = h('div', { class: 'visual size-' + size + (opts && opts.mini ? ' mini' : ''), 'aria-hidden': 'true' });
     const animate = !(opts && opts.static) && !isCalm();
+    // Cuantos más grupos, más deprisa aparecen (k=1: 380 ms … k=10: 110 ms).
+    const step = Math.round(Math.max(110, 380 - (k - 1) * 30));
     for (let g = 0; g < k; g++) {
       const group = h('div', { class: 'group' + (animate ? ' hidden' : '') }, window.ART.obj(n));
       wrap.appendChild(group);
       if (animate) {
-        const id = setTimeout(() => { group.classList.remove('hidden'); window.Sound.pop(); }, 150 + g * 380);
+        const id = setTimeout(() => { group.classList.remove('hidden'); window.Sound.pop(); }, 120 + g * step);
         cleanupFns.push(() => clearTimeout(id));
       }
     }
@@ -149,7 +151,9 @@
     const v = document.querySelector('.visual-slot .visual');
     if (!v) return;
     v.style.zoom = '';
-    const over = document.documentElement.scrollHeight - window.innerHeight;
+    const scr = v.closest('.screen');
+    // offsetHeight ignora transformaciones (animaciones), así no se encoge por un rebote pasajero.
+    const over = (scr ? scr.offsetHeight : document.documentElement.scrollHeight) - window.innerHeight;
     if (over <= 0) return;
     const hgt = v.getBoundingClientRect().height;
     if (hgt > 0) v.style.zoom = Math.max(0.45, (hgt - over - 6) / hgt).toFixed(3);
@@ -511,7 +515,7 @@
     ui.feedbackEl.replaceChildren();
     ui.opEl.textContent = n + ' × ' + k;
     [...ui.pipsEl.children].forEach((pip, i) => pip.classList.toggle('current', i === idx));
-    if (round.showVisual) { ui.visualSlot.replaceChildren(drawVisual(n, k)); fitVisual(); }
+    if (round.showVisual) { ui.visualSlot.replaceChildren(drawVisual(n, k)); requestAnimationFrame(fitVisual); setTimeout(fitVisual, 350); }
     window.Voice.say(n + ' ' + t('times') + ' ' + k);
     round.locked = false;
   }
@@ -578,9 +582,23 @@
       const pk = profile().progress[k];
       const comm = k !== n && pk && [1, 2, 3].some((l) => pk.levels[l].passed);
       if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, t('hintComm', { a: n, b: k }))));
-      setTimeout(next, comm ? 3600 : 2200);
+      afterVoice(next, comm ? 3600 : 2200);
     }
     window.Store.save();
+  }
+
+  // Pasa a la siguiente cuando haya pasado el tiempo mínimo y la voz haya terminado de hablar.
+  function afterVoice(fn, minMs) {
+    const t0 = Date.now();
+    const tick = () => {
+      if (!round || round.done) return;
+      const busy = 'speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending);
+      if (busy && Date.now() - t0 < 9000) { const id = setTimeout(tick, 150); cleanupFns.push(() => clearTimeout(id)); return; }
+      const id = setTimeout(fn, busy ? 0 : 300);
+      cleanupFns.push(() => clearTimeout(id));
+    };
+    const id = setTimeout(tick, minMs - 300);
+    cleanupFns.push(() => clearTimeout(id));
   }
 
   function next() {
@@ -653,7 +671,15 @@
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
       if (!hadCard) newCard = { n: r.n, l: r.level };
-      if (!hadCard && lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; chest = true; }
+      if (!hadCard && lockedAvatars(p).length > (p.chests || 0)) {
+        // El cofre no sale siempre: cada 2–5 niveles superados (al azar).
+        if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
+        p.chestIn--;
+        if (p.chestIn === 0) {
+          p.chests = (p.chests || 0) + 1; chest = true;
+          p.chestIn = 2 + Math.floor(Math.random() * 4);
+        }
+      }
       if (p.task && p.task.n === r.n && p.task.l === r.level) { delete p.task; taskDone = true; }
     }
     window.Store.save();

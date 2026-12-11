@@ -999,7 +999,7 @@ body.calm .pflag-cloth { animation: none; }
 /* objetos alargados (vaina, coche, tableta): tarjeta más ancha, misma altura */
 .group .art.obj.wide { width: auto !important; aspect-ratio: 1.7; }
 @media (max-width: 520px) {
-  .visual.size-l .group .art.obj.wide { height: 92px; }
+  .visual.size-l .group .art.obj.wide { height: 80px; }
   .visual.size-m .group .art.obj.wide { height: 60px; }
   .visual.size-s .group .art.obj.wide { height: 38px; }
 }
@@ -1030,3 +1030,37 @@ body.calm .pflag-cloth { animation: none; }
 .trow .tr { font-size: 24px; }
 .trow.now { outline: 3px solid var(--ic, #4aa3df); background: #fff; }
 @media (max-height: 700px) { .trow { padding: 3px 10px; font-size: 19px; } .trow .tr { font-size: 21px; } }
+.visual.size-s .group, .visual.size-m .group { transition-duration: .22s, .26s; }
+
+/* ===== v18 · mar animado (suave e hipnótico) ===== */
+.sea {
+  animation: none; isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 40% at 25% 0%, rgba(255,255,255,.35), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 70% 85%, rgba(10,90,140,.18), transparent 70%), radial-gradient(ellipse 40% 25% at 10% 60%, rgba(10,90,140,.12), transparent 70%),
+    linear-gradient(180deg, #93e0ef 0%, #5cc6dd 45%, #34a9cb 100%);
+}
+.sea::before, .sea::after {
+  content: ''; position: absolute; top: -40px; bottom: -40px; left: -420px; right: -420px;
+  pointer-events: none; z-index: -1; will-change: transform, opacity;
+}
+/* olas grandes: avanzan despacio hacia la izquierda, meciéndose */
+.sea::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='4.5'%3E%3Cg stroke='%2314708e' stroke-opacity='0.16'%3E%3Cpath d='M40 53 q11.0 -6 22.0 0 t22.0 0'/%3E%3Cpath d='M250 33 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M150 153 q13.5 -6 27.0 0 t27.0 0'/%3E%3Cpath d='M330 193 q8.5 -6 17.0 0 t17.0 0'/%3E%3Cpath d='M60 253 q7.0 -6 14.0 0 t14.0 0'/%3E%3C/g%3E%3Cg stroke='%23d8f7fc' stroke-opacity='0.60'%3E%3Cpath d='M40 50 q11.0 -6 22.0 0 t22.0 0'/%3E%3Cpath d='M250 30 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M150 150 q13.5 -6 27.0 0 t27.0 0'/%3E%3Cpath d='M330 190 q8.5 -6 17.0 0 t17.0 0'/%3E%3Cpath d='M60 250 q7.0 -6 14.0 0 t14.0 0'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.4' stroke-opacity='0.70' transform='translate%280 -1.1%29'%3E%3Cpath d='M40 50 q11.0 -6 22.0 0 t22.0 0'/%3E%3Cpath d='M250 30 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M150 150 q13.5 -6 27.0 0 t27.0 0'/%3E%3Cpath d='M330 190 q8.5 -6 17.0 0 t17.0 0'/%3E%3Cpath d='M60 250 q7.0 -6 14.0 0 t14.0 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0 / 420px 300px; animation: sea-drift 34s ease-in-out infinite; }
+/* olas pequeñas y destellos: van al revés, más lentas, y respiran */
+.sea::after {
+  background: radial-gradient(ellipse 60px 22px at 60px 40px, rgba(255,255,255,.35), transparent), radial-gradient(ellipse 44px 16px at 200px 120px, rgba(255,255,255,.3), transparent), radial-gradient(ellipse 70px 24px at 140px 180px, rgba(255,255,255,.28), transparent), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='210'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='4.5'%3E%3Cg stroke='%2314708e' stroke-opacity='0.09'%3E%3Cpath d='M30 43 q5.5 -6 11.0 0 t11.0 0'/%3E%3Cpath d='M150 98 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M240 33 q4.5 -6 9.0 0 t9.0 0'/%3E%3Cpath d='M90 163 q6.5 -6 13.0 0 t13.0 0'/%3E%3Cpath d='M210 178 q5.0 -6 10.0 0 t10.0 0'/%3E%3C/g%3E%3Cg stroke='%23d8f7fc' stroke-opacity='0.33'%3E%3Cpath d='M30 40 q5.5 -6 11.0 0 t11.0 0'/%3E%3Cpath d='M150 95 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M240 30 q4.5 -6 9.0 0 t9.0 0'/%3E%3Cpath d='M90 160 q6.5 -6 13.0 0 t13.0 0'/%3E%3Cpath d='M210 175 q5.0 -6 10.0 0 t10.0 0'/%3E%3C/g%3E%3Cg stroke='%23ffffff' stroke-width='1.4' stroke-opacity='0.39' transform='translate%280 -1.1%29'%3E%3Cpath d='M30 40 q5.5 -6 11.0 0 t11.0 0'/%3E%3Cpath d='M150 95 q7.5 -6 15.0 0 t15.0 0'/%3E%3Cpath d='M240 30 q4.5 -6 9.0 0 t9.0 0'/%3E%3Cpath d='M90 160 q6.5 -6 13.0 0 t13.0 0'/%3E%3Cpath d='M210 175 q5.0 -6 10.0 0 t10.0 0'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 210px;
+  animation: sea-back 30s linear infinite, sea-breathe 7s ease-in-out infinite;
+}
+@keyframes sea-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-105px, 6px, 0); }
+  50%  { transform: translate3d(-210px, 0, 0); }
+  75%  { transform: translate3d(-315px, -6px, 0); }
+  100% { transform: translate3d(-420px, 0, 0); }
+}
+@keyframes sea-back { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(280px, 0, 0); } }
+@keyframes sea-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+body.calm .sea::before { animation-duration: 80s; }
+body.calm .sea::after { animation: none; opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .sea::before, .sea::after { animation: none; } }

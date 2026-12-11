@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-676320ff3d';
+const CACHE = 'islas-8f7e1e9d6b';
 const FILES = [
   './',
   'index.html',
@@ -39,6 +39,7 @@ const FILES = [
   'img/comet.webp',
   'img/cookie.webp',
   'img/count_1.webp',
+  'img/count_10.webp',
   'img/count_2.webp',
   'img/count_3.webp',
   'img/count_4.webp',
@@ -46,6 +47,7 @@ const FILES = [
   'img/count_6.webp',
   'img/count_7.webp',
   'img/count_8.webp',
+  'img/count_9.webp',
   'img/counterclockwise_arrows_button.webp',
   'img/cow_face.webp',
   'img/crab.webp',
@@ -86,6 +88,7 @@ const FILES = [
   'img/icon-512.png',
   'img/input_numbers.webp',
   'img/isle_1.webp',
+  'img/isle_10.webp',
   'img/isle_2.webp',
   'img/isle_3.webp',
   'img/isle_4.webp',
@@ -93,6 +96,7 @@ const FILES = [
   'img/isle_6.webp',
   'img/isle_7.webp',
   'img/isle_8.webp',
+  'img/isle_9.webp',
   'img/kangaroo.webp',
   'img/koala.webp',
   'img/lady_beetle.webp',

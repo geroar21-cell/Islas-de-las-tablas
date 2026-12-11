@@ -203,10 +203,10 @@
 
 
   // Islas y objetos ilustrados (imágenes propias del juego). Si una tabla aún no tiene, se usa el dibujo anterior.
-  const ISLE_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
-  const COUNT_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true };
+  const ISLE_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true };
+  const COUNT_IMG = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true };
   // Objetos alargados: se muestran en tarjetas más anchas para que se cuenten bien.
-  const WIDE = { 4: true, 6: true, 8: true };
+  const WIDE = { 4: true, 6: true, 8: true, 10: true };
 
   function island(n) {
     const wrap = document.createElement('span');
