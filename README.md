@@ -8,9 +8,9 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 
 | Nivel | Apoyo | Orden | Para superarlo |
 |---|---|---|---|
-| 1 · Nivel fácil | Dibujo animado de la tabla (k objetos con n partes cada uno) | 1 → 10 | 10/10 a la primera |
-| 2 · Nivel medio | Sin dibujo | 1 → 10 | 10/10 a la primera |
-| 3 · 🚩 Nivel difícil | Sin dibujo, con aviso «¡Ojo al tiempo!» | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** |
+| 1 · 🥉 Bronce (fácil) | Dibujo animado de la tabla (k objetos con n partes cada uno) | 1 → 10 | 10/10 a la primera |
+| 2 · 🥈 Plata (medio) | Sin dibujo | 1 → 10 | 10/10 a la primera |
+| 3 · 🥇 Oro (difícil) | Sin dibujo, con aviso «¡Ojo al tiempo!» | Aleatorio, con **tiempo límite** (90 s por defecto) | 10/10 dentro del tiempo → **isla conquistada** |
 
 - Las **estrellas** dependen del tiempo (con 10/10). Los umbrales están en `js/themes.js` (`STAR_TIMES`).
 - Si el alumno falla, se muestra la respuesta correcta. Al final de la ronda aparece **"Repasa los errores"**: una lista con el dibujo de cada error y, después, una mini-ronda para practicarlos. El repaso es opcional.
@@ -23,8 +23,8 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 
 ### Cromos y medallas
 
-- **30 cromos**: en cada isla, uno de **bronce** (nivel fácil: el objeto), uno de **plata**
-  (nivel medio: el loro con el objeto) y uno de **oro** (nivel difícil: la isla).
+- **30 cromos**: en cada isla, uno de **bronce** (nivel bronce: el objeto), uno de **plata**
+  (nivel plata: el loro con el objeto) y uno de **oro** (nivel oro: la isla).
 - **40 medallas distintas** en 6 grupos: islas, habilidad, constancia, esfuerzo, colección y secretos
   (los secretos se ven como «?» hasta conseguirlos). Como mucho salen 3 avisos seguidos.
   Las recién conseguidas aparecen como «¡Nueva!» (y un punto en el botón de medallas) hasta que se abren;

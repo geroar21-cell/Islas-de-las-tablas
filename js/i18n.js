@@ -12,9 +12,9 @@ window.I18N = {
     cancel: 'Cancelar',
     back: 'Volver',
     tableOf: 'Tabla del {n}',
-    level1: "Nivel fácil",
-    level2: "Nivel medio",
-    level3: "Nivel difícil",
+    level1: "Bronce", diff1: "fácil",
+    level2: "Plata", diff2: "medio",
+    level3: "Oro", diff3: "difícil",
     watchTime: '¡Ojo al tiempo!',
     go: '¡Vamos!',
     finalInfo: 'Todas las de la tabla, desordenadas.',
@@ -140,7 +140,7 @@ window.I18N = {
 window.I18N.en = {
   gameName: 'Times Table Islands', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
   chooseAvatar: 'Choose your character', ok: 'OK', cancel: 'Cancel', back: 'Back',
-  tableOf: '{n} times table', level1: "Easy level", level2: "Medium level", level3: "Hard level",
+  tableOf: '{n} times table', level1: "Bronze", diff1: "easy", level2: "Silver", diff2: "medium", level3: "Gold", diff3: "hard",
   watchTime: 'Watch the time!', go: "Let's go!", finalInfo: 'The whole table, mixed up.',
   playAnyway: 'Play anyway', goRecommended: 'Go to recommended', retry: 'Again', map: 'Map',
   reviewErrors: 'Review your mistakes', practice: 'Practise', medals: 'Medals', album: 'Album', settings: 'Settings',
@@ -216,7 +216,7 @@ window.I18N.en = {
 window.I18N.ca = {
   gameName: 'Illes de les Taules', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
   chooseAvatar: 'Tria el teu personatge', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
-  tableOf: 'Taula del {n}', level1: "Nivell fàcil", level2: "Nivell mitjà", level3: "Nivell difícil",
+  tableOf: 'Taula del {n}', level1: "Bronze", diff1: "fàcil", level2: "Plata", diff2: "mitjà", level3: "Or", diff3: "difícil",
   watchTime: 'Compte amb el temps!', go: 'Som-hi!', finalInfo: 'Tota la taula, desordenada.',
   playAnyway: 'Juga igualment', goRecommended: 'Ves al recomanat', retry: 'Una altra vegada', map: 'Mapa',
   reviewErrors: 'Repassa els errors', practice: 'Practica', medals: 'Medalles', album: 'Àlbum', settings: 'Ajustos',
@@ -292,7 +292,7 @@ window.I18N.ca = {
 window.I18N.gl = {
   gameName: 'Illas das Táboas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolle o teu personaxe', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
-  tableOf: 'Táboa do {n}', level1: "Nivel fácil", level2: "Nivel medio", level3: "Nivel difícil",
+  tableOf: 'Táboa do {n}', level1: "Bronce", diff1: "fácil", level2: "Prata", diff2: "medio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Ollo ao tempo!', go: 'Imos!', finalInfo: 'Toda a táboa, desordenada.',
   playAnyway: 'Xogar igualmente', goRecommended: 'Ir ao recomendado', retry: 'Outra vez', map: 'Mapa',
   reviewErrors: 'Repasa os erros', practice: 'Practicar', medals: 'Medallas', album: 'Álbum', settings: 'Axustes',
@@ -368,7 +368,7 @@ window.I18N.gl = {
 window.I18N.eu = {
   gameName: 'Biderketa-taulen Uharteak', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
   chooseAvatar: 'Aukeratu zure pertsonaia', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
-  tableOf: '×{n} taula', level1: "Maila erraza", level2: "Maila ertaina", level3: "Maila zaila",
+  tableOf: '×{n} taula', level1: "Brontzea", diff1: "erraza", level2: "Zilarra", diff2: "ertaina", level3: "Urrea", diff3: "zaila",
   watchTime: 'Kontuz denborarekin!', go: 'Goazen!', finalInfo: 'Taula osoa, nahastuta.',
   playAnyway: 'Jokatu hala ere', goRecommended: 'Joan gomendatura', retry: 'Berriro', map: 'Mapa',
   reviewErrors: 'Errepasatu akatsak', practice: 'Praktikatu', medals: 'Dominak', album: 'Albuma', settings: 'Ezarpenak',
@@ -444,7 +444,7 @@ window.I18N.eu = {
 window.I18N.fr = {
   gameName: 'Les Îles des Tables', who: 'Qui joue ?', newPlayer: 'Nouveau', yourName: 'Ton prénom',
   chooseAvatar: 'Choisis ton personnage', ok: 'OK', cancel: 'Annuler', back: 'Retour',
-  tableOf: 'Table de {n}', level1: "Niveau facile", level2: "Niveau moyen", level3: "Niveau difficile",
+  tableOf: 'Table de {n}', level1: "Bronze", diff1: "facile", level2: "Argent", diff2: "moyen", level3: "Or", diff3: "difficile",
   watchTime: 'Attention au temps !', go: "C'est parti !", finalInfo: 'Toute la table, dans le désordre.',
   playAnyway: 'Jouer quand même', goRecommended: 'Aller au conseillé', retry: 'Encore', map: 'Carte',
   reviewErrors: 'Revois tes erreurs', practice: "S'entraîner", medals: 'Médailles', album: 'Album', settings: 'Réglages',
@@ -521,7 +521,7 @@ window.I18N.fr = {
 window.I18N.it = {
   gameName: 'Le Isole delle Tabelline', who: 'Chi gioca?', newPlayer: 'Nuovo', yourName: 'Il tuo nome',
   chooseAvatar: 'Scegli il tuo personaggio', ok: 'OK', cancel: 'Annulla', back: 'Indietro',
-  tableOf: 'Tabellina del {n}', level1: "Livello facile", level2: "Livello medio", level3: "Livello difficile",
+  tableOf: 'Tabellina del {n}', level1: "Bronzo", diff1: "facile", level2: "Argento", diff2: "medio", level3: "Oro", diff3: "difficile",
   watchTime: 'Occhio al tempo!', go: 'Via!', finalInfo: 'Tutta la tabellina, in disordine.',
   playAnyway: 'Gioca lo stesso', goRecommended: 'Vai al consigliato', retry: 'Ancora', map: 'Mappa',
   reviewErrors: 'Ripassa gli errori', practice: 'Esercitati', medals: 'Medaglie', album: 'Album', settings: 'Impostazioni',
@@ -597,7 +597,7 @@ window.I18N.it = {
 window.I18N.pt = {
   gameName: 'Ilhas da Tabuada', who: 'Quem joga?', newPlayer: 'Novo', yourName: 'O teu nome',
   chooseAvatar: 'Escolhe a tua personagem', ok: 'OK', cancel: 'Cancelar', back: 'Voltar',
-  tableOf: 'Tabuada do {n}', level1: "Nível fácil", level2: "Nível médio", level3: "Nível difícil",
+  tableOf: 'Tabuada do {n}', level1: "Bronze", diff1: "fácil", level2: "Prata", diff2: "médio", level3: "Ouro", diff3: "difícil",
   watchTime: 'Atenção ao tempo!', go: 'Vamos!', finalInfo: 'Toda a tabuada, baralhada.',
   playAnyway: 'Jogar na mesma', goRecommended: 'Ir para o recomendado', retry: 'Outra vez', map: 'Mapa',
   reviewErrors: 'Revê os erros', practice: 'Praticar', medals: 'Medalhas', album: 'Caderneta', settings: 'Definições',

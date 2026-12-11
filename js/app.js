@@ -279,8 +279,7 @@
 
   /* ---------- isla ---------- */
   function levelIcon(l, n, cls) {
-    if (l === 1) return A.theme(n, cls);
-    return window.ART.icon(l === 2 ? 'steps' : 'flag', cls);
+    return A.img(['', '3rd', '2nd', '1st'][l] + '_place_medal', cls);
   }
   function recommendedIsland(p) {
     if (p.task) return p.task.n;
@@ -309,7 +308,7 @@
     const cards = [1, 2, 3].map((l) => {
       const lv = pr.levels[l];
       return h('button', {
-        class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? REC : '') + (l === 3 ? ' final' : ''),
+        class: 'level-card' + (lv.passed ? ' passed' : '') + (l === rec ? REC : '') + (l === 3 ? ' final' : '') + ' lv-' + METALS[l],
         onclick: () => {
           window.Sound.tap();
           if (rec !== null && l > rec && !(p.task && p.task.n === n)) warnSkip(n, l, rec); else playLevel(n, l);
@@ -317,7 +316,9 @@
       },
       h('div', { class: 'level-num' }, l),
       h('div', { class: 'lvl-preview' }, levelIcon(l, n)),
-      h('div', { class: 'level-name' }, t('level' + l)),
+      h('div', { class: 'level-title' },
+        h('div', { class: 'level-name' }, t('level' + l)),
+        h('div', { class: 'level-diff' }, t('diff' + l))),
       l === 3 ? h('div', { class: 'time-chip' }, window.ART.icon('clock'), window.Store.finalTime(p) + ' s') : null,
       starsRow(lv.stars || 0),
       lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '));
@@ -662,7 +663,7 @@
     ];
 
     screen(h('div', { class: 'screen screen-result', style: icStyle(r.n) },
-      h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n), r.level > 1 ? levelIcon(r.level, r.n, 'head-lvl') : null, h('span', { class: 'head-name lbl' }, t('level' + r.level))),
+      h('div', { class: 'result-head' }, A.theme(r.n, 'head-obj'), h('span', null, '×' + r.n), levelIcon(r.level, r.n, 'head-lvl'), h('span', { class: 'head-name lbl' }, t('level' + r.level))),
       body,
       h('div', { class: 'actions' }, actions)));
 

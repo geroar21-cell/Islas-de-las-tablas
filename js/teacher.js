@@ -89,7 +89,7 @@
   function taskInput(p) {
     const isl = h('select', { class: 'sel' }, h('option', { value: '' }, t('noTask')),
       range(1, 10).map((n) => h('option', { value: n }, '×' + n)));
-    const lvl = h('select', { class: 'sel' }, [1, 2, 3].map((l) => h('option', { value: l }, t('level' + l))));
+    const lvl = h('select', { class: 'sel' }, [1, 2, 3].map((l) => h('option', { value: l }, t('level' + l) + ' · ' + t('diff' + l))));
     if (p.task) { isl.value = p.task.n; lvl.value = p.task.l; }
     const save = () => {
       p.task = isl.value ? { n: +isl.value, l: +lvl.value } : undefined;
