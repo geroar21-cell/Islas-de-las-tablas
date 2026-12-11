@@ -1226,7 +1226,7 @@
     return t('rank_7') + ' ' + (n <= 10 ? R[n] : n);
   }
   function chaosArt(cls) {
-    return h('span', { class: 'chaos-art ' + (cls || '') }, A.img('cyclone', 'ca-swirl'), A.img('volcano', 'ca-isle'));
+    return h('span', { class: 'chaos-art ' + (cls || '') }, A.img('isle_chaos', 'ca-isle'));
   }
   function chaosMapBtn(p) {
     if (!chaosOpen(p)) {
