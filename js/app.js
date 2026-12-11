@@ -359,7 +359,7 @@
         h('div', { class: 'level-diff' }, t('diff' + l))),
       l === 3 ? h('div', { class: 'time-chip' }, window.ART.icon('clock'), window.Store.finalTime(p) + ' s') : null,
       starsRow(lv.stars || 0),
-      lv.bestTime ? h('div', { class: 'best' }, '⏱️ ' + fmtTime(lv.bestTime)) : h('div', { class: 'best' }, ' '));
+      lv.bestTime ? h('div', { class: 'best' }, A.img('trophy', 'best-icon'), h('span', { class: 'best-lbl' }, t('record')), h('b', null, fmtTime(lv.bestTime))) : h('div', { class: 'best' }, ' '));
     });
     screen(h('div', { class: 'screen screen-island', style: icStyle(n) },
       topBar(showMap),
@@ -657,6 +657,7 @@
     let stars = 0;
     let newlyConquered = false;
     let improved = false;
+    let record = null;
     trackRound(p, r, perfect);
 
     if (r.hard) {
@@ -690,6 +691,8 @@
       stars = sec <= t3 ? 3 : sec <= t2 ? 2 : 1;
       const lv = p.progress[r.n].levels[r.level];
       improved = !lv.bestTime || timeMs < lv.bestTime;
+      // Récord: ya lo había superado antes y esta vez lo hace más rápido.
+      if (lv.bestTime && timeMs < lv.bestTime) record = { prev: lv.bestTime };
       lv.passed = true;
       lv.stars = Math.max(lv.stars || 0, stars);
       lv.bestTime = lv.bestTime ? Math.min(lv.bestTime, timeMs) : timeMs;
@@ -713,7 +716,7 @@
     }
     window.Store.save();
     const medals = checkMedals();
-    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals, newCard, chest });
+    showResult({ r, errors, okCount, perfect, timeMs, stars, newlyConquered, improved, timedOut, medals, newCard, chest, record });
     if (taskDone) setTimeout(() => toast(A.img('party_popper'), t('taskDone')), 400);
   }
 
@@ -738,7 +741,10 @@
 
     const body = perfect ? [
       h('div', { class: 'result-stars' }, [1, 2, 3].map((i) => h('span', { class: 'rstar' + (i <= stars ? ' on' : ''), style: { animationDelay: i * 0.25 + 's' } }, A.img('star')))),
-      h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
+      h('div', { class: 'result-line' }, h('span', { class: 'chip good' }, '✔ ' + okCount), h('span', { class: 'chip' + (res.record ? ' rec-chip' : '') }, A.img('stopwatch', 'chip-icon'), fmtTime(timeMs))),
+      res.record ? h('div', { class: 'record-banner' },
+        h('span', { class: 'record-title' }, A.img('trophy', 'record-icon'), t('newRecord')),
+        h('span', { class: 'record-sub' }, h('s', null, fmtTime(res.record.prev)), ' → ', h('b', null, fmtTime(timeMs)))) : null,
       res.newCard && !newlyConquered ? h('div', { class: 'new-card' },
         cardEl(res.newCard.n, res.newCard.l, profile(), 'flip-in', () => showCard(res.newCard.n, res.newCard.l, closeOverlay)),
         h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), t(METAL_TXT[res.newCard.l]))) : null,
@@ -747,7 +753,7 @@
           if (!profile().chests) document.querySelectorAll('.screen-result .chest-btn').forEach((b) => b.remove());
         }) },
         A.chest('chest-mini'), h('span', { class: 'lbl' }, t('chestTitle'))) : null,
-      mascot('parrot', r.level === 3 ? t('parrotWin') : t('parrotGreat'), { pose: 'party' }),
+      mascot('parrot', res.record ? t('newRecord') : r.level === 3 ? t('parrotWin') : t('parrotGreat'), { pose: 'party' }),
     ] : [
       timedOut ? h('div', { class: 'timeup' }, '⏳ ' + t('timeUp')) : null,
       h('div', { class: 'result-line' },
