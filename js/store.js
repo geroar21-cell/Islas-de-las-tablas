@@ -41,7 +41,7 @@
         created: Date.now(),
         lastPlayed: null,
         timeLimit: null, // null = usar el del docente
-        settings: { sound: true, voice: true, dyslexia: false, calm: false, easy: false },
+        settings: { sound: true, voice: true, dyslexia: false, calm: false, easy: false, lang: data.lang || 'es' },
         progress: emptyProgress(),
         stats: { answers: 0, correct: 0, bestStreak: 0, streak: 0, errors: {} },
         medals: {},

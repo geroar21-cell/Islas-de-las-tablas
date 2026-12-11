@@ -70,11 +70,19 @@
      La calidad depende del dispositivo. Elegimos automáticamente la voz española
      más natural disponible (voces "Natural", "Online", "Google", "Premium"...)
      y el usuario puede elegir otra en Ajustes. */
-  let voices = [];
+  let allVoices = [];
+  // Voces del idioma actual, de más natural a menos.
+  function langVoices() {
+    return allVoices.filter((v) => voiceScore(v) >= 0).sort((a, b) => voiceScore(b) - voiceScore(a));
+  }
   function voiceScore(v) {
     const n = v.name.toLowerCase();
     let s = 0;
-    if (/^es[-_]es/i.test(v.lang)) s += 30; else if (/^es/i.test(v.lang)) s += 20; else return -1;
+    const info = window.langInfo ? window.langInfo() : { voice: 'es', locale: 'es-ES' };
+    const lang = v.lang.replace('_', '-').toLowerCase();
+    if (lang === info.locale.toLowerCase()) s += 30;
+    else if (lang.split('-')[0] === info.voice) s += 20;
+    else return -1;
     if (/natural|neural|online/.test(n)) s += 50;
     if (/premium|enhanced|mejorad/.test(n)) s += 45;
     if (/google/.test(n)) s += 35;
@@ -85,8 +93,7 @@
   }
   function loadVoices() {
     if (!('speechSynthesis' in window)) return;
-    voices = speechSynthesis.getVoices().filter((v) => voiceScore(v) >= 0)
-      .sort((a, b) => voiceScore(b) - voiceScore(a));
+    allVoices = speechSynthesis.getVoices();
   }
   if ('speechSynthesis' in window) {
     loadVoices();
@@ -96,11 +103,12 @@
   function chosenVoice() {
     const p = window.Store && window.Store.current();
     const want = p && p.settings.voiceName;
+    const voices = langVoices();
     return (want && voices.find((v) => v.name === want)) || voices[0] || null;
   }
 
   const Voice = {
-    list: () => voices.slice(),
+    list: () => langVoices(),
     current: chosenVoice,
     say(text, force) {
       const p = window.Store && window.Store.current();
@@ -109,7 +117,9 @@
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const v = chosenVoice();
-      u.lang = v ? v.lang : 'es-ES';
+      // Sin voz en este idioma: mejor callar que leerlo con la pronunciación de otro.
+      if (!v && allVoices.length) return;
+      u.lang = v ? v.lang : (window.langInfo ? window.langInfo().locale : 'es-ES');
       if (v) { try { u.voice = v; } catch (e) { /* voz no válida */ } }
       u.rate = 0.95;
       u.pitch = 1.05;

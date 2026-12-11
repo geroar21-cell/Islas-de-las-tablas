@@ -18,7 +18,14 @@ Cada tabla es una **isla**. Cada isla tiene tres niveles. Se recomienda jugarlos
 - Gamificación: estrellas, 10 medallas, álbum de cromos (uno por isla conquistada) y celebración con confeti.
 - Ajustes por alumno: sonido, voz lectora, letra para dislexia (OpenDyslexic), modo calma (sin animaciones) y lectura fácil (menos texto y voz en las mascotas).
 
-### Objeto de cada tabla
+### Idiomas
+
+Español, English, Català · Valencià, Galego y Euskara. Cada alumno elige su idioma en ⚙️ Ajustes
+(se guarda en su perfil); el idioma elegido en la pantalla inicial es el que reciben los perfiles nuevos.
+La voz usa las voces del dispositivo en ese idioma; si el dispositivo no tiene ninguna, el juego no habla
+(es habitual en gallego y euskera). Para añadir otro idioma basta con copiar el bloque `es` de `js/i18n.js`.
+
+## Objeto de cada tabla
 
 En cada objeto se cuenta exactamente el número de la tabla. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, cerezas, trébol, mano) y dibujos propios (`js/art.js`) en el resto:
 ×1 coco · ×2 cerezas · ×3 hojas de trébol · ×4 ruedas de coche · ×5 dedos · ×6 patas de hormiga · ×7 colores del arcoíris · ×8 brazos de pulpo · ×9 uvas · ×10 monedas (caja de 5 + 5).
@@ -60,7 +67,7 @@ python3 -m http.server 8000
 ```
 index.html
 css/styles.css
-js/i18n.js      textos (preparado para traducir)
+js/i18n.js      textos en español, inglés, catalán/valenciano, gallego y euskera
 js/themes.js    nombres y colores de cada tabla, avatares y umbrales de estrellas
 js/art.js       dibujos SVG: objetos, loro, tortuga e iconos
 js/store.js     guardado local, exportar e importar

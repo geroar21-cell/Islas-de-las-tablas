@@ -37,12 +37,12 @@
   }
   function cellFor(p, n) {
     const pr = p.progress[n];
-    if (pr.conquered) return h('td', { class: 'c-done', title: 'Conquistada' }, '🏝️');
+    if (pr.conquered) return h('td', { class: 'c-done', title: t('conqueredShort') }, '🏝️');
     const passed = [1, 2, 3].filter((l) => pr.levels[l].passed).length;
     return h('td', { class: passed ? 'c-some' : 'c-none', title: passed + '/3' }, passed ? passed + '/3' : '·');
   }
   const errLabel = ([k, c]) => k.replace('x', '×') + ' (' + c + ')';
-  const dateStr = (ms) => (ms ? new Date(ms).toLocaleDateString('es-ES') : '—');
+  const dateStr = (ms) => (ms ? new Date(ms).toLocaleDateString(window.langInfo().locale) : '—');
 
   function progressTable(list, withTime) {
     if (!list.length) return h('p', { class: 'muted' }, t('noData'));

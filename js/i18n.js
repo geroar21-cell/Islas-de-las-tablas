@@ -1,5 +1,6 @@
-/* Textos del juego. Para traducir, copiar el objeto "es" con otro código de idioma
-   y cambiar LANG. Se usan pocas palabras: el juego se apoya en iconos. */
+/* Textos del juego. Cada alumno elige su idioma en Ajustes.
+   Para añadir un idioma: copiar el objeto "es" con otro código y añadirlo a LANGS.
+   Se usan pocas palabras: el juego se apoya en iconos. */
 window.I18N = {
   es: {
     gameName: 'Islas de las Tablas',
@@ -31,6 +32,10 @@ window.I18N = {
     newMedal: '¡Nueva medalla!',
     newCard: '¡Nuevo cromo!',
     seconds: '{s} s',
+    secondsSpoken: '{s} segundos',
+    erase: 'borrar',
+    check: 'comprobar',
+    conqueredShort: 'Conquistada',
     // Mascotas (frases muy cortas)
     parrotHello: '¡Hola, {name}! Elige una isla.',
     parrotIsland: '¡A por la tabla del {n}!',
@@ -46,6 +51,8 @@ window.I18N = {
     voiceChoose: 'Elegir voz',
     voiceTry: 'Probar voz',
     voiceSample: '¡Hola! Siete por cuatro, veintiocho.',
+    noVoice: 'Este dispositivo no tiene voz en este idioma.',
+    language: 'Idioma',
     dyslexia: 'Letra fácil',
     calm: 'Modo calma',
     easy: 'Lectura fácil',
@@ -99,14 +106,186 @@ window.I18N = {
     m_desc_triple: '3 estrellas en los 3 niveles de una isla',
     // Voz
     times: 'por',
+    // Objetos de cada tabla
+    th_1: '1 coco', th_2: '2 cerezas', th_3: '3 hojas', th_4: '4 ruedas', th_5: '5 dedos',
+    th_6: '6 patas', th_7: '7 colores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 monedas',
   },
 };
+
+/* ---------- English ---------- */
+window.I18N.en = {
+  gameName: 'Times Table Islands', who: "Who's playing?", newPlayer: 'New', yourName: 'Your name',
+  chooseAvatar: 'Choose your character', ok: 'OK', cancel: 'Cancel', back: 'Back',
+  tableOf: '{n} times table', level1: 'Look and count', level2: 'Step by step', level3: 'Final challenge',
+  watchTime: 'Watch the time!', go: "Let's go!", finalInfo: 'The whole table, mixed up.',
+  playAnyway: 'Play anyway', goRecommended: 'Go to recommended', retry: 'Again', map: 'Map',
+  reviewErrors: 'Review your mistakes', practice: 'Practise', medals: 'Medals', album: 'Album', settings: 'Settings',
+  timeUp: "Time's up!", conquered: 'Island conquered!', newMedal: 'New medal!', newCard: 'New card!',
+  seconds: '{s} s', secondsSpoken: '{s} seconds', erase: 'delete', check: 'check', conqueredShort: 'Conquered',
+  parrotHello: 'Hi, {name}! Choose an island.', parrotIsland: "Let's do the {n} times table!",
+  parrotWarn: 'I recommend starting here.', parrotGreat: ['Great!', 'Well done!', 'Bravo!', 'Perfect!', "That's it!"],
+  parrotWin: "All correct! You're a star!",
+  turtleCalm: ['Slowly, no rush.', 'Stay calm, you can do it.', 'Every mistake teaches us something.'],
+  turtleReview: "Let's review together.", turtleReviewDone: "Review finished! You're ready.",
+  sound: 'Sound', voice: 'Voice', voiceChoose: 'Choose voice', voiceTry: 'Try voice',
+  voiceSample: 'Hi! Seven times four, twenty-eight.', noVoice: 'This device has no voice in this language.',
+  language: 'Language', dyslexia: 'Easy font', calm: 'Calm mode', easy: 'Easy reading', changePlayer: 'Change player',
+  teacher: 'Teacher', pin: 'PIN', wrongPin: 'Wrong PIN', teacherPanel: 'Teacher panel', thisDevice: 'On this device',
+  classView: 'Class (imported)', exportFile: 'Export progress', importFiles: 'Import files', clearClass: 'Clear class',
+  timeLimit: 'Final level time', defaultTime: 'Default time', changePin: 'Change PIN', newPin: 'New PIN (4 digits)',
+  deletePlayer: 'Delete player', confirmDelete: 'Delete {name} and all their progress?', student: 'Student',
+  islands: 'Islands', frequentErrors: 'Frequent mistakes', accuracy: 'Accuracy', noData: 'No data yet.',
+  imported: 'Imported: {n} students', lastPlayed: 'Last played',
+  legend: '🏝️ island conquered · 2/3 = levels passed · · = not started',
+  exportHelp: 'Save the file and upload it in the teacher panel to see the whole class.', pinHelp: 'Initial PIN: 1234',
+  m_first: 'First island', m_five: 'Five islands', m_all: 'All the islands', m_perfect: 'Perfect round',
+  m_streak10: 'Streak of 10', m_streak30: 'Streak of 30', m_fast: 'Supersonic', m_review: 'I learn from my mistakes',
+  m_explorer: 'Explorer', m_triple: 'Golden island',
+  m_desc_first: 'Conquer an island', m_desc_five: 'Conquer 5 islands', m_desc_all: 'Conquer all 10 islands',
+  m_desc_perfect: '10 out of 10 in a round', m_desc_streak10: '10 correct in a row', m_desc_streak30: '30 correct in a row',
+  m_desc_fast: 'Get 3 stars', m_desc_review: 'Review your mistakes', m_desc_explorer: 'Visit all 10 islands',
+  m_desc_triple: '3 stars in all 3 levels of an island',
+  times: 'times',
+  th_1: '1 coconut', th_2: '2 cherries', th_3: '3 leaves', th_4: '4 wheels', th_5: '5 fingers',
+  th_6: '6 legs', th_7: '7 colours', th_8: '8 arms', th_9: '9 grapes', th_10: '10 coins',
+};
+
+/* ---------- Català · Valencià ---------- */
+window.I18N.ca = {
+  gameName: 'Illes de les Taules', who: 'Qui juga?', newPlayer: 'Nou', yourName: 'El teu nom',
+  chooseAvatar: 'Tria el teu personatge', ok: "D'acord", cancel: 'Cancel·la', back: 'Torna',
+  tableOf: 'Taula del {n}', level1: 'Mira i compta', level2: 'Pas a pas', level3: 'Repte final',
+  watchTime: 'Compte amb el temps!', go: 'Som-hi!', finalInfo: 'Tota la taula, desordenada.',
+  playAnyway: 'Juga igualment', goRecommended: 'Ves al recomanat', retry: 'Una altra vegada', map: 'Mapa',
+  reviewErrors: 'Repassa els errors', practice: 'Practica', medals: 'Medalles', album: 'Àlbum', settings: 'Ajustos',
+  timeUp: "S'ha acabat el temps!", conquered: 'Illa conquerida!', newMedal: 'Nova medalla!', newCard: 'Nou cromo!',
+  seconds: '{s} s', secondsSpoken: '{s} segons', erase: 'esborra', check: 'comprova', conqueredShort: 'Conquerida',
+  parrotHello: 'Hola, {name}! Tria una illa.', parrotIsland: 'Som-hi amb la taula del {n}!',
+  parrotWarn: 'Millor comença per aquí.', parrotGreat: ['Genial!', 'Molt bé!', 'Bravo!', 'Perfecte!', 'Així es fa!'],
+  parrotWin: 'Tot bé! Ets un crac!',
+  turtleCalm: ['A poc a poc, sense pressa.', 'Tranquil, ho aconseguiràs.', 'Cada error ens ensenya alguna cosa.'],
+  turtleReview: 'Repassem junts.', turtleReviewDone: 'Repàs acabat! Ja estàs a punt.',
+  sound: 'So', voice: 'Veu', voiceChoose: 'Tria la veu', voiceTry: 'Prova la veu',
+  voiceSample: 'Hola! Set per quatre, vint-i-vuit.', noVoice: 'Aquest dispositiu no té veu en aquest idioma.',
+  language: 'Idioma', dyslexia: 'Lletra fàcil', calm: 'Mode calma', easy: 'Lectura fàcil', changePlayer: 'Canvia de jugador',
+  teacher: 'Docent', pin: 'PIN', wrongPin: 'PIN incorrecte', teacherPanel: 'Tauler docent', thisDevice: 'En aquest dispositiu',
+  classView: 'Classe (importat)', exportFile: 'Exporta el progrés', importFiles: 'Importa fitxers', clearClass: 'Buida la classe',
+  timeLimit: 'Temps del nivell final', defaultTime: 'Temps per defecte', changePin: 'Canvia el PIN', newPin: 'PIN nou (4 xifres)',
+  deletePlayer: 'Esborra el jugador', confirmDelete: 'Vols esborrar {name} i tot el seu progrés?', student: 'Alumne/a',
+  islands: 'Illes', frequentErrors: 'Errors freqüents', accuracy: 'Encerts', noData: 'Encara no hi ha dades.',
+  imported: 'Importats: {n} alumnes', lastPlayed: 'Últim joc',
+  legend: '🏝️ illa conquerida · 2/3 = nivells superats · · = sense començar',
+  exportHelp: "Desa el fitxer i puja'l al tauler docent per a veure tota la classe.", pinHelp: 'PIN inicial: 1234',
+  m_first: 'Primera illa', m_five: 'Cinc illes', m_all: 'Totes les illes', m_perfect: 'Ronda perfecta',
+  m_streak10: 'Ratxa de 10', m_streak30: 'Ratxa de 30', m_fast: 'Supersònic', m_review: 'Aprenc dels meus errors',
+  m_explorer: 'Explorador', m_triple: "Illa d'or",
+  m_desc_first: 'Conquereix una illa', m_desc_five: 'Conquereix 5 illes', m_desc_all: 'Conquereix les 10 illes',
+  m_desc_perfect: '10 de 10 en una ronda', m_desc_streak10: '10 encerts seguits', m_desc_streak30: '30 encerts seguits',
+  m_desc_fast: 'Aconsegueix 3 estrelles', m_desc_review: 'Repassa els teus errors', m_desc_explorer: 'Visita les 10 illes',
+  m_desc_triple: "3 estrelles en els 3 nivells d'una illa",
+  times: 'per',
+  th_1: '1 coco', th_2: '2 cireres', th_3: '3 fulles', th_4: '4 rodes', th_5: '5 dits',
+  th_6: '6 potes', th_7: '7 colors', th_8: '8 braços', th_9: '9 grans de raïm', th_10: '10 monedes',
+};
+
+/* ---------- Galego ---------- */
+window.I18N.gl = {
+  gameName: 'Illas das Táboas', who: 'Quen xoga?', newPlayer: 'Novo', yourName: 'O teu nome',
+  chooseAvatar: 'Escolle o teu personaxe', ok: 'Vale', cancel: 'Cancelar', back: 'Volver',
+  tableOf: 'Táboa do {n}', level1: 'Mira e conta', level2: 'Paso a paso', level3: 'Reto final',
+  watchTime: 'Ollo ao tempo!', go: 'Imos!', finalInfo: 'Toda a táboa, desordenada.',
+  playAnyway: 'Xogar igualmente', goRecommended: 'Ir ao recomendado', retry: 'Outra vez', map: 'Mapa',
+  reviewErrors: 'Repasa os erros', practice: 'Practicar', medals: 'Medallas', album: 'Álbum', settings: 'Axustes',
+  timeUp: 'Acabouse o tempo!', conquered: 'Illa conquistada!', newMedal: 'Nova medalla!', newCard: 'Novo cromo!',
+  seconds: '{s} s', secondsSpoken: '{s} segundos', erase: 'borrar', check: 'comprobar', conqueredShort: 'Conquistada',
+  parrotHello: 'Ola, {name}! Escolle unha illa.', parrotIsland: 'Imos pola táboa do {n}!',
+  parrotWarn: 'Recoméndoche comezar por aquí.', parrotGreat: ['Xenial!', 'Moi ben!', 'Bravo!', 'Perfecto!', 'Así se fai!'],
+  parrotWin: 'Todo ben! Es un crack!',
+  turtleCalm: ['Amodiño, sen présa.', 'Tranquilo, vas conseguilo.', 'Cada erro ensínanos algo.'],
+  turtleReview: 'Imos repasar xuntos.', turtleReviewDone: 'Repaso rematado! Xa estás listo.',
+  sound: 'Son', voice: 'Voz', voiceChoose: 'Escoller voz', voiceTry: 'Probar voz',
+  voiceSample: 'Ola! Sete por catro, vinte e oito.', noVoice: 'Este dispositivo non ten voz neste idioma.',
+  language: 'Idioma', dyslexia: 'Letra doada', calm: 'Modo calma', easy: 'Lectura fácil', changePlayer: 'Cambiar xogador',
+  teacher: 'Docente', pin: 'PIN', wrongPin: 'PIN incorrecto', teacherPanel: 'Panel docente', thisDevice: 'Neste dispositivo',
+  classView: 'Clase (importado)', exportFile: 'Exportar progreso', importFiles: 'Importar ficheiros', clearClass: 'Baleirar clase',
+  timeLimit: 'Tempo do nivel final', defaultTime: 'Tempo por defecto', changePin: 'Cambiar PIN', newPin: 'Novo PIN (4 cifras)',
+  deletePlayer: 'Borrar xogador', confirmDelete: 'Borrar a {name} e todo o seu progreso?', student: 'Alumno/a',
+  islands: 'Illas', frequentErrors: 'Erros frecuentes', accuracy: 'Acertos', noData: 'Aínda sen datos.',
+  imported: 'Importados: {n} alumnos', lastPlayed: 'Último xogo',
+  legend: '🏝️ illa conquistada · 2/3 = niveis superados · · = sen comezar',
+  exportHelp: 'Garda o ficheiro e súbeo no panel docente para ver toda a clase.', pinHelp: 'PIN inicial: 1234',
+  m_first: 'Primeira illa', m_five: 'Cinco illas', m_all: 'Todas as illas', m_perfect: 'Rolda perfecta',
+  m_streak10: 'Racha de 10', m_streak30: 'Racha de 30', m_fast: 'Supersónico', m_review: 'Aprendo dos meus erros',
+  m_explorer: 'Explorador', m_triple: 'Illa de ouro',
+  m_desc_first: 'Conquista unha illa', m_desc_five: 'Conquista 5 illas', m_desc_all: 'Conquista as 10 illas',
+  m_desc_perfect: '10 de 10 nunha rolda', m_desc_streak10: '10 acertos seguidos', m_desc_streak30: '30 acertos seguidos',
+  m_desc_fast: 'Consegue 3 estrelas', m_desc_review: 'Repasa os teus erros', m_desc_explorer: 'Visita as 10 illas',
+  m_desc_triple: '3 estrelas nos 3 niveis dunha illa',
+  times: 'por',
+  th_1: '1 coco', th_2: '2 cereixas', th_3: '3 follas', th_4: '4 rodas', th_5: '5 dedos',
+  th_6: '6 patas', th_7: '7 cores', th_8: '8 brazos', th_9: '9 uvas', th_10: '10 moedas',
+};
+
+/* ---------- Euskara ---------- */
+window.I18N.eu = {
+  gameName: 'Biderketa-taulen Uharteak', who: 'Nork jokatzen du?', newPlayer: 'Berria', yourName: 'Zure izena',
+  chooseAvatar: 'Aukeratu zure pertsonaia', ok: 'Ados', cancel: 'Utzi', back: 'Itzuli',
+  tableOf: '×{n} taula', level1: 'Begiratu eta zenbatu', level2: 'Pausoz pauso', level3: 'Azken erronka',
+  watchTime: 'Kontuz denborarekin!', go: 'Goazen!', finalInfo: 'Taula osoa, nahastuta.',
+  playAnyway: 'Jokatu hala ere', goRecommended: 'Joan gomendatura', retry: 'Berriro', map: 'Mapa',
+  reviewErrors: 'Errepasatu akatsak', practice: 'Praktikatu', medals: 'Dominak', album: 'Albuma', settings: 'Ezarpenak',
+  timeUp: 'Denbora amaitu da!', conquered: 'Uhartea konkistatuta!', newMedal: 'Domina berria!', newCard: 'Kromo berria!',
+  seconds: '{s} s', secondsSpoken: '{s} segundo', erase: 'ezabatu', check: 'egiaztatu', conqueredShort: 'Konkistatua',
+  parrotHello: 'Kaixo, {name}! Aukeratu uharte bat.', parrotIsland: 'Goazen ×{n} taulara!',
+  parrotWarn: 'Hemendik hastea gomendatzen dizut.', parrotGreat: ['Bikain!', 'Oso ondo!', 'Bravo!', 'Primeran!', 'Horrela bai!'],
+  parrotWin: 'Dena ondo! Txapelduna zara!',
+  turtleCalm: ['Poliki, presarik gabe.', 'Lasai, lortuko duzu.', 'Akats bakoitzak zerbait irakasten digu.'],
+  turtleReview: 'Errepasa dezagun elkarrekin.', turtleReviewDone: 'Errepasoa amaituta! Prest zaude.',
+  sound: 'Soinua', voice: 'Ahotsa', voiceChoose: 'Aukeratu ahotsa', voiceTry: 'Probatu ahotsa',
+  voiceSample: 'Kaixo! Zazpi bider lau, hogeita zortzi.', noVoice: 'Gailu honek ez du ahotsik hizkuntza honetan.',
+  language: 'Hizkuntza', dyslexia: 'Letra erraza', calm: 'Lasai modua', easy: 'Irakurketa erraza', changePlayer: 'Aldatu jokalaria',
+  teacher: 'Irakaslea', pin: 'PIN', wrongPin: 'PIN okerra', teacherPanel: 'Irakaslearen panela', thisDevice: 'Gailu honetan',
+  classView: 'Gela (inportatua)', exportFile: 'Esportatu aurrerapena', importFiles: 'Inportatu fitxategiak', clearClass: 'Hustu gela',
+  timeLimit: 'Azken mailaren denbora', defaultTime: 'Denbora lehenetsia', changePin: 'Aldatu PINa', newPin: 'PIN berria (4 zifra)',
+  deletePlayer: 'Ezabatu jokalaria', confirmDelete: '{name} eta haren aurrerapen guztia ezabatu?', student: 'Ikaslea',
+  islands: 'Uharteak', frequentErrors: 'Akats ohikoenak', accuracy: 'Asmatzeak', noData: 'Oraindik ez dago daturik.',
+  imported: 'Inportatuak: {n} ikasle', lastPlayed: 'Azken jokoa',
+  legend: '🏝️ uharte konkistatua · 2/3 = gainditutako mailak · · = hasi gabe',
+  exportHelp: 'Gorde fitxategia eta igo irakaslearen panelera gela osoa ikusteko.', pinHelp: 'Hasierako PINa: 1234',
+  m_first: 'Lehen uhartea', m_five: 'Bost uharte', m_all: 'Uharte guztiak', m_perfect: 'Txanda perfektua',
+  m_streak10: '10eko bolada', m_streak30: '30eko bolada', m_fast: 'Supersonikoa', m_review: 'Nire akatsetatik ikasten dut',
+  m_explorer: 'Esploratzailea', m_triple: 'Urrezko uhartea',
+  m_desc_first: 'Konkistatu uharte bat', m_desc_five: 'Konkistatu 5 uharte', m_desc_all: 'Konkistatu 10 uharteak',
+  m_desc_perfect: '10etik 10 txanda batean', m_desc_streak10: '10 asmatze jarraian', m_desc_streak30: '30 asmatze jarraian',
+  m_desc_fast: 'Lortu 3 izar', m_desc_review: 'Errepasatu zure akatsak', m_desc_explorer: 'Bisitatu 10 uharteak',
+  m_desc_triple: '3 izar uharte bateko 3 mailetan',
+  times: 'bider',
+  th_1: '1 koko', th_2: '2 gerezi', th_3: '3 hosto', th_4: '4 gurpil', th_5: '5 hatz',
+  th_6: '6 hanka', th_7: '7 kolore', th_8: '8 beso', th_9: '9 mahats-ale', th_10: '10 txanpon',
+};
+
+/* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
+window.LANGS = [
+  { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },
+  { code: 'en', name: 'English', voice: 'en', locale: 'en-GB' },
+  { code: 'ca', name: 'Català · Valencià', voice: 'ca', locale: 'ca-ES' },
+  { code: 'gl', name: 'Galego', voice: 'gl', locale: 'gl-ES' },
+  { code: 'eu', name: 'Euskara', voice: 'eu', locale: 'eu-ES' },
+];
 window.LANG = 'es';
+window.setLang = function (code) {
+  window.LANG = window.I18N[code] ? code : 'es';
+  document.documentElement.lang = window.LANG;
+  document.title = window.t('gameName');
+};
+window.langInfo = function () {
+  return window.LANGS.find((l) => l.code === window.LANG) || window.LANGS[0];
+};
 window.t = function (key, params) {
   let s = (window.I18N[window.LANG] || window.I18N.es)[key];
   if (s === undefined) s = window.I18N.es[key];
   if (s === undefined) return key;
   if (Array.isArray(s)) s = s[Math.floor(Math.random() * s.length)];
-  if (params) for (const k in params) s = s.replace('{' + k + '}', params[k]);
+  if (params) for (const k in params) s = s.split('{' + k + '}').join(params[k]);
   return s;
 };

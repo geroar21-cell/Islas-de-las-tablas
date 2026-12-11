@@ -71,6 +71,7 @@
   function applySettings() {
     const p = profile();
     const s = p ? p.settings : {};
+    window.setLang(s.lang || window.Store.data.lang || 'es');
     document.body.classList.toggle('dyslexia', !!s.dyslexia);
     document.body.classList.toggle('calm', !!s.calm);
     document.body.classList.toggle('easy', !!s.easy);
@@ -159,9 +160,19 @@
       h('h1', { class: 'logo' }, A.img('desert_island', 'logo-icon'), t('gameName')),
       mascot('parrot', t('who')),
       list,
+      langPicker(window.Store.data.lang || 'es', (code) => { window.Store.data.lang = code; window.Store.save(); showProfiles(); }, 'lang-home'),
       h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, A.img('locked'))));
   }
+
+  // Selector de idioma: botones con el nombre de cada idioma en su propia lengua.
+  function langPicker(current, onPick, cls) {
+    return h('div', { class: 'lang-pick ' + (cls || ''), role: 'group', 'aria-label': t('language') },
+      window.LANGS.map((l) => h('button', { class: 'lang-btn' + (l.code === current ? ' on' : ''), lang: l.code,
+        'aria-pressed': l.code === current ? 'true' : 'false',
+        onclick: () => { window.Sound.tap(); onPick(l.code); } }, l.name)));
+  }
   function applySettingsFor(p) {
+    window.setLang((p && p.settings.lang) || window.Store.data.lang || 'es');
     document.body.classList.toggle('dyslexia', !!(p && p.settings.dyslexia));
     document.body.classList.toggle('calm', !!(p && p.settings.calm));
     document.body.classList.toggle('easy', !!(p && p.settings.easy));
@@ -295,7 +306,7 @@
       h('div', { class: 'island-head' },
         h('div', { class: 'big-icon' }, A.theme(n)),
         h('div', { class: 'island-title' }, '×' + n),
-        h('div', { class: 'island-sub' }, th.label)),
+        h('div', { class: 'island-sub' }, t('th_' + n))),
       h('div', { class: 'levels' }, cards),
       mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true })));
   }
@@ -326,7 +337,7 @@
         window.ART.icon('clock', 'watch-clock'),
         h('div', null, h('div', { class: 'watch-title' }, t('watchTime')), h('div', { class: 'watch-secs' }, secs + ' s'))),
       h('button', { class: 'btn primary big-go' + REC, onclick: () => startRound(n, 3) }, t('go'))));
-    window.Voice.say(t('level3') + '. ' + t('watchTime') + ' ' + secs + ' segundos.');
+    window.Voice.say(t('level3') + '. ' + t('watchTime') + ' ' + t('secondsSpoken', { s: secs }));
   }
 
   /* ---------- ronda de juego ---------- */
@@ -360,7 +371,7 @@
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✔'];
     const pad = h('div', { class: 'keypad' }, keys.map((k) => h('button', {
       class: 'key' + (k === '✔' ? ' ok' : k === '⌫' ? ' del' : ''),
-      'aria-label': k === '⌫' ? 'borrar' : k === '✔' ? 'comprobar' : k,
+      'aria-label': k === '⌫' ? t('erase') : k === '✔' ? t('check') : k,
       onclick: () => press(k),
     }, k)));
 
@@ -690,7 +701,7 @@
     return h('div', { class: 'card' + (got ? '' : ' locked') + (cls ? ' ' + cls : ''), style: icStyle(n) },
       h('div', { class: 'card-icon' }, got ? A.theme(n) : '?'),
       h('div', { class: 'card-num' }, '×' + n),
-      h('div', { class: 'card-label' }, got ? th.label : ''));
+      h('div', { class: 'card-label' }, got ? t('th_' + n) : ''));
   }
 
   /* ---------- ajustes ---------- */
@@ -712,24 +723,33 @@
     // Selector de voz: solo voces en español de este dispositivo.
     const vs = window.Voice.list();
     const cur = window.Voice.current();
-    const voiceRow = vs.length > 1 ? h('div', { class: 'voice-pick' },
+    const voiceRow = vs.length > 0 ? h('div', { class: 'voice-pick' },
       h('span', { class: 'ticon' }, A.img('speaking_head')),
       (() => {
         const sel = h('select', { class: 'voice-select', 'aria-label': t('voiceChoose'), onchange: () => {
           p.settings.voiceName = sel.value; window.Store.save();
           window.Voice.say(t('voiceSample'), true);
         } }, vs.map((v) => {
-          const o = h('option', { value: v.name }, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*Spanish.*$/i, '') + ' · ' + v.lang);
+          const o = h('option', { value: v.name }, v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*(Spanish|English|Catalan|Galician|Basque).*$/i, '') + ' · ' + v.lang);
           if (cur && v.name === cur.name) o.selected = true;
           return o;
         }));
         return sel;
       })(),
       h('button', { class: 'btn ghost small', 'aria-label': t('voiceTry'), onclick: () => window.Voice.say(t('voiceSample'), true) }, '▶')) : null;
+    const langRow = h('div', { class: 'lang-row' },
+      h('div', { class: 'lang-title' }, A.img('world_map', 'ticon'), t('language')),
+      langPicker(window.LANG, (code) => {
+        p.settings.lang = code; window.Store.data.lang = code; delete p.settings.voiceName;
+        window.Store.save(); applySettings(); showMap(); showSettings();
+      }));
+    const noVoice = vs.length === 0 && 'speechSynthesis' in window ? h('div', { class: 'no-voice' }, t('noVoice')) : null;
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('gear', 'title-icon'), t('settings')),
+      langRow,
       list,
       voiceRow,
+      noVoice,
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost', onclick: showProfiles }, h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), h('span', null, t('changePlayer'))),
         h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),
