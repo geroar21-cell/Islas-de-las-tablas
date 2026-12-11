@@ -803,7 +803,7 @@
   const cardCount = (p) => metalCount(p, 1) + metalCount(p, 2) + metalCount(p, 3);
 
   // Evolución del objeto de cada isla (Bronce → Plata → Oro). Las que faltan usan un dibujo provisional.
-  const EVO = { 1: [1, 3] };
+  const EVO = { 1: [1, 3], 2: [1, 2, 3] };
   function cardArt(n, l) {
     if (EVO[n] && EVO[n].includes(l)) return A.img('evo_' + n + '_' + l, 'cc-evo ev' + l);
     if (l === 1) return A.theme(n, 'cc-obj ev1');
@@ -811,7 +811,7 @@
     return A.island(n);
   }
   function cardName(n, l) {
-    return l === 1 ? t('th_' + n) : l === 2 ? t('level2') : t('tableOf', { n });
+    return l === 3 ? t('tableOf', { n }) : t('level' + l);
   }
   function cardEl(n, l, p, cls, onclick) {
     const got = hasCard(p, n, l);
