@@ -705,8 +705,8 @@
       }
       p.perfectRounds = (p.perfectRounds || 0) + 1;
       if (!hadCard) { newCard = { n: r.n, l: r.level }; p.newCards = (p.newCards || 0) + 1; }
-      if (!hadCard && lockedAvatars(p).length > (p.chests || 0)) {
-        // El cofre no sale siempre: cada 2–5 niveles superados (al azar).
+      if (lockedAvatars(p).length > (p.chests || 0)) {
+        // El cofre sale al superar niveles, nuevos o repetidos: cada 2–5 niveles superados (al azar).
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
         p.chestIn--;
         if (p.chestIn === 0) {
