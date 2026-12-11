@@ -1069,16 +1069,16 @@ body.calm .sea::after { animation: none; opacity: .6; }
 .cc.bronze { --k: 16%; } .cc.silver { --k: 28%; } .cc.gold { --k: 42%; }
 .cc { --pa: color-mix(in srgb, var(--ic) var(--k, 20%), #fff); --pb: color-mix(in srgb, var(--ic) calc(var(--k, 20%) * .45), #fff); }
 .cc .cc-art { background-color: var(--pb); }
-.cc .cc-art.pat-1 { background-image: radial-gradient(circle, var(--pa) 22%, transparent 24%); background-size: 18px 18px; }
-.cc .cc-art.pat-2 { background-image: repeating-linear-gradient(45deg, var(--pa) 0 8px, transparent 8px 18px); }
-.cc .cc-art.pat-3 { background-image: conic-gradient(from 45deg, var(--pa) 25%, transparent 0 50%, var(--pa) 0 75%, transparent 0); background-size: 20px 20px; }
-.cc .cc-art.pat-4 { background-image: repeating-linear-gradient(90deg, var(--pa) 0 10px, transparent 10px 20px); }
-.cc .cc-art.pat-5 { background-image: repeating-conic-gradient(from 0deg at 50% 55%, var(--pa) 0 10deg, transparent 10deg 20deg); }
-.cc .cc-art.pat-6 { background-image: repeating-radial-gradient(circle at 50% 110%, var(--pa) 0 9px, transparent 9px 20px); }
-.cc .cc-art.pat-7 { background-image: linear-gradient(135deg, var(--pa) 25%, transparent 25%), linear-gradient(225deg, var(--pa) 25%, transparent 25%); background-size: 22px 22px; }
-.cc .cc-art.pat-8 { background-image: linear-gradient(var(--pa) 2px, transparent 2px), linear-gradient(90deg, var(--pa) 2px, transparent 2px); background-size: 16px 16px; }
-.cc .cc-art.pat-9 { background-image: radial-gradient(circle at 25% 25%, var(--pa) 18%, transparent 19%), radial-gradient(circle at 75% 75%, var(--pa) 18%, transparent 19%); background-size: 28px 28px; }
-.cc .cc-art.pat-10 { background-image: radial-gradient(circle, transparent 38%, var(--pa) 40% 52%, transparent 54%); background-size: 24px 24px; }
+.cc .cc-art.pat-1, .modal.table-modal.pat-1 { background-image: radial-gradient(circle, var(--pa) 22%, transparent 24%); background-size: 18px 18px; }
+.cc .cc-art.pat-2, .modal.table-modal.pat-2 { background-image: repeating-linear-gradient(45deg, var(--pa) 0 8px, transparent 8px 18px); }
+.cc .cc-art.pat-3, .modal.table-modal.pat-3 { background-image: conic-gradient(from 45deg, var(--pa) 25%, transparent 0 50%, var(--pa) 0 75%, transparent 0); background-size: 20px 20px; }
+.cc .cc-art.pat-4, .modal.table-modal.pat-4 { background-image: repeating-linear-gradient(90deg, var(--pa) 0 10px, transparent 10px 20px); }
+.cc .cc-art.pat-5, .modal.table-modal.pat-5 { background-image: repeating-conic-gradient(from 0deg at 50% 55%, var(--pa) 0 10deg, transparent 10deg 20deg); }
+.cc .cc-art.pat-6, .modal.table-modal.pat-6 { background-image: repeating-radial-gradient(circle at 50% 110%, var(--pa) 0 9px, transparent 9px 20px); }
+.cc .cc-art.pat-7, .modal.table-modal.pat-7 { background-image: linear-gradient(135deg, var(--pa) 25%, transparent 25%), linear-gradient(225deg, var(--pa) 25%, transparent 25%); background-size: 22px 22px; }
+.cc .cc-art.pat-8, .modal.table-modal.pat-8 { background-image: linear-gradient(var(--pa) 2px, transparent 2px), linear-gradient(90deg, var(--pa) 2px, transparent 2px); background-size: 16px 16px; }
+.cc .cc-art.pat-9, .modal.table-modal.pat-9 { background-image: radial-gradient(circle at 25% 25%, var(--pa) 18%, transparent 19%), radial-gradient(circle at 75% 75%, var(--pa) 18%, transparent 19%); background-size: 28px 28px; }
+.cc .cc-art.pat-10, .modal.table-modal.pat-10 { background-image: radial-gradient(circle, transparent 38%, var(--pa) 40% 52%, transparent 54%); background-size: 24px 24px; }
 /* el marco interior lleva el color de la tabla */
 .cc:not(.locked) .cc-art { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--ic) 55%, #fff); }
 .cc.gold:not(.locked) .cc-art { box-shadow: inset 0 0 0 3px #f7d64a, inset 0 0 0 6px color-mix(in srgb, var(--ic) 60%, #fff); }
@@ -1134,3 +1134,29 @@ body.calm .pflag2-in { animation: none; }
 /* ===== v23 · las banderas se clavan en tierra libre de cada isla; se deja sitio a la derecha para que no se corten ===== */
 .islands { padding-right: 40px; }
 @media (max-width: 520px) { .islands { padding-right: 34px; column-gap: 14px; } }
+
+/* ===== v24 · apartado «Tablas» del menú y tabla ambientada con el color de su isla ===== */
+.tables-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 14px 0 18px; width: 100%; }
+@media (max-width: 520px) { .tables-grid { grid-template-columns: repeat(2, 1fr); } }
+.tt-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 96px; padding: 8px 4px;
+  border: 0; border-radius: 20px; cursor: pointer; font: inherit; overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--ic) 55%, #fff), var(--ic) 70%);
+  box-shadow: inset 0 -5px 0 rgba(0,0,0,.14), inset 0 0 0 2px rgba(0,0,0,.06), 0 4px 10px rgba(0,0,0,.12); transition: transform .12s; }
+.tt-tile:active { transform: translateY(3px) scale(.97); }
+.tt-tile .tt-obj { width: 44px; height: 44px; flex: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.tt-num { font-size: 26px; line-height: 1; font-weight: 900; color: var(--ic-on, #fff); text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+@media (max-width: 520px) { .tt-tile { flex-direction: row; gap: 8px; min-height: 68px; } .tt-num { font-size: 30px; } }
+
+.modal.table-modal { --tc: color-mix(in srgb, var(--ic) 55%, var(--ic-ink, var(--ic))); --pa: color-mix(in srgb, var(--tc) 15%, #fff); --pb: color-mix(in srgb, var(--tc) 6%, #fff);
+  position: relative; overflow: hidden; background-color: var(--pb); border: 6px solid color-mix(in srgb, var(--ic) 60%, var(--ic-ink, var(--ic))); }
+.table-modal > * { position: relative; }
+.table-modal .tm-mark { position: absolute; right: -6px; bottom: -34px; font-size: 150px; font-weight: 900; line-height: 1;
+  color: var(--tc); opacity: .14; pointer-events: none; }
+.table-modal .tm-title { gap: 10px; color: var(--ic-ink, var(--ic)); }
+.table-modal .tm-obj { width: 52px; height: 52px; flex: none; }
+.table-modal .trow { background: rgba(255,255,255,.9); box-shadow: 0 2px 0 color-mix(in srgb, var(--tc) 25%, transparent); }
+.table-modal .trow:nth-child(odd) { background: color-mix(in srgb, var(--tc) 18%, #fff); }
+.table-modal .trow .tr { color: var(--ic-ink, var(--ic)); }
+.table-modal .trow.now { background: #fff; }
+.table-modal .tm-btns { display: flex; justify-content: center; gap: 12px; }
+.table-modal .btn.primary { background: var(--ic); color: var(--ic-on, #fff); }

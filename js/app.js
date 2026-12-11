@@ -92,8 +92,8 @@
   }
 
   /* ---------- superposiciones ---------- */
-  function openOverlay(content, cls) {
-    overlay.replaceChildren(h('div', { class: 'modal ' + (cls || '') }, content));
+  function openOverlay(content, cls, style) {
+    overlay.replaceChildren(h('div', { class: 'modal ' + (cls || ''), style }, content));
     overlay.classList.add('open');
   }
   function closeOverlay() {
@@ -246,6 +246,7 @@
         h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
           h('span', { class: 'avatar-sm' }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
+      h('button', { class: 'icon-btn', title: t('tables'), 'aria-label': t('tables'), onclick: () => { window.Sound.tap(); showTables(); } }, A.img('input_numbers')),
       h('button', { class: 'icon-btn medal-btn' + (unseenCount(p) ? ' has-new' : ''), title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
       h('button', { class: 'icon-btn', title: t('album'), 'aria-label': t('album'), onclick: showAlbum }, A.img('flower_playing_cards')),
       h('button', { class: 'icon-btn', title: t('settings'), 'aria-label': t('settings'), onclick: showSettings }, A.img('gear')));
@@ -377,16 +378,31 @@
       onclick: () => { window.Sound.tap(); showTable(n, typeof k === 'function' ? k() : k); } },
       h('span', { class: 'tb-grid', 'aria-hidden': 'true' }, '×' + n), h('span', { class: 'tb-lbl' }, t('tableBtn')));
   }
-  function showTable(n, k) {
+  // Todas las tablas, cada una con el color y el objeto de su isla.
+  function showTables() {
+    openOverlay([
+      h('div', { class: 'modal-title' }, A.img('input_numbers', 'title-icon'), t('tables')),
+      h('div', { class: 'tables-grid' }, range(1, 10).map((n) => h('button', {
+        class: 'tt-tile', style: icStyle(n), 'aria-label': t('tableTitle', { n }),
+        onclick: () => { window.Sound.tap(); showTable(n, null, showTables); },
+      }, A.theme(n, 'tt-obj'), h('span', { class: 'tt-num' }, '×' + n)))),
+      h('button', { class: 'btn primary', onclick: closeOverlay }, t('ok')),
+    ], 'tables-modal');
+  }
+  // onBack: si se abrió desde la lista de tablas, la flecha vuelve a ella.
+  function showTable(n, k, onBack) {
     const rows = range(1, 10).map((i) => h('div', { class: 'trow' + (i === k ? ' now' : ''),
       onclick: () => window.Voice.say(n + ' × ' + i + ' = ' + n * i) },
       h('span', { class: 'ta' }, n), h('span', { class: 'tx' }, '×'), h('span', { class: 'tb' }, i),
       h('span', { class: 'tx' }, '='), h('span', { class: 'tr' }, n * i)));
     openOverlay([
-      h('div', { class: 'modal-title' }, t('tableTitle', { n })),
-      h('div', { class: 'ttable', style: icStyle(n) }, rows),
-      h('button', { class: 'btn primary', onclick: closeOverlay }, t('ok')),
-    ], 'table-modal');
+      h('div', { class: 'tm-mark', 'aria-hidden': 'true' }, '×' + n),
+      h('div', { class: 'modal-title tm-title' }, A.theme(n, 'tm-obj'), t('tableTitle', { n })),
+      h('div', { class: 'ttable' }, rows),
+      h('div', { class: 'tm-btns' },
+        onBack ? h('button', { class: 'btn', 'aria-label': t('back'), onclick: onBack }, A.img('left_arrow', 'bi')) : null,
+        h('button', { class: 'btn primary', onclick: closeOverlay }, t('ok'))),
+    ], 'table-modal pat-' + n, icStyle(n));
   }
 
   function warnSkip(n, l, rec) {
