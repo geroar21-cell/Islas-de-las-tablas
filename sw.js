@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-455421dddf';
+const CACHE = 'islas-3ce5d0c8f9';
 const FILES = [
   './',
   'index.html',
@@ -228,7 +228,8 @@ const FILES = [
   'fonts/nunito-latin-800-normal.woff2',
   'fonts/nunito-latin-900-normal.woff2',
   'fonts/opendyslexic-latin-400-normal.woff2',
-  'fonts/opendyslexic-latin-700-normal.woff2'
+  'fonts/opendyslexic-latin-700-normal.woff2',
+  'fonts/spicyrice-latin-400-normal.woff2'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

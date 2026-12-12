@@ -107,11 +107,11 @@ js/app.js       pantallas y lógica del juego
 js/teacher.js   panel docente
 sw.js           modo sin conexión (generado con tools/build-sw.py)
 manifest.webmanifest  instalación como aplicación
-fonts/          Nunito y OpenDyslexic (licencia SIL OFL)
+fonts/          Nunito, Spicy Rice (rótulo) y OpenDyslexic (licencia SIL OFL)
 img/            imágenes 3D (Microsoft Fluent Emoji, licencia MIT)
 ```
 
 ## Créditos
 
 - Imágenes 3D: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), licencia MIT (`img/LICENSE-FluentEmoji.txt`).
-- Tipografías: Nunito y OpenDyslexic, licencia SIL Open Font License (`fonts/`).
+- Tipografías: Nunito, Spicy Rice (rótulo del nombre) y OpenDyslexic, licencia SIL Open Font License (`fonts/`).

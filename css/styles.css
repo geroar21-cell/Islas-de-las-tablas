@@ -2,6 +2,7 @@
 @font-face { font-family: 'Nunito'; src: url('../fonts/nunito-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Nunito'; src: url('../fonts/nunito-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 @font-face { font-family: 'Nunito'; src: url('../fonts/nunito-latin-900-normal.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'SpicyRice'; src: url('../fonts/spicyrice-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'OpenDyslexic'; src: url('../fonts/opendyslexic-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'OpenDyslexic'; src: url('../fonts/opendyslexic-latin-700-normal.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
 
@@ -1392,3 +1393,13 @@ body.calm .csky-swirl::before, body.calm .csky-swirl::after { animation: none; }
 .cpath-fog { display: none; }
 .cpath-funnel { -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
 @media (max-width: 520px) { .csky-swirl { width: 300px; height: 300px; margin: -150px 0 0 -150px; } .csky-swirl::before { inset: 40px; } .csky-swirl::after { inset: 85px; } }
+
+/* v35 rótulo del nombre del juego (fuente Spicy Rice, licencia OFL) */
+.logo-txt { position: relative; display: inline-block; font-family: 'SpicyRice', 'Nunito', sans-serif; font-weight: 400; letter-spacing: .02em;
+  line-height: 1.15; padding: 0 .08em .12em; word-spacing: .22em; text-align: center; }
+.logo-txt .lt-bk { position: absolute; left: .08em; right: .08em; top: 0; color: #163a5c; -webkit-text-stroke: .2em #163a5c; }
+.logo-txt .lt-fg { position: relative; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.logo-txt.lt-a .lt-fg { background-image: linear-gradient(#8ee6f7, #21a6d2 55%, #137fb0); }
+.logo-txt.lt-a .lt-bk { text-shadow: 0 .12em 0 #f2c46d, 0 .16em 0 #c99743, 0 .24em .2em rgba(0, 0, 0, .18); }
+.logo-txt.lt-b .lt-fg { background-image: repeating-linear-gradient(176deg, rgba(150, 95, 30, 0) 0 .11em, rgba(150, 95, 30, .2) .11em .15em), linear-gradient(#fff3cc, #f6cf7b 55%, #e2a447); }
+.logo-txt.lt-b .lt-bk { text-shadow: 0 .12em 0 #21a6d2, 0 .16em 0 #137fb0, 0 .24em .2em rgba(0, 0, 0, .18); }
