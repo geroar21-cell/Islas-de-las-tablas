@@ -177,7 +177,12 @@
         h('span', { class: 'logo-txt lt-w', 'aria-hidden': 'true' }, h('span', { class: 'lt-bk' }, t('gameName')), h('span', { class: 'lt-fg' }, t('gameName')), h('span', { class: 'lt-hl' }, t('gameName')))),
       mascot('parrot', t('who')),
       list,
-      langPicker(window.Store.data.lang || 'es', (code) => { window.Store.data.lang = code; window.Store.save(); showProfiles(); }, 'lang-home'),
+      langPicker(window.Store.data.lang || 'es', (code) => {
+        // El idioma del menú principal manda en todo: también en los perfiles ya creados.
+        window.Store.data.lang = code;
+        window.Store.data.profiles.forEach((pr) => { if (pr.settings && pr.settings.lang !== code) { pr.settings.lang = code; delete pr.settings.voiceName; } });
+        window.Store.save(); showProfiles();
+      }, 'lang-home'),
       h('button', { class: 'teacher-btn', title: t('teacher'), 'aria-label': t('teacher'), onclick: () => window.Teacher.open() }, A.img('locked'))));
   }
 
