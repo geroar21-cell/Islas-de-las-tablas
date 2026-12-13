@@ -1209,11 +1209,14 @@
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
   // Lo que pide cada nivel: aciertos, segundos, tablas que salen y proporción de preguntas con hueco.
   function chaosCfg(L) {
-    const target = Math.min(10 + 2 * (L - 1), 30) + Math.max(0, Math.min(L - 15, 10));
-    const spa = Math.max(2.5, 8 - 0.4 * (L - 1));
+    // Pocas preguntas más (de 10 a 15, una más cada 3 niveles) y, sobre todo, menos tiempo por respuesta:
+    // de 8 s en el nivel 1 hasta un mínimo razonable de 3 s.
+    const target = Math.min(10 + Math.floor((L - 1) / 3), 15);
+    const spa = Math.max(3, 8 - 0.35 * (L - 1));
     const secs = Math.max(30, Math.round((target * spa) / 5) * 5);
     const tables = L === 1 ? [2, 3, 4, 5] : L <= 4 ? range(2, 4 + L) : range(2, 9);
-    const gap = L < 6 ? 0 : Math.min(0.1 + 0.04 * (L - 6), 0.35);
+    // Las de hueco (7 × _ = 56) aparecen en el nivel 6 y siguen creciendo hasta la mitad de las preguntas.
+    const gap = L < 6 ? 0 : Math.min(0.1 + 0.03 * (L - 6), 0.5);
     return { target, secs, tables, gap, gapFirst: L >= 10 };
   }
   const chaosSecs = (cfg) => (isCalm() ? Math.round((cfg.secs * 1.5) / 5) * 5 : cfg.secs);
