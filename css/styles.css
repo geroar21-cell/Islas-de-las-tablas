@@ -1466,7 +1466,14 @@ button.cstone { border: 0; padding: 0; font: inherit; cursor: pointer; }
 .bi-stage.zoom-in { animation: bi-zoom .85s cubic-bezier(.2, .8, .25, 1) both; }
 @keyframes bi-zoom { from { transform: scale(.32); opacity: 0; filter: blur(2px); } 60% { opacity: 1; filter: none; } to { transform: scale(1); } }
 .bi-stop { position: absolute; transform: translate(-50%, -50%); border: 0; background: none; padding: 0; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 2; font: inherit; }
+  display: block; z-index: 2; font: inherit; width: 76px; height: 76px; }
+.bi-stop .bi-info { position: absolute; white-space: nowrap; }
+.bi-stop.at-r .bi-info { left: 92%; top: 50%; transform: translateY(-40%); }
+.bi-stop.at-l .bi-info { right: 92%; top: 50%; transform: translateY(-40%); }
+.bi-stop.at-b .bi-info { top: 96%; left: 50%; transform: translateX(-50%); }
+.bi-stop.at-t .bi-info { bottom: 88%; left: 50%; transform: translateX(-50%); }
+.bi-stop.at-br .bi-info { top: 78%; left: 62%; }
+.bi-stop.at-bl .bi-info { top: 78%; right: 62%; }
 .bi-stop .bi-medal { width: 76px; height: 76px; filter: drop-shadow(0 5px 6px rgba(60, 40, 10, .35)); transition: transform .15s; }
 .bi-stop:hover .bi-medal, .bi-stop:focus-visible .bi-medal { transform: scale(1.08); }
 .bi-stop.now .bi-medal { animation: bi-bob 1.8s ease-in-out infinite; }
@@ -1480,10 +1487,13 @@ body.calm .bi-stop.now .bi-medal { animation: none; }
 .bi-time, .bi-best { display: flex; align-items: center; gap: 3px; font-size: 12px; color: #8a6420; }
 .bi-time .art, .bi-best .best-icon { width: 14px; height: 14px; }
 .bi-stop.now .bi-info { box-shadow: 0 0 0 3px #ff9a62, 0 3px 10px rgba(60, 40, 10, .18); }
-.bi-av { position: absolute; z-index: 3; transform: translate(-50%, -150%); pointer-events: none; }
+.bi-av { position: absolute; z-index: 3; transform: translate(-118%, -112%); pointer-events: none; }
 .bi-av .avatar { width: 50px; height: 50px; --rw: 3px; display: flex; }
 .bi-av.walk { transition: left 1.6s ease-in-out, top 1.6s ease-in-out; animation: bi-hop .4s ease-in-out 4; }
-@keyframes bi-hop { 50% { transform: translate(-50%, -165%); } }
+@keyframes bi-hop { 50% { transform: translate(-118%, -127%); } }
+.bi-av.av-r { transform: translate(18%, -112%); }
+.bi-av.av-r.walk { animation-name: bi-hop-r; }
+@keyframes bi-hop-r { 50% { transform: translate(18%, -127%); } }
 @media (min-width: 900px) {
   .big-isle .bi-wrap { flex-direction: row; justify-content: center; align-items: center; gap: 40px; }
   .big-isle .bi-side { order: 2; max-width: 320px; }

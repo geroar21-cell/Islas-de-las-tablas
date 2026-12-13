@@ -352,7 +352,19 @@
   }
 
   // Islas con dibujo grande: dónde cae cada nivel sobre el camino (x, y en % del dibujo, de 3:4).
-  const BIG_ISLE = { 1: [[48, 75], [60, 47], [48, 25]], 2: [[44, 77], [40, 50], [50, 23]], 10: [[62, 81], [35, 52], [63, 24]] };
+  const BIG_ISLE = {
+    // [x, y, lado de la información] en % de la imagen: r, l, b (abajo)… para no tapar la meta ni lo importante.
+    1: [[48, 70, 'r'], [60, 44, 'r'], [45, 26, 'l']],
+    2: [[44, 72, 'r'], [40, 47, 'r'], [50, 27, 'r']],
+    3: [[55, 73, 'r'], [40, 50, 'r'], [55, 32, 'r']],
+    4: [[45, 73, 'l'], [62, 50, 'l'], [56, 31, 'r']],
+    5: [[32, 72, 'b'], [55, 53, 'r'], [50, 33, 'r']],
+    6: [[42, 76, 'r'], [44, 53, 'r'], [52, 32, 'r']],
+    7: [[42, 78, 'r'], [56, 56, 'r'], [50, 36, 'r']],
+    8: [[40, 77, 'r'], [60, 54, 'r'], [64, 31, 'r']],
+    9: [[45, 76, 'r'], [32, 52, 'r'], [42, 32, 'l']],
+    10: [[62, 78, 'r'], [35, 52, 'r'], [58, 33, 'r']],
+  };
   function showIsland(n, fromMap) {
     const p = profile();
     const pr = p.progress[n];
@@ -402,7 +414,7 @@
     const stops = [1, 2, 3].map((l) => {
       const lv = pr.levels[l];
       return h('button', {
-        class: 'bi-stop lv-' + METALS[l] + (lv.passed ? ' passed' : '') + (l === rec ? ' now' + REC : ''),
+        class: 'bi-stop lv-' + METALS[l] + ' at-' + (pts[l - 1][2] || 'r') + (lv.passed ? ' passed' : '') + (l === rec ? ' now' + REC : ''),
         style: { left: pts[l - 1][0] + '%', top: pts[l - 1][1] + '%' },
         'aria-label': t('level' + l) + ' · ' + t('diff' + l),
         onclick: () => play(l),
@@ -419,7 +431,9 @@
     const seen = (p.isleSeen = p.isleSeen || {})[n];
     const from = seen && seen < at ? seen : at;
     const pos = (l) => ({ left: pts[l - 1][0] + '%', top: pts[l - 1][1] + '%' });
-    const av = h('div', { class: 'bi-av', style: pos(from), 'aria-hidden': 'true' },
+    // El avatar se pone al lado contrario de la información de su parada.
+    const avSide = (l) => (pts[l - 1][2] === 'l' ? ' av-r' : '');
+    const av = h('div', { class: 'bi-av' + avSide(from), style: pos(from), 'aria-hidden': 'true' },
       h('span', { class: 'avatar av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)));
     if (seen !== at) { p.isleSeen[n] = at; window.Store.save(); }
     const stage = h('div', { class: 'bi-stage' + (fromMap && !isCalm() ? ' zoom-in' : '') },
@@ -436,7 +450,7 @@
         stage)));
     if (from !== at) {
       // Camina de la parada anterior a la nueva.
-      const id = setTimeout(() => { av.classList.add('walk'); Object.assign(av.style, pos(at)); }, fromMap ? 900 : 500);
+      const id = setTimeout(() => { av.classList.add('walk'); av.classList.toggle('av-r', !!avSide(at)); Object.assign(av.style, pos(at)); }, fromMap ? 900 : 500);
       cleanupFns.push(() => clearTimeout(id));
     }
   }
