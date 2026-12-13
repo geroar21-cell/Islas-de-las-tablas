@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-dac56c9033';
+const CACHE = 'islas-6f4b98f79e';
 const FILES = [
   './',
   'index.html',
@@ -24,6 +24,7 @@ const FILES = [
   'img/av_axolotl.webp',
   'img/av_bat.webp',
   'img/av_bear.webp',
+  'img/av_capybara.webp',
   'img/av_chameleon.webp',
   'img/av_crab.webp',
   'img/av_crane.webp',
@@ -31,7 +32,9 @@ const FILES = [
   'img/av_dolphin.webp',
   'img/av_eagle.webp',
   'img/av_elephant.webp',
+  'img/av_elephant2.webp',
   'img/av_flamingo.webp',
+  'img/av_giraffe.webp',
   'img/av_goat.webp',
   'img/av_gorilla.webp',
   'img/av_hedgehog.webp',
@@ -46,6 +49,7 @@ const FILES = [
   'img/av_otter.webp',
   'img/av_owl.webp',
   'img/av_peacock.webp',
+  'img/av_penguin.webp',
   'img/av_puffer.webp',
   'img/av_redpanda.webp',
   'img/av_seahorse.webp',
