@@ -1226,6 +1226,14 @@
     return p.chaos;
   }
   const chaosOpen = (p) => conqueredCount(p) >= 10;
+  // Mejor marca de cada nivel superado: vidas que quedaron (más es mejor) y, a igualdad, el tiempo (menos es mejor).
+  const chaosScore = (cd, L) => (cd.scores && cd.scores[L]) || null;
+  const betterScore = (a, b) => !b || a.lives > b.lives || (a.lives === b.lives && a.ms < b.ms);
+  function scoreEl(sc, cls) {
+    return h('span', { class: 'cscore ' + (cls || '') },
+      h('span', { class: 'cscore-h' }, [1, 2, 3].map((i) => A.img(i <= sc.lives ? 'red_heart' : 'broken_heart', 'heart'))),
+      h('b', null, Math.max(1, Math.round(sc.ms / 1000)) + ' s'));
+  }
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
   // Lo que pide cada nivel: aciertos, segundos, tablas que salen y proporción de preguntas con hueco.
   function chaosCfg(L) {
@@ -1292,7 +1300,7 @@
   // Camino en espiral que sube por el remolino: una piedra por nivel, desde el 1. Se puede deslizar para
   // ver todo el avance; al abrir, se centra en el nivel actual. Por arriba se pierde entre la niebla.
   const CP_W = 340, CP_STEP = 66, CP_BASE = 175, CP_TOP = 70;
-  function chaosPath(cd, p) {
+  function chaosPath(cd, p, sel, onPick) {
     const L = cd.level;
     const N = L + 4;
     const H = CP_BASE + (N - 1) * CP_STEP + CP_TOP;
@@ -1311,9 +1319,16 @@
     const stones = pts.map((q) => {
       const st = q.n < L ? 'done' : q.n === L ? 'now' : 'next';
       const ahead = q.n - L;
-      return h('div', { class: 'cstone ' + st, style: { left: q.x + 'px', top: q.y + 'px', opacity: ahead >= 3 ? (ahead === 3 ? 0.7 : 0.4) : 1 } },
+      const sc = st === 'done' ? chaosScore(cd, q.n) : null;
+      const can = q.n <= L;
+      return h(can ? 'button' : 'div', {
+        class: 'cstone ' + st + (q.n === sel ? ' sel' : ''), 'data-n': q.n,
+        'aria-label': can ? t('chaosLevel', { n: q.n }) : null,
+        style: { left: q.x + 'px', top: q.y + 'px', opacity: ahead >= 3 ? (ahead === 3 ? 0.7 : 0.4) : 1 },
+        onclick: can ? () => onPick(q.n) : null },
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
+        sc ? h('span', { class: 'cs-hearts' }, [1, 2, 3].map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
         st === 'now' ? h('span', { class: 'cs-av av-medal', style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
@@ -1322,32 +1337,50 @@
       svg, stones);
     const sc = h('div', { class: 'cpath' }, inner);
     // Centrar en el nivel actual (algo por debajo de la mitad, para ver lo que viene).
-    const cur = pts[L - 1];
+    const cur = pts[(sel || L) - 1];
     requestAnimationFrame(() => { sc.scrollTop = Math.max(0, cur.y - sc.clientHeight * 0.58); });
     return sc;
   }
-  function showChaosHome() {
+  function showChaosHome(sel) {
     const p = profile();
     const cd = chaosData(p);
-    const cfg = chaosCfg(cd.level);
+    sel = Math.min(Math.max(1, sel || cd.level), cd.level);
+    const side = h('div', { class: 'chaos-side' });
+    const fillSide = () => {
+      const cfg = chaosCfg(sel);
+      const sc = chaosScore(cd, sel);
+      side.replaceChildren(
+        h('div', { class: 'chaos-goal' + (sel < cd.level ? ' replay' : '') },
+          h('div', { class: 'cg-level' }, t('chaosLevel', { n: sel })),
+          h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
+          h('div', { class: 'cg-lives', 'aria-label': t('lives') + ': 3' }, [1, 2, 3].map(() => A.img('red_heart', 'heart'))),
+          sc ? h('div', { class: 'cg-best' }, A.img('trophy', 'tiny'), h('span', null, t('levelBest')), scoreEl(sc)) : null),
+        cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
+          h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
+          h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
+        h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')),
+        cd.level > 1 ? h('div', { class: 'chaos-tip' }, t('chaosReplayTip')) : null);
+    };
+    const pick = (n) => {
+      window.Sound.tap();
+      sel = n;
+      document.querySelectorAll('.cstone.sel').forEach((e) => e.classList.remove('sel'));
+      const b = document.querySelector('.cstone[data-n="' + n + '"]');
+      if (b) b.classList.add('sel');
+      fillSide();
+      const cfg = chaosCfg(sel);
+      window.Voice.say(t('chaosLevel', { n: sel }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
+    };
+    fillSide();
     screen(h('div', { class: 'screen screen-chaos' },
       chaosSky(false),
       topBar(showMap),
       h('div', { class: 'chaos-hero' },
         h('h2', { class: 'chaos-title' }, t('chaosName')),
         h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))),
-      h('div', { class: 'chaos-main' },
-      chaosPath(cd, p),
-      h('div', { class: 'chaos-side' },
-      h('div', { class: 'chaos-goal' },
-        h('div', { class: 'cg-level' }, t('chaosLevel', { n: cd.level })),
-        h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
-        h('div', { class: 'cg-lives', 'aria-label': t('lives') + ': 3' }, [1, 2, 3].map(() => A.img('red_heart', 'heart')))),
-      cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
-        h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
-        h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
-      h('button', { class: 'btn primary big-go' + REC, onclick: startChaos }, t('go'))))));
-    window.Voice.say(t('chaosLevel', { n: cd.level }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
+      h('div', { class: 'chaos-main' }, chaosPath(cd, p, sel, pick), side)));
+    const cfg = chaosCfg(sel);
+    window.Voice.say(t('chaosLevel', { n: sel }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
   }
 
   function chaosQuestion(cs, p) {
@@ -1390,12 +1423,13 @@
     return h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, text));
   }
 
-  function startChaos() {
+  function startChaos(lvl) {
     const p = profile();
     const cd = chaosData(p);
-    const cfg = chaosCfg(cd.level);
+    const L = Math.min(Math.max(1, typeof lvl === 'number' ? lvl : cd.level), cd.level);
+    const cfg = chaosCfg(L);
     chaos = {
-      L: cd.level, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, lost: 0, streak: 0, best: 0, fails: 0,
+      L, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, lost: 0, streak: 0, best: 0, fails: 0,
       elapsed: 0, last: performance.now(), locked: false, done: false, input: '', recent: [], q: null, choiceMode: !!p.choices,
     };
     cd.plays = (cd.plays || 0) + 1;
@@ -1424,7 +1458,7 @@
     screen(h('div', { class: 'screen screen-game chaos-game' },
       chaosSky(true),
       h('header', { class: 'game-top' },
-        h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { chaos.done = true; showChaosHome(); } }, '✖'),
+        h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { chaos.done = true; showChaosHome(chaos.L); } }, '✖'),
         heartsEl,
         h('div', { class: 'timer-wrap' }, timerEl, timerBar),
         h('button', { class: 'icon-btn', 'aria-label': t('sound'), onclick: toggleSoundBtn }, A.img(p.settings.sound ? 'speaker_high_volume' : 'muted_speaker'))),
@@ -1579,13 +1613,24 @@
       cd.bestStreak = cs.best;
     }
     if (why === 'win') {
+      const replay = cs.L < cd.level;
       const prevRank = rankIdx(cd.best);
       cd.best = Math.max(cd.best, cs.L);
-      cd.level = cs.L + 1;
+      cd.level = Math.max(cd.level, cs.L + 1);
       if (rankIdx(cd.best) > prevRank) res.newRank = true;
       if (!cs.lost) flags(p).chaosLives = true;
-      if (lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; res.chest = true; }
-    }
+      const sc = { lives: res.lives, ms: res.timeMs };
+      const prev = chaosScore(cd, cs.L);
+      if (betterScore(sc, prev)) {
+        cd.scores = cd.scores || {};
+        cd.scores[cs.L] = sc;
+        if (prev) res.newLevelBest = prev;
+      }
+      res.levelBest = chaosScore(cd, cs.L);
+      res.replay = replay;
+      // Los cofres solo por niveles nuevos: repetir el nivel 1 una y otra vez no los da.
+      if (!replay && lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; res.chest = true; }
+    } else res.levelBest = chaosScore(cd, cs.L);
     window.Store.save();
     res.medals = checkMedals();
     showChaosResult(res);
@@ -1600,6 +1645,10 @@
         h('span', { class: 'chip good' }, '✔ ' + res.ok + '/' + res.target),
         h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), res.streak),
         h('span', { class: 'chip' }, [1, 2, 3].map((i) => A.img(i <= res.lives ? 'red_heart' : 'broken_heart', 'chip-icon')))),
+      res.newLevelBest ? h('div', { class: 'record-banner' },
+        h('span', { class: 'record-title' }, A.img('trophy', 'record-icon'), t('newLevelBest')),
+        h('span', { class: 'record-sub' }, scoreEl(res.newLevelBest, 'old'), ' → ', scoreEl(res.levelBest))) :
+      res.levelBest ? h('div', { class: 'cg-best res-best' }, A.img('trophy', 'tiny'), h('span', null, t('levelBest')), scoreEl(res.levelBest)) : null,
       res.newStreak ? h('div', { class: 'record-banner' },
         h('span', { class: 'record-title' }, A.img('fire', 'record-icon'), t('newBestStreak')),
         h('span', { class: 'record-sub' }, h('s', null, res.newStreak.prev), ' → ', h('b', null, res.streak))) : null,
@@ -1618,9 +1667,11 @@
       h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, t('chaosName')), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
       body,
       h('div', { class: 'actions' },
-        h('button', { class: 'btn primary' + REC, onclick: startChaos },
+        h('button', { class: 'btn primary' + REC, onclick: () => startChaos(win ? res.L + 1 : res.L) },
           win ? A.img('cyclone', 'bi') : A.img('counterclockwise_arrows_button', 'bi'),
-          h('span', { class: 'lbl' }, win ? t('chaosLevel', { n: cd.level }) : t('retry'))),
+          h('span', { class: 'lbl' }, win ? t('chaosLevel', { n: res.L + 1 }) : t('retry'))),
+        win ? h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => startChaos(res.L) }, A.img('counterclockwise_arrows_button', 'bi')) : null,
+        h('button', { class: 'btn ghost', 'aria-label': t('chaosName'), onclick: () => showChaosHome(win ? res.L + 1 : res.L) }, A.img('cyclone', 'bi')),
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi')))));
     if (win) { window.Sound.win(); confetti(); }
     showMedalToasts(res.medals);

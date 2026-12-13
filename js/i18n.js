@@ -807,6 +807,16 @@ Object.assign(window.I18N.pt, {
   hint8: '×8 é dobro, dobro e dobro: {k} → {d} → {q} → {c}', hint9: '×9 é ×10 menos uma vez: {t} − {k} = {c}',
 });
 
+/* Repetir niveles del caos y mejor marca por nivel */
+Object.assign(window.I18N.es, { levelBest: 'Tu mejor marca', newLevelBest: '¡Mejor marca en este nivel!', chaosReplayTip: 'Toca una piedra para repetir un nivel' });
+Object.assign(window.I18N.en, { levelBest: 'Your best', newLevelBest: 'New best on this level!', chaosReplayTip: 'Tap a stone to replay a level' });
+Object.assign(window.I18N.ca, { levelBest: 'La teva millor marca', newLevelBest: 'Millor marca en aquest nivell!', chaosReplayTip: 'Toca una pedra per repetir un nivell' });
+Object.assign(window.I18N.gl, { levelBest: 'A túa mellor marca', newLevelBest: 'Mellor marca neste nivel!', chaosReplayTip: 'Toca unha pedra para repetir un nivel' });
+Object.assign(window.I18N.eu, { levelBest: 'Zure markarik onena', newLevelBest: 'Marka onena maila honetan!', chaosReplayTip: 'Ukitu harri bat maila bat errepikatzeko' });
+Object.assign(window.I18N.fr, { levelBest: 'Ton meilleur score', newLevelBest: 'Nouveau record sur ce niveau !', chaosReplayTip: 'Touche une pierre pour rejouer un niveau' });
+Object.assign(window.I18N.it, { levelBest: 'Il tuo record', newLevelBest: 'Nuovo record in questo livello!', chaosReplayTip: 'Tocca una pietra per rigiocare un livello' });
+Object.assign(window.I18N.pt, { levelBest: 'A tua melhor marca', newLevelBest: 'Melhor marca neste nível!', chaosReplayTip: 'Toca numa pedra para repetir um nível' });
+
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },
