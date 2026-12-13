@@ -189,7 +189,7 @@
         }).join('');
         return '<tr' + (pr.conquered ? ' class="done"' : '') + '><th>×' + n + '</th>' + cells + '<td class="fl">' + (pr.conquered ? '🚩' : '') + '</td></tr>';
       }).join('');
-      return '<section class="card"><header><span class="av">' + esc(p.avatar) + '</span><h2>' + esc(p.name) + '</h2></header>' +
+      return '<section class="card"><header><span class="av">' + esc((window.AVATAR_EMOJI && window.AVATAR_EMOJI[p.avatar]) || p.avatar) + '</span><h2>' + esc(p.name) + '</h2></header>' +
         '<div class="kpis">' +
         '<div><b>' + s.conquered + '/10</b><small>' + esc(t('islands')) + '</small></div>' +
         '<div><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b><small>' + esc(t('accuracy')) + '</small></div>' +

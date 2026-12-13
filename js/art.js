@@ -274,6 +274,7 @@
     parrot: (cls, pose) => img('parrot_' + (pose || 'talk'), 'mascot-img ' + (cls || '')),
     turtle: (cls, pose) => img('turtle_' + (pose || 'talk'), 'mascot-img ' + (cls || '')),
     icon: (name, cls) => img(ICON_IMG[name] || name, 'icon ' + (cls || '')),
-    avatar: (emoji, cls) => (AVATAR_IMG[emoji] ? img(AVATAR_IMG[emoji], 'avatar-img ' + (cls || '')) : document.createTextNode(emoji)),
+    avatar: (emoji, cls) => (/^av_/.test(emoji) ? img(emoji, 'avatar-img av-char ' + (cls || ''))
+      : AVATAR_IMG[emoji] ? img(AVATAR_IMG[emoji], 'avatar-img ' + (cls || '')) : document.createTextNode(emoji)),
   };
 })();
