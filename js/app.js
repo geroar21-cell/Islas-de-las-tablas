@@ -426,18 +426,9 @@
         l === 3 ? h('span', { class: 'bi-time' }, window.ART.icon('clock'), window.Store.finalTime(p) + ' s') : null,
         lv.bestTime ? h('span', { class: 'bi-best' }, A.img('trophy', 'best-icon'), fmtTime(lv.bestTime)) : null));
     });
-    // Parada del personaje: el nivel que toca o, con la isla terminada, la cima.
-    const at = rec || 3;
-    const seen = (p.isleSeen = p.isleSeen || {})[n];
-    const from = seen && seen < at ? seen : at;
-    const pos = (l) => ({ left: pts[l - 1][0] + '%', top: pts[l - 1][1] + '%' });
-    // El avatar se pone al lado contrario de la información de su parada.
-    const avSide = (l) => (pts[l - 1][2] === 'l' ? ' av-r' : '');
-    const av = h('div', { class: 'bi-av' + avSide(from), style: pos(from), 'aria-hidden': 'true' },
-      h('span', { class: 'avatar av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)));
-    if (seen !== at) { p.isleSeen[n] = at; window.Store.save(); }
+    // Sin avatar en esta pantalla: tapaba las medallas y la isla. El nivel que toca ya se marca en su medalla.
     const stage = h('div', { class: 'bi-stage' + (fromMap && !isCalm() ? ' zoom-in' : '') },
-      A.img('bigisle_' + n, 'bi-img'), stops, av);
+      A.img('bigisle_' + n, 'bi-img'), stops);
     screen(h('div', { class: 'screen screen-island big-isle', style: icStyle(n) },
       topBar(showMap),
       h('div', { class: 'bi-wrap' },
@@ -448,11 +439,6 @@
             tableBtn(n)),
           mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true, pose: pr.conquered ? 'party' : 'point' })),
         stage)));
-    if (from !== at) {
-      // Camina de la parada anterior a la nueva.
-      const id = setTimeout(() => { av.classList.add('walk'); av.classList.toggle('av-r', !!avSide(at)); Object.assign(av.style, pos(at)); }, fromMap ? 900 : 500);
-      cleanupFns.push(() => clearTimeout(id));
-    }
   }
 
   /* ---------- tabla de apoyo ---------- */
