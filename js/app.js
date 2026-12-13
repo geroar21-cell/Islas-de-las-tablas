@@ -1429,7 +1429,7 @@
     const L = Math.min(Math.max(1, typeof lvl === 'number' ? lvl : cd.level), cd.level);
     const cfg = chaosCfg(L);
     chaos = {
-      L, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, lost: 0, streak: 0, best: 0, fails: 0,
+      L, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, wrong: [], lost: 0, streak: 0, best: 0, fails: 0,
       elapsed: 0, last: performance.now(), locked: false, done: false, input: '', recent: [], q: null, choiceMode: !!p.choices,
     };
     cd.plays = (cd.plays || 0) + 1;
@@ -1583,6 +1583,7 @@
     } else {
       cs.lives--;
       cs.lost++;
+      cs.wrong.push(q);
       cs.fails++;
       cs.streak = 0;
       chaosUpdateBar();
@@ -1607,7 +1608,7 @@
     const p = profile();
     const cd = chaosData(p);
     trackRound(p, null, why === 'win');
-    const res = { why, L: cs.L, ok: cs.ok, target: cs.cfg.target, timeMs: Math.round(cs.elapsed), streak: cs.best, lives: Math.max(0, cs.lives) };
+    const res = { why, L: cs.L, ok: cs.ok, target: cs.cfg.target, timeMs: Math.round(cs.elapsed), streak: cs.best, lives: Math.max(0, cs.lives), wrong: cs.wrong };
     if (cs.best > (cd.bestStreak || 0)) {
       if (cd.bestStreak) res.newStreak = { prev: cd.bestStreak };
       cd.bestStreak = cs.best;
@@ -1645,6 +1646,7 @@
         h('span', { class: 'chip good' }, '✔ ' + res.ok + '/' + res.target),
         h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), res.streak),
         h('span', { class: 'chip' }, [1, 2, 3].map((i) => A.img(i <= res.lives ? 'red_heart' : 'broken_heart', 'chip-icon')))),
+      res.wrong.length ? h('div', { class: 'error-ops' }, res.wrong.map((q) => h('span', { class: 'err-op' }, q.a + '×' + q.b))) : null,
       res.newLevelBest ? h('div', { class: 'record-banner' },
         h('span', { class: 'record-title' }, A.img('trophy', 'record-icon'), t('newLevelBest')),
         h('span', { class: 'record-sub' }, scoreEl(res.newLevelBest, 'old'), ' → ', scoreEl(res.levelBest))) :
@@ -1667,7 +1669,9 @@
       h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, t('chaosName')), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
       body,
       h('div', { class: 'actions' },
-        h('button', { class: 'btn primary' + REC, onclick: () => startChaos(win ? res.L + 1 : res.L) },
+        res.wrong.length ? h('button', { class: 'btn review-btn' + (win ? '' : REC), onclick: () => showChaosReview(res) },
+          A.turtle('bi', 'calm'), h('span', null, t('reviewErrors'))) : null,
+        h('button', { class: 'btn primary' + (win || !res.wrong.length ? REC : ''), onclick: () => startChaos(win ? res.L + 1 : res.L) },
           win ? A.img('cyclone', 'bi') : A.img('counterclockwise_arrows_button', 'bi'),
           h('span', { class: 'lbl' }, win ? t('chaosLevel', { n: res.L + 1 }) : t('retry'))),
         win ? h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => startChaos(res.L) }, A.img('counterclockwise_arrows_button', 'bi')) : null,
@@ -1675,6 +1679,25 @@
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi')))));
     if (win) { window.Sound.win(); confetti(); }
     showMedalToasts(res.medals);
+  }
+
+  // Repaso de los fallos de una partida del caos: cada operación con su dibujo y la solución.
+  function showChaosReview(res) {
+    const seen = new Set();
+    const qs = res.wrong.filter((q) => { const id = q.a + 'x' + q.b; if (seen.has(id)) return false; seen.add(id); return true; });
+    const items = qs.map((q) => h('button', { class: 'review-item', onclick: () => window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c) },
+      drawVisual(q.n, q.k, { static: true, mini: true }),
+      h('div', { class: 'review-op' }, q.a + ' × ' + q.b + ' = ', h('b', null, q.c))));
+    screen(h('div', { class: 'screen screen-review chaos-review' },
+      chaosSky(false),
+      topBar(() => showChaosHome(res.L)),
+      h('h2', { class: 'review-title' }, t('reviewErrors')),
+      mascot('turtle', t('turtleReview'), { pose: 'think' }),
+      h('div', { class: 'review-list' }, items),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn primary' + REC, onclick: () => startChaos(res.L) },
+          A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('chaosLevel', { n: res.L }))),
+        h('button', { class: 'btn ghost', 'aria-label': t('chaosName'), onclick: () => showChaosHome(res.L) }, A.img('cyclone', 'bi')))));
   }
 
   /* ---------- cambiar personaje ---------- */
