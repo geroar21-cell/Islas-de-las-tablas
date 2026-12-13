@@ -174,7 +174,7 @@
     screen(h('div', { class: 'screen screen-profiles' },
       h('h1', { class: 'logo', 'aria-label': t('gameName') }, A.img('logo_x', 'logo-icon'),
         // Rótulo propio: capa de contorno y sombra detrás, letras con relleno delante.
-        h('span', { class: 'logo-txt lt-b', 'aria-hidden': 'true' }, h('span', { class: 'lt-bk' }, t('gameName')), h('span', { class: 'lt-fg' }, t('gameName')))),
+        h('span', { class: 'logo-txt lt-w', 'aria-hidden': 'true' }, h('span', { class: 'lt-bk' }, t('gameName')), h('span', { class: 'lt-fg' }, t('gameName')), h('span', { class: 'lt-hl' }, t('gameName')))),
       mascot('parrot', t('who')),
       list,
       langPicker(window.Store.data.lang || 'es', (code) => { window.Store.data.lang = code; window.Store.save(); showProfiles(); }, 'lang-home'),
@@ -572,7 +572,27 @@
     return shuffle(opts);
   }
 
+  // Tras un fallo no se pasa sola: botón grande de OK (o Intro) para seguir cuando el jugador quiera.
+  let okWaiting = null;
+  function waitOk(feedbackEl, fn) {
+    const scr = document.querySelector('.screen-game');
+    const go = () => {
+      if (!okWaiting) return;
+      okWaiting = null;
+      if (scr) scr.classList.remove('wait-ok');
+      window.Voice.stop();
+      window.Sound.tap();
+      fn();
+    };
+    okWaiting = go;
+    if (scr) scr.classList.add('wait-ok');
+    const btn = h('button', { class: 'btn primary ok-next', onclick: go }, 'OK');
+    feedbackEl.appendChild(btn);
+    cleanupFns.push(() => { if (okWaiting === go) okWaiting = null; });
+    setTimeout(() => btn.focus({ preventScroll: true }), 50);
+  }
   function press(k) {
+    if (okWaiting && k === '✔') { okWaiting(); return; }
     if (!round || round.locked || round.done) return;
     if (k === '⌫') round.input = round.input.slice(0, -1);
     else if (k === '✔') { if (round.input !== '') submit(); return; }
@@ -627,7 +647,7 @@
       const strat = !comm && (profile().stats.errors[n + 'x' + k] || 0) >= 2 ? strategyHint(n, k) : null;
       if (comm) ui.feedbackEl.replaceChildren(h('div', { class: 'comm-hint' }, A.turtle('hint-turtle', 'point'), h('span', null, t('hintComm', { a: n, b: k }))));
       else if (strat) ui.feedbackEl.replaceChildren(hintEl(strat));
-      afterVoice(next, comm || strat ? 3600 : 2200);
+      waitOk(ui.feedbackEl, next);
     }
     window.Store.save();
   }
@@ -1472,6 +1492,7 @@
     cs.locked = false;
   }
   function chaosPress(k) {
+    if (okWaiting && k === '✔') { okWaiting(); return; }
     const cs = chaos;
     if (!cs || cs.locked || cs.done) return;
     if (k === '⌫') cs.input = cs.input.slice(0, -1);
@@ -1541,8 +1562,7 @@
       // Pista solo en algunos fallos: el primero de la partida y las operaciones que ya había fallado antes.
       const hint = cs.lives > 0 && (cs.fails === 1 || errs >= 2) ? strategyHint(q.n, q.k) : null;
       if (hint) ui.feedbackEl.replaceChildren(hintEl(hint));
-      if (cs.lives <= 0) chaosAfter(() => chaosEnd('lives'), 1800);
-      else chaosAfter(chaosShowQuestion, hint ? 3800 : 2000);
+      waitOk(ui.feedbackEl, cs.lives <= 0 ? () => chaosEnd('lives') : chaosShowQuestion);
     }
     window.Store.save();
   }

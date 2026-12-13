@@ -1415,3 +1415,18 @@ body.calm .csky-swirl::before, body.calm .csky-swirl::after { animation: none; }
 @media (max-width: 520px) { .cpath { width: 300px; height: 400px; } .cpath-in { width: 340px; margin-left: -20px; } }
 .cstone { --s: 1; }
 .cpath { -webkit-mask: linear-gradient(transparent, #000 14%, #000 88%, transparent); mask: linear-gradient(transparent, #000 14%, #000 88%, transparent); }
+
+/* v37 tras un fallo: botón OK grande para seguir cuando se quiera */
+.feedback { height: auto; min-height: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ok-next { font-size: 32px; min-width: 210px; min-height: 70px; letter-spacing: 1px; animation: ok-pulse 1.6s ease-in-out .6s infinite; }
+@keyframes ok-pulse { 50% { transform: scale(1.06); box-shadow: 0 6px 0 #c85a30, 0 0 0 8px rgba(255, 127, 80, .25); } }
+body.calm .ok-next { animation: none; }
+.wait-ok .keypad, .wait-ok .choices { opacity: .3; pointer-events: none; transition: opacity .2s; }
+/* v38 rótulo en madera 3D, como los troncos del logo */
+.logo-txt.lt-w { padding-bottom: .2em; }
+.logo-txt.lt-w .lt-bk { -webkit-text-stroke: 0; color: #5a3418;
+  text-shadow: 0 .016em 0 #8a5328, 0 .032em 0 #804b23, 0 .048em 0 #77441f, 0 .065em 0 #6d3d1b, 0 .08em 0 #643617, 0 .097em 0 #5a3014, 0 .113em 0 #512b11, 0 .22em .22em rgba(40, 20, 5, .35); }
+.logo-txt.lt-w .lt-fg { background-image: repeating-linear-gradient(178deg, rgba(80, 40, 10, 0) 0 .1em, rgba(80, 40, 10, .16) .1em .14em), linear-gradient(#d9a066, #b8743c 55%, #965a2a); }
+.logo-txt .lt-hl { display: none; }
+.logo-txt.lt-w .lt-hl { display: block; position: absolute; left: .08em; right: .08em; top: 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+  background-image: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 38%); pointer-events: none; }
