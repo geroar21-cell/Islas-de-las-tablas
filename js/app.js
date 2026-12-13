@@ -1231,23 +1231,42 @@
   const betterScore = (a, b) => !b || a.lives > b.lives || (a.lives === b.lives && a.ms < b.ms);
   function scoreEl(sc, cls) {
     return h('span', { class: 'cscore ' + (cls || '') },
-      h('span', { class: 'cscore-h' }, [1, 2, 3].map((i) => A.img(i <= sc.lives ? 'red_heart' : 'broken_heart', 'heart'))),
+      h('span', { class: 'cscore-h' }, range(1, sc.max || 3).map((i) => A.img(i <= sc.lives ? 'red_heart' : 'broken_heart', 'heart'))),
       h('b', null, Math.max(1, Math.round(sc.ms / 1000)) + ' s'));
   }
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
-  // Lo que pide cada nivel: aciertos, segundos, tablas que salen y proporción de preguntas con hueco.
+  // Lo que pide cada nivel. Cada nivel es un poco más difícil que el anterior y aprieta una sola cosa cada vez:
+  //  · casi siempre, menos segundos por respuesta: un 14 % menos hasta 2,6 s y después 0,1 s menos hasta 2,2 s;
+  //  · cada 3 niveles, un acierto más que pedir al mismo ritmo;
+  //  · en el nivel 10 se pasa a 2 vidas y en el 20 a 1;
+  //  · con el ritmo ya al mínimo, cada nivel pide un acierto más (hasta 30), luego se recorta muy poco a poco hasta 2 s
+  //    y a partir de ahí vuelve a pedir un acierto más en cada nivel, sin final.
+  // Las tablas que salen y las preguntas con hueco siguen su propia subida.
+  const CH_CACHE = [null];
   function chaosCfg(L) {
-    // Pocas preguntas más (de 10 a 15, una más cada 3 niveles) y, sobre todo, menos tiempo por respuesta:
-    // de 8 s en el nivel 1 hasta un mínimo razonable de 3 s.
-    const target = Math.min(10 + Math.floor((L - 1) / 3), 15);
-    const spa = Math.max(3, 8 - 0.35 * (L - 1));
-    const secs = Math.max(30, Math.round((target * spa) / 5) * 5);
-    const tables = L === 1 ? [2, 3, 4, 5] : L <= 4 ? range(2, 4 + L) : range(2, 9);
-    // Las de hueco (7 × _ = 56) aparecen en el nivel 6 y siguen creciendo hasta la mitad de las preguntas.
-    const gap = L < 6 ? 0 : Math.min(0.1 + 0.03 * (L - 6), 0.5);
-    return { target, secs, tables, gap, gapFirst: L >= 10 };
+    while (CH_CACHE.length <= L) {
+      const n = CH_CACHE.length;
+      const prev = CH_CACHE[n - 1];
+      let target = 10, spa = 7, lives = 3;
+      if (prev) {
+        ({ target, spa, lives } = prev);
+        if (n === 10 || n === 20) lives--;
+        else if (spa <= 2.2 + 1e-9 && target < 30) target++;
+        else if (n % 3 === 0 && target < 30) target++;
+        else if (spa > 2.6 + 1e-9) spa = Math.max(2.6, spa * 0.86);
+        else if (spa > 2.2 + 1e-9) spa = Math.max(2.2, spa - 0.1);
+        else if (spa > 2 + 1e-9) spa = Math.max(2, spa - 0.04);
+        else target++;
+      }
+      const secs = Math.floor(target * spa);
+      const tables = n === 1 ? [2, 3, 4, 5] : n <= 4 ? range(2, 4 + n) : range(2, 9);
+      // Las de hueco (7 × _ = 56) aparecen en el nivel 6 y siguen creciendo hasta la mitad de las preguntas.
+      const gap = n < 6 ? 0 : Math.min(0.1 + 0.03 * (n - 6), 0.5);
+      CH_CACHE.push({ target, spa, lives, secs, tables, gap, gapFirst: n >= 10 });
+    }
+    return CH_CACHE[L];
   }
-  const chaosSecs = (cfg) => (isCalm() ? Math.round((cfg.secs * 1.5) / 5) * 5 : cfg.secs);
+  const chaosSecs = (cfg) => (isCalm() ? Math.round(cfg.secs * 1.5) : cfg.secs);
   // Rangos: cambian cada 3 niveles superados y, tras «Leyenda del caos», siguen con II, III…
   const rankIdx = (best) => Math.floor(best / 3) + 1;
   function rankName(best) {
@@ -1328,7 +1347,7 @@
         onclick: can ? () => onPick(q.n) : null },
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
-        sc ? h('span', { class: 'cs-hearts' }, [1, 2, 3].map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
+        sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
         st === 'now' ? h('span', { class: 'cs-av av-medal', style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
@@ -1353,7 +1372,7 @@
         h('div', { class: 'chaos-goal' + (sel < cd.level ? ' replay' : '') },
           h('div', { class: 'cg-level' }, t('chaosLevel', { n: sel })),
           h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
-          h('div', { class: 'cg-lives', 'aria-label': t('lives') + ': 3' }, [1, 2, 3].map(() => A.img('red_heart', 'heart'))),
+          h('div', { class: 'cg-lives' + (cfg.lives < 3 ? ' few' : ''), 'aria-label': t('lives') + ': ' + cfg.lives }, range(1, cfg.lives).map(() => A.img('red_heart', 'heart'))),
           sc ? h('div', { class: 'cg-best' }, A.img('trophy', 'tiny'), h('span', null, t('levelBest')), scoreEl(sc)) : null),
         cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
           h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
@@ -1429,14 +1448,14 @@
     const L = Math.min(Math.max(1, typeof lvl === 'number' ? lvl : cd.level), cd.level);
     const cfg = chaosCfg(L);
     chaos = {
-      L, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: 3, wrong: [], lost: 0, streak: 0, best: 0, fails: 0,
+      L, cfg, limit: chaosSecs(cfg) * 1000, ok: 0, lives: cfg.lives, wrong: [], lost: 0, streak: 0, best: 0, fails: 0,
       elapsed: 0, last: performance.now(), locked: false, done: false, input: '', recent: [], q: null, choiceMode: !!p.choices,
     };
     cd.plays = (cd.plays || 0) + 1;
     p.lastPlayed = Date.now();
     window.Store.save();
 
-    const heartsEl = h('div', { class: 'chaos-hearts', 'aria-label': t('lives') }, [1, 2, 3].map(() => A.img('red_heart', 'heart')));
+    const heartsEl = h('div', { class: 'chaos-hearts', 'aria-label': t('lives') }, range(1, cfg.lives).map(() => A.img('red_heart', 'heart')));
     const countEl = h('div', { class: 'chaos-count' });
     const countBar = h('div', { class: 'chaos-cbar' }, h('div', { class: 'chaos-cbar-fill' }));
     const streakEl = h('div', { class: 'chaos-streak' });
@@ -1608,7 +1627,7 @@
     const p = profile();
     const cd = chaosData(p);
     trackRound(p, null, why === 'win');
-    const res = { why, L: cs.L, ok: cs.ok, target: cs.cfg.target, timeMs: Math.round(cs.elapsed), streak: cs.best, lives: Math.max(0, cs.lives), wrong: cs.wrong };
+    const res = { why, L: cs.L, ok: cs.ok, target: cs.cfg.target, timeMs: Math.round(cs.elapsed), streak: cs.best, lives: Math.max(0, cs.lives), maxLives: cs.cfg.lives, wrong: cs.wrong };
     if (cs.best > (cd.bestStreak || 0)) {
       if (cd.bestStreak) res.newStreak = { prev: cd.bestStreak };
       cd.bestStreak = cs.best;
@@ -1620,7 +1639,7 @@
       cd.level = Math.max(cd.level, cs.L + 1);
       if (rankIdx(cd.best) > prevRank) res.newRank = true;
       if (!cs.lost) flags(p).chaosLives = true;
-      const sc = { lives: res.lives, ms: res.timeMs };
+      const sc = { lives: res.lives, max: res.maxLives, ms: res.timeMs };
       const prev = chaosScore(cd, cs.L);
       if (betterScore(sc, prev)) {
         cd.scores = cd.scores || {};
@@ -1645,7 +1664,7 @@
       h('div', { class: 'result-line' },
         h('span', { class: 'chip good' }, '✔ ' + res.ok + '/' + res.target),
         h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), res.streak),
-        h('span', { class: 'chip' }, [1, 2, 3].map((i) => A.img(i <= res.lives ? 'red_heart' : 'broken_heart', 'chip-icon')))),
+        h('span', { class: 'chip' }, range(1, res.maxLives).map((i) => A.img(i <= res.lives ? 'red_heart' : 'broken_heart', 'chip-icon')))),
       res.wrong.length ? h('div', { class: 'error-ops' }, res.wrong.map((q) => h('span', { class: 'err-op' }, q.a + '×' + q.b))) : null,
       res.newLevelBest ? h('div', { class: 'record-banner' },
         h('span', { class: 'record-title' }, A.img('trophy', 'record-icon'), t('newLevelBest')),
