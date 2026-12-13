@@ -419,7 +419,7 @@
         'aria-label': t('level' + l) + ' · ' + t('diff' + l),
         onclick: () => play(l),
       },
-      levelIcon(l, n, 'bi-medal'),
+      A.img('medal3d_' + ['', 'bronze', 'silver', 'gold'][l], 'bi-medal'),
       h('div', { class: 'bi-info' },
         h('span', { class: 'bi-name' }, t('level' + l)),
         starsRow(lv.stars || 0),
