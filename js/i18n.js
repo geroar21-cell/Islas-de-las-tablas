@@ -699,7 +699,7 @@ Object.assign(window.I18N.es, {
   m_chaoslives: 'Intocable', md_chaoslives: 'Supera un nivel del caos sin perder vidas', m_chaosstreak: 'Imparable', md_chaosstreak: 'Acierta 25 seguidas en el caos',
   hint2: '×2 es el doble: {k} + {k} = {c}', hint3: '×3 es el doble y una vez más: {d} + {k} = {c}', hint4: '×4 es el doble del doble: {k} → {d} → {c}',
   hint5: '×5 es la mitad de ×10: {t} : 2 = {c}', hint6: '×6 es ×5 y una vez más: {f} + {k} = {c}', hint7: '×7 es ×5 más ×2: {f} + {d} = {c}',
-  hint8: '×8 es doble, doble y doble: {k} → {d} → {q} → {c}', hint9: '×9 es ×10 menos una vez: {t} − {k} = {c}',
+  hint8: '×8 es el doble de ×4: {q} + {q} = {c}', hint9: '×9 es ×10 menos una vez: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.en, {
   chaosName: 'Chaos Island', chaosLocked: 'Conquer the 10 islands to discover it', chaosAppear: 'A mysterious island has appeared!',
@@ -714,7 +714,7 @@ Object.assign(window.I18N.en, {
   m_chaoslives: 'Untouchable', md_chaoslives: 'Complete a chaos level without losing a life', m_chaosstreak: 'Unstoppable', md_chaosstreak: 'Get 25 in a row in chaos',
   hint2: '×2 is double: {k} + {k} = {c}', hint3: '×3 is double plus one more: {d} + {k} = {c}', hint4: '×4 is double double: {k} → {d} → {c}',
   hint5: '×5 is half of ×10: {t} ÷ 2 = {c}', hint6: '×6 is ×5 plus one more: {f} + {k} = {c}', hint7: '×7 is ×5 plus ×2: {f} + {d} = {c}',
-  hint8: '×8 is double, double, double: {k} → {d} → {q} → {c}', hint9: '×9 is ×10 minus one: {t} − {k} = {c}',
+  hint8: '×8 is double ×4: {q} + {q} = {c}', hint9: '×9 is ×10 minus one: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.ca, {
   chaosName: 'Illa del caos', chaosLocked: 'Conquesta les 10 illes per descobrir-la', chaosAppear: 'Ha aparegut una illa misteriosa!',
@@ -729,7 +729,7 @@ Object.assign(window.I18N.ca, {
   m_chaoslives: 'Intocable', md_chaoslives: 'Supera un nivell del caos sense perdre vides', m_chaosstreak: 'Imparable', md_chaosstreak: 'Encerta’n 25 seguides en el caos',
   hint2: '×2 és el doble: {k} + {k} = {c}', hint3: '×3 és el doble i una vegada més: {d} + {k} = {c}', hint4: '×4 és el doble del doble: {k} → {d} → {c}',
   hint5: '×5 és la meitat de ×10: {t} : 2 = {c}', hint6: '×6 és ×5 i una vegada més: {f} + {k} = {c}', hint7: '×7 és ×5 més ×2: {f} + {d} = {c}',
-  hint8: '×8 és doble, doble i doble: {k} → {d} → {q} → {c}', hint9: '×9 és ×10 menys una vegada: {t} − {k} = {c}',
+  hint8: '×8 és el doble de ×4: {q} + {q} = {c}', hint9: '×9 és ×10 menys una vegada: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.gl, {
   chaosName: 'Illa do caos', chaosLocked: 'Conquista as 10 illas para descubrila', chaosAppear: 'Apareceu unha illa misteriosa!',
@@ -744,7 +744,7 @@ Object.assign(window.I18N.gl, {
   m_chaoslives: 'Intocable', md_chaoslives: 'Supera un nivel do caos sen perder vidas', m_chaosstreak: 'Imparable', md_chaosstreak: 'Acerta 25 seguidas no caos',
   hint2: '×2 é o dobre: {k} + {k} = {c}', hint3: '×3 é o dobre e unha vez máis: {d} + {k} = {c}', hint4: '×4 é o dobre do dobre: {k} → {d} → {c}',
   hint5: '×5 é a metade de ×10: {t} : 2 = {c}', hint6: '×6 é ×5 e unha vez máis: {f} + {k} = {c}', hint7: '×7 é ×5 máis ×2: {f} + {d} = {c}',
-  hint8: '×8 é dobre, dobre e dobre: {k} → {d} → {q} → {c}', hint9: '×9 é ×10 menos unha vez: {t} − {k} = {c}',
+  hint8: '×8 é o dobre de ×4: {q} + {q} = {c}', hint9: '×9 é ×10 menos unha vez: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.eu, {
   chaosName: 'Kaosaren uhartea', chaosLocked: 'Konkistatu 10 uharteak hura aurkitzeko', chaosAppear: 'Uharte misteriotsu bat agertu da!',
@@ -759,7 +759,7 @@ Object.assign(window.I18N.eu, {
   m_chaoslives: 'Ukiezina', md_chaoslives: 'Gainditu kaosaren maila bat bizitzarik galdu gabe', m_chaosstreak: 'Geldiezina', md_chaosstreak: 'Asmatu 25 jarraian kaosean',
   hint2: '×2 bikoitza da: {k} + {k} = {c}', hint3: '×3 bikoitza eta beste behin da: {d} + {k} = {c}', hint4: '×4 bikoitzaren bikoitza da: {k} → {d} → {c}',
   hint5: '×5 ×10en erdia da: {t} : 2 = {c}', hint6: '×6 ×5 eta beste behin da: {f} + {k} = {c}', hint7: '×7 ×5 gehi ×2 da: {f} + {d} = {c}',
-  hint8: '×8 bikoitza, bikoitza eta bikoitza da: {k} → {d} → {q} → {c}', hint9: '×9 ×10 ken behin da: {t} − {k} = {c}',
+  hint8: '×8 ×4ren bikoitza da: {q} + {q} = {c}', hint9: '×9 ×10 ken behin da: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.fr, {
   chaosName: 'Île du chaos', chaosLocked: 'Conquiers les 10 îles pour la découvrir', chaosAppear: 'Une île mystérieuse est apparue !',
@@ -774,7 +774,7 @@ Object.assign(window.I18N.fr, {
   m_chaoslives: 'Intouchable', md_chaoslives: 'Réussis un niveau du chaos sans perdre de vie', m_chaosstreak: 'Inarrêtable', md_chaosstreak: 'Réussis-en 25 d’affilée dans le chaos',
   hint2: '×2, c’est le double : {k} + {k} = {c}', hint3: '×3, c’est le double plus une fois : {d} + {k} = {c}', hint4: '×4, c’est le double du double : {k} → {d} → {c}',
   hint5: '×5, c’est la moitié de ×10 : {t} : 2 = {c}', hint6: '×6, c’est ×5 plus une fois : {f} + {k} = {c}', hint7: '×7, c’est ×5 plus ×2 : {f} + {d} = {c}',
-  hint8: '×8, c’est double, double et double : {k} → {d} → {q} → {c}', hint9: '×9, c’est ×10 moins une fois : {t} − {k} = {c}',
+  hint8: '×8, c’est le double de ×4 : {q} + {q} = {c}', hint9: '×9, c’est ×10 moins une fois : {t} − {k} = {c}',
 });
 Object.assign(window.I18N.it, {
   chaosName: 'Isola del caos', chaosLocked: 'Conquista le 10 isole per scoprirla', chaosAppear: 'È apparsa un’isola misteriosa!',
@@ -789,7 +789,7 @@ Object.assign(window.I18N.it, {
   m_chaoslives: 'Intoccabile', md_chaoslives: 'Supera un livello del caos senza perdere vite', m_chaosstreak: 'Inarrestabile', md_chaosstreak: 'Indovinane 25 di fila nel caos',
   hint2: '×2 è il doppio: {k} + {k} = {c}', hint3: '×3 è il doppio più una volta: {d} + {k} = {c}', hint4: '×4 è il doppio del doppio: {k} → {d} → {c}',
   hint5: '×5 è la metà di ×10: {t} : 2 = {c}', hint6: '×6 è ×5 più una volta: {f} + {k} = {c}', hint7: '×7 è ×5 più ×2: {f} + {d} = {c}',
-  hint8: '×8 è doppio, doppio e doppio: {k} → {d} → {q} → {c}', hint9: '×9 è ×10 meno una volta: {t} − {k} = {c}',
+  hint8: '×8 è il doppio di ×4: {q} + {q} = {c}', hint9: '×9 è ×10 meno una volta: {t} − {k} = {c}',
 });
 Object.assign(window.I18N.pt, {
   chaosName: 'Ilha do caos', chaosLocked: 'Conquista as 10 ilhas para a descobrir', chaosAppear: 'Apareceu uma ilha misteriosa!',
@@ -804,7 +804,7 @@ Object.assign(window.I18N.pt, {
   m_chaoslives: 'Intocável', md_chaoslives: 'Supera um nível do caos sem perder vidas', m_chaosstreak: 'Imparável', md_chaosstreak: 'Acerta 25 seguidas no caos',
   hint2: '×2 é o dobro: {k} + {k} = {c}', hint3: '×3 é o dobro e mais uma vez: {d} + {k} = {c}', hint4: '×4 é o dobro do dobro: {k} → {d} → {c}',
   hint5: '×5 é metade de ×10: {t} : 2 = {c}', hint6: '×6 é ×5 e mais uma vez: {f} + {k} = {c}', hint7: '×7 é ×5 mais ×2: {f} + {d} = {c}',
-  hint8: '×8 é dobro, dobro e dobro: {k} → {d} → {q} → {c}', hint9: '×9 é ×10 menos uma vez: {t} − {k} = {c}',
+  hint8: '×8 é o dobro de ×4: {q} + {q} = {c}', hint9: '×9 é ×10 menos uma vez: {t} − {k} = {c}',
 });
 
 /* Repetir niveles del caos y mejor marca por nivel */

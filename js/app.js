@@ -275,7 +275,7 @@
         class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : '') + (n === recIsland ? REC : ''),
         style: icStyle(n),
         'aria-label': t('tableOf', { n }),
-        onclick: () => { window.Sound.tap(); showIsland(n); },
+        onclick: () => { window.Sound.tap(); showIsland(n, true); },
       },
       h('div', { class: 'island-shape' },
         A.island(n),
@@ -346,12 +346,15 @@
         h('span', { class: 'pflag2-av' }, A.avatar(p.avatar))));
   }
 
-  function showIsland(n) {
+  // Islas con dibujo grande: dónde cae cada nivel sobre el camino (x, y en % del dibujo, de 3:4).
+  const BIG_ISLE = { 1: [[48, 75], [60, 47], [48, 25]], 2: [[44, 77], [40, 50], [50, 23]], 10: [[62, 81], [35, 52], [63, 24]] };
+  function showIsland(n, fromMap) {
     const p = profile();
     const pr = p.progress[n];
     const th = window.THEMES[n];
     if (!pr.visited) { pr.visited = true; window.Store.save(); showMedalToasts(checkMedals()); }
     const rec = p.task && p.task.n === n ? p.task.l : recommendedLevel(pr);
+    if (BIG_ISLE[n]) return showBigIsland(n, rec, fromMap);
     const cards = [1, 2, 3].map((l) => {
       const lv = pr.levels[l];
       return h('button', {
@@ -379,6 +382,58 @@
         tableBtn(n)),
       h('div', { class: 'levels' }, cards),
       mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true, pose: pr.conquered ? 'party' : 'point' })));
+  }
+
+  // La isla en grande: un camino con los tres niveles (bronce abajo, plata en medio, oro en la cima)
+  // y el personaje del jugador en el que le toca; cuando avanza, camina hasta la parada nueva.
+  function showBigIsland(n, rec, fromMap) {
+    const p = profile();
+    const pr = p.progress[n];
+    const pts = BIG_ISLE[n];
+    const play = (l) => {
+      window.Sound.tap();
+      if (rec !== null && l > rec && !(p.task && p.task.n === n)) warnSkip(n, l, rec); else playLevel(n, l);
+    };
+    const stops = [1, 2, 3].map((l) => {
+      const lv = pr.levels[l];
+      return h('button', {
+        class: 'bi-stop lv-' + METALS[l] + (lv.passed ? ' passed' : '') + (l === rec ? ' now' + REC : ''),
+        style: { left: pts[l - 1][0] + '%', top: pts[l - 1][1] + '%' },
+        'aria-label': t('level' + l) + ' · ' + t('diff' + l),
+        onclick: () => play(l),
+      },
+      levelIcon(l, n, 'bi-medal'),
+      h('div', { class: 'bi-info' },
+        h('span', { class: 'bi-name' }, t('level' + l)),
+        starsRow(lv.stars || 0),
+        l === 3 ? h('span', { class: 'bi-time' }, window.ART.icon('clock'), window.Store.finalTime(p) + ' s') : null,
+        lv.bestTime ? h('span', { class: 'bi-best' }, A.img('trophy', 'best-icon'), fmtTime(lv.bestTime)) : null));
+    });
+    // Parada del personaje: el nivel que toca o, con la isla terminada, la cima.
+    const at = rec || 3;
+    const seen = (p.isleSeen = p.isleSeen || {})[n];
+    const from = seen && seen < at ? seen : at;
+    const pos = (l) => ({ left: pts[l - 1][0] + '%', top: pts[l - 1][1] + '%' });
+    const av = h('div', { class: 'bi-av', style: pos(from), 'aria-hidden': 'true' },
+      h('span', { class: 'avatar av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)));
+    if (seen !== at) { p.isleSeen[n] = at; window.Store.save(); }
+    const stage = h('div', { class: 'bi-stage' + (fromMap && !isCalm() ? ' zoom-in' : '') },
+      A.img('bigisle_' + n, 'bi-img'), stops, av);
+    screen(h('div', { class: 'screen screen-island big-isle', style: icStyle(n) },
+      topBar(showMap),
+      h('div', { class: 'bi-wrap' },
+        h('div', { class: 'bi-side' },
+          h('div', { class: 'island-head' },
+            h('div', { class: 'island-title' }, '×' + n),
+            h('div', { class: 'island-sub' }, t('th_' + n)),
+            tableBtn(n)),
+          mascot('parrot', pr.conquered ? t('conquered') : t('parrotIsland', { n }), { small: true, pose: pr.conquered ? 'party' : 'point' })),
+        stage)));
+    if (from !== at) {
+      // Camina de la parada anterior a la nueva.
+      const id = setTimeout(() => { av.classList.add('walk'); Object.assign(av.style, pos(at)); }, fromMap ? 900 : 500);
+      cleanupFns.push(() => clearTimeout(id));
+    }
   }
 
   /* ---------- tabla de apoyo ---------- */
@@ -1219,7 +1274,7 @@
   /* ---------- Isla del caos ----------
      Se abre al conquistar las 10 islas. Multiplicaciones mezcladas de todas las tablas (casi nunca ×1 ni ×10),
      3 vidas y un tiempo para conseguir X aciertos. Los niveles no se acaban: cada uno pide algo más
-     y, a partir del nivel 6, aparecen preguntas con hueco (7 × _ = 56). */
+     y, a partir del nivel 7, aparecen preguntas con hueco (7 × _ = 56). */
   let chaos = null;
   function chaosData(p) {
     if (!p.chaos) p.chaos = { level: 1, best: 0, bestStreak: 0, plays: 0 };
@@ -1236,9 +1291,9 @@
   }
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
   // Lo que pide cada nivel. Cada nivel es un poco más difícil que el anterior y aprieta una sola cosa cada vez:
-  //  · casi siempre, menos segundos por respuesta: un 14 % menos hasta 2,6 s y después 0,1 s menos hasta 2,2 s;
+  //  · casi siempre, menos segundos por respuesta: un 10 % menos hasta 2,6 s y después 0,1 s menos hasta 2,2 s;
   //  · cada 3 niveles, un acierto más que pedir al mismo ritmo;
-  //  · en el nivel 10 se pasa a 2 vidas y en el 20 a 1;
+  //  · en el nivel 12 se pasa a 2 vidas y en el 24 a 1;
   //  · con el ritmo ya al mínimo, cada nivel pide un acierto más (hasta 30), luego se recorta muy poco a poco hasta 2 s
   //    y a partir de ahí vuelve a pedir un acierto más en cada nivel, sin final.
   // Las tablas que salen y las preguntas con hueco siguen su propia subida.
@@ -1250,19 +1305,19 @@
       let target = 10, spa = 7, lives = 3;
       if (prev) {
         ({ target, spa, lives } = prev);
-        if (n === 10 || n === 20) lives--;
+        if (n === 12 || n === 24) lives--;
         else if (spa <= 2.2 + 1e-9 && target < 30) target++;
         else if (n % 3 === 0 && target < 30) target++;
-        else if (spa > 2.6 + 1e-9) spa = Math.max(2.6, spa * 0.86);
+        else if (spa > 2.6 + 1e-9) spa = Math.max(2.6, spa * 0.9);
         else if (spa > 2.2 + 1e-9) spa = Math.max(2.2, spa - 0.1);
         else if (spa > 2 + 1e-9) spa = Math.max(2, spa - 0.04);
         else target++;
       }
       const secs = Math.floor(target * spa);
       const tables = n === 1 ? [2, 3, 4, 5] : n <= 4 ? range(2, 4 + n) : range(2, 9);
-      // Las de hueco (7 × _ = 56) aparecen en el nivel 6 y siguen creciendo hasta la mitad de las preguntas.
-      const gap = n < 6 ? 0 : Math.min(0.1 + 0.03 * (n - 6), 0.5);
-      CH_CACHE.push({ target, spa, lives, secs, tables, gap, gapFirst: n >= 10 });
+      // Las de hueco (7 × _ = 56) aparecen en el nivel 7 y siguen creciendo hasta la mitad de las preguntas.
+      const gap = n < 7 ? 0 : Math.min(0.08 + 0.02 * (n - 7), 0.5);
+      CH_CACHE.push({ target, spa, lives, secs, tables, gap, gapFirst: n >= 12 });
     }
     return CH_CACHE[L];
   }
@@ -1613,9 +1668,7 @@
       const heart = ui.heartsEl.children[cs.lives];
       if (heart) heart.classList.add('lost');
       setTimeout(() => window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c), 300);
-      // Pista solo en algunos fallos: el primero de la partida y las operaciones que ya había fallado antes.
-      const hint = cs.lives > 0 && (cs.fails === 1 || errs >= 2) ? strategyHint(q.n, q.k) : null;
-      if (hint) ui.feedbackEl.replaceChildren(hintEl(hint));
+      // En el caos no hay explicaciones: solo la respuesta correcta, para no frenar el ritmo.
       waitOk(ui.feedbackEl, cs.lives <= 0 ? () => chaosEnd('lives') : chaosShowQuestion);
     }
     window.Store.save();
@@ -1648,8 +1701,15 @@
       }
       res.levelBest = chaosScore(cd, cs.L);
       res.replay = replay;
-      // Los cofres solo por niveles nuevos: repetir el nivel 1 una y otra vez no los da.
-      if (!replay && lockedAvatars(p).length > (p.chests || 0)) { p.chests = (p.chests || 0) + 1; res.chest = true; }
+      // Los cofres solo por niveles nuevos, y como en las islas: uno cada 2-5 victorias (contador compartido).
+      if (!replay && lockedAvatars(p).length > (p.chests || 0)) {
+        if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
+        p.chestIn--;
+        if (p.chestIn === 0) {
+          p.chests = (p.chests || 0) + 1; res.chest = true;
+          p.chestIn = 2 + Math.floor(Math.random() * 4);
+        }
+      }
     } else res.levelBest = chaosScore(cd, cs.L);
     window.Store.save();
     res.medals = checkMedals();
