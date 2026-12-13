@@ -1430,3 +1430,9 @@ body.calm .ok-next { animation: none; }
 .logo-txt .lt-hl { display: none; }
 .logo-txt.lt-w .lt-hl { display: block; position: absolute; left: .08em; right: .08em; top: 0; -webkit-background-clip: text; background-clip: text; color: transparent;
   background-image: linear-gradient(rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 38%); pointer-events: none; }
+/* v39 madera más clara con el borde azul de antes */
+.logo-txt.lt-w { padding-bottom: .14em; }
+.logo-txt.lt-w .lt-bk { color: #163a5c; -webkit-text-stroke: .2em #163a5c;
+  text-shadow: 0 .12em 0 #21a6d2, 0 .16em 0 #137fb0, 0 .24em .2em rgba(0, 0, 0, .18); }
+.logo-txt.lt-w .lt-fg { background-image: repeating-linear-gradient(178deg, rgba(120, 70, 25, 0) 0 .1em, rgba(120, 70, 25, .14) .1em .14em), linear-gradient(#f7dcae, #e6b377 55%, #cf9256); }
+.logo-txt.lt-w .lt-hl { background-image: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 38%); }
