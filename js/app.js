@@ -1266,36 +1266,42 @@
     if (!f || isCalm()) return;
     f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
   }
-  // Camino en espiral que sube por el remolino: los niveles son piedras y el avatar está en el nivel actual.
-  // Por arriba se pierde entre las nubes: no se ve el final.
+  // Camino en espiral que sube por el remolino: una piedra por nivel, desde el 1. Se puede deslizar para
+  // ver todo el avance; al abrir, se centra en el nivel actual. Por arriba se pierde entre la niebla.
+  const CP_W = 340, CP_STEP = 66, CP_BASE = 175, CP_TOP = 70;
   function chaosPath(cd, p) {
     const L = cd.level;
-    const from = Math.max(1, L - 2);
-    const N = 7;
-    const pts = range(0, N - 1).map((j) => {
-      const tt = j / (N - 1);
-      return { n: from + j, x: 50 + (20 + 14 * tt) * Math.sin(j * 1.35 + 0.5), y: 64 - tt * 58 };
+    const N = L + 4;
+    const H = CP_BASE + (N - 1) * CP_STEP + CP_TOP;
+    const pts = range(1, N).map((n) => {
+      const j = n - 1;
+      return { n, x: CP_W / 2 + (62 + 16 * Math.sin(j * 0.45)) * Math.sin(j * 1.35 + 0.5), y: H - CP_BASE - j * CP_STEP };
     });
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 100 100');
-    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('viewBox', '0 0 ' + CP_W + ' ' + H);
+    svg.setAttribute('width', CP_W);
+    svg.setAttribute('height', H);
     svg.setAttribute('class', 'cpath-line');
     const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    pl.setAttribute('points', [{ x: 50, y: 74 }].concat(pts).map((q) => q.x + ',' + q.y).join(' '));
-    pl.setAttribute('vector-effect', 'non-scaling-stroke');
+    pl.setAttribute('points', [{ x: CP_W / 2, y: H - 95 }].concat(pts).map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' '));
     svg.appendChild(pl);
-    const stones = pts.map((q, j) => {
+    const stones = pts.map((q) => {
       const st = q.n < L ? 'done' : q.n === L ? 'now' : 'next';
-      return h('div', { class: 'cstone ' + st, style: { left: q.x + '%', top: q.y + '%', '--s': 1 - j * 0.07, opacity: j >= N - 2 ? (j === N - 1 ? 0.45 : 0.75) : 1 } },
+      const ahead = q.n - L;
+      return h('div', { class: 'cstone ' + st, style: { left: q.x + 'px', top: q.y + 'px', opacity: ahead >= 3 ? (ahead === 3 ? 0.7 : 0.4) : 1 } },
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
         st === 'now' ? h('span', { class: 'cs-av av-medal', style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
     });
-    return h('div', { class: 'cpath' },
+    const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
       A.img('isle_chaos', 'cpath-isle'),
-      svg, stones,
-      h('div', { class: 'cpath-fog' }));
+      svg, stones);
+    const sc = h('div', { class: 'cpath' }, inner);
+    // Centrar en el nivel actual (algo por debajo de la mitad, para ver lo que viene).
+    const cur = pts[L - 1];
+    requestAnimationFrame(() => { sc.scrollTop = Math.max(0, cur.y - sc.clientHeight * 0.58); });
+    return sc;
   }
   function showChaosHome() {
     const p = profile();

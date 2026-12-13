@@ -1403,3 +1403,15 @@ body.calm .csky-swirl::before, body.calm .csky-swirl::after { animation: none; }
 .logo-txt.lt-a .lt-bk { text-shadow: 0 .12em 0 #f2c46d, 0 .16em 0 #c99743, 0 .24em .2em rgba(0, 0, 0, .18); }
 .logo-txt.lt-b .lt-fg { background-image: repeating-linear-gradient(176deg, rgba(150, 95, 30, 0) 0 .11em, rgba(150, 95, 30, .2) .11em .15em), linear-gradient(#fff3cc, #f6cf7b 55%, #e2a447); }
 .logo-txt.lt-b .lt-bk { text-shadow: 0 .12em 0 #21a6d2, 0 .16em 0 #137fb0, 0 .24em .2em rgba(0, 0, 0, .18); }
+/* v36 camino del caos deslizable con todos los niveles */
+.cpath { position: relative; width: 340px; height: 440px; flex: none; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+  -webkit-mask: linear-gradient(transparent, #000 14%, #000 100%); mask: linear-gradient(transparent, #000 14%, #000 100%); overscroll-behavior: contain; }
+.cpath::-webkit-scrollbar { display: none; }
+.cpath-in { position: relative; width: 340px; }
+.cpath .cpath-funnel { top: 0; bottom: 120px; height: auto; width: 300px; -webkit-mask: none; mask: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 170px), 60% 100%, 40% 100%, 0 calc(100% - 170px)); }
+.cpath .cpath-isle { bottom: 0; }
+.cpath .cpath-line { position: absolute; left: 0; top: 0; inset: auto; width: 340px; }
+@media (max-width: 520px) { .cpath { width: 300px; height: 400px; } .cpath-in { width: 340px; margin-left: -20px; } }
+.cstone { --s: 1; }
+.cpath { -webkit-mask: linear-gradient(transparent, #000 14%, #000 88%, transparent); mask: linear-gradient(transparent, #000 14%, #000 88%, transparent); }
