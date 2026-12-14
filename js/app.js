@@ -1303,13 +1303,14 @@
     return Object.values(best).sort((a, b) => b.sc - a.sc);
   }
   // Entre 3 y 4 según cuántas le cuesten; con menos de 3 no hay repaso.
-  function hardPairs(p) {
+  // «Mis difíciles» del mapa: como mucho 3. La tortuga puede proponer 4 si le cuestan muchas.
+  function hardPairs(p, max) {
     const all = hardScores(p);
     if (all.length < 3) return [];
-    return all.slice(0, all.length >= 5 ? 4 : 3).map((x) => [x.n, x.k]);
+    return all.slice(0, Math.min(max || 3, all.length >= 5 ? 4 : 3)).map((x) => [x.n, x.k]);
   }
-  function startHard() {
-    const pairs = shuffle(hardPairs(profile()));
+  function startHard(max) {
+    const pairs = shuffle(hardPairs(profile(), max));
     if (!pairs.length) return showMap();
     startRound(pairs[0][0], 2, { review: true, hard: true, ops: pairs.map((x) => x[1]), ns: pairs.map((x) => x[0]) });
   }
@@ -1320,7 +1321,7 @@
     if (!p || (p.rounds || 0) < 2) return false;
     const fresh = !turtleOpened.has(p.id);
     if (!fresh && (p.rounds || 0) - (p.turtleAt || 0) < TURTLE_EVERY) return false;
-    const pairs = hardPairs(p);
+    const pairs = hardPairs(p, 4);
     if (!pairs.length) return false;
     turtleOpened.add(p.id);
     p.turtleAt = p.rounds || 0;
@@ -1334,7 +1335,7 @@
         h('div', { class: 'tn-ops' }, pairs.map(([n, k]) => h('span', { class: 'tn-op' }, n + ' × ' + k))),
         h('div', { class: 'row' },
           h('button', { class: 'btn ghost', onclick: () => { window.Sound.tap(); closeOverlay(); } }, t('notNow')),
-          h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startHard(); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
+          h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startHard(4); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
       ], 'turtle-modal');
       window.Voice.say(t('turtleNudge', { name: p.name }));
     }, 900);
@@ -1351,7 +1352,7 @@
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
       mascot('turtle', errors.length ? t('turtleCalm') : t('hardDone'), { pose: errors.length ? 'talk' : 'party' }),
       h('div', { class: 'actions' },
-        more ? h('button', { class: 'btn primary' + REC, onclick: startHard }, A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))) : null,
+        more ? h('button', { class: 'btn primary' + REC, onclick: () => startHard() }, A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))) : null,
         h('button', { class: 'btn' + (more ? ' ghost' : ' primary' + REC), 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
     if (!errors.length) window.Sound.win();
     showMedalToasts(medals);
