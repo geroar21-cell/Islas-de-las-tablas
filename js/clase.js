@@ -110,10 +110,9 @@
     window.Sound.tap();
     openOverlay([
       h('div', { class: 'modal-title' }, '🏫 ' + t('classMode')),
-      h('p', { class: 'cm-intro' }, t('cmIntro')),
       h('div', { class: 'cm-roles' },
-        h('button', { class: 'cm-role', onclick: () => window.Teacher.open(teacherHome) }, h('span', { class: 'cm-ico' }, '🧑‍🏫'), h('b', null, t('cmTeacher')), h('small', null, t('cmTeacherSub'))),
-        h('button', { class: 'cm-role', onclick: studentHome }, h('span', { class: 'cm-ico' }, '🎒'), h('b', null, t('cmStudent')), h('small', null, t('cmStudentSub')))),
+        h('button', { class: 'cm-role', onclick: () => window.Teacher.open(teacherHome) }, h('span', { class: 'cm-ico' }, '🧑‍🏫'), h('b', null, t('cmTeacher'))),
+        h('button', { class: 'cm-role', onclick: studentHome }, h('span', { class: 'cm-ico' }, '🎒'), h('b', null, t('cmStudent')))),
       h('button', { class: 'btn ghost', onclick: closeOverlay }, '✖'),
     ], 'cm-modal');
   }
