@@ -1723,3 +1723,46 @@ body.calm .cc.chaos-cc::after { animation: none; display: none; }
 .vlegend { display: flex; gap: 16px; justify-content: center; margin-top: 6px; font-size: 13px; font-weight: 900; }
 .lg-best { color: #1f7a6f; } .lg-worst { color: #c2502f; }
 @media (max-width: 520px) { .vval { font-size: 10px; } .vlab { font-size: 12px; } .vtrack { height: 120px; } .dsec { padding: 10px; } }
+
+/* v51 · Modo clase con QR */
+.class-mode-btn { align-self: center; display: inline-flex; align-items: center; gap: 8px; border: 0; font: inherit; font-weight: 900; font-size: 17px; cursor: pointer;
+  padding: 10px 20px; border-radius: 999px; background: #fff; color: #2a6f66; box-shadow: 0 0 0 2px #bfe6de, 0 4px 0 rgba(0,0,0,.08); }
+.class-mode-btn:hover { background: #effaf7; }
+.cm-intro { margin: 0; color: var(--ink-soft); font-weight: 700; max-width: 440px; }
+.cm-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.cm-role { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; font: inherit; cursor: pointer; padding: 18px 10px; border-radius: 22px;
+  background: #f1f8fb; box-shadow: 0 4px 0 rgba(0,0,0,.08); color: var(--ink); }
+.cm-role:hover { background: #e4f2f8; }
+.cm-role b { font-size: 19px; } .cm-role small { color: var(--ink-soft); font-weight: 700; }
+.cm-ico { font-size: 40px; line-height: 1; }
+.cm-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.cm-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: #f4f8fa; border: 0; font: inherit; color: inherit; text-align: left; }
+button.cm-item { cursor: pointer; } button.cm-item:hover { background: #e9f3f8; }
+.cm-item .avatar { width: 44px; height: 44px; flex: none; }
+.cm-item .cm-ico { font-size: 30px; }
+.cm-item-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.cm-item-txt b { font-size: 17px; } .cm-item-txt small { color: var(--ink-soft); font-weight: 700; }
+.cm-go { font-size: 28px; color: var(--ink-soft); }
+.btn.small { padding: 8px 12px; font-size: 15px; min-height: 0; }
+.cm-label { align-self: flex-start; font-weight: 900; font-size: 14px; color: var(--ink-soft); margin-bottom: -6px; }
+.sala-in.roster { width: 100%; box-sizing: border-box; resize: vertical; font-size: 16px; line-height: 1.4; }
+.cm-teacher .modal, .modal.cm-teacher { max-width: 560px; }
+.cm-chip { margin-left: 10px; font-size: 14px; letter-spacing: .08em; }
+.cm-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.cm-empty { text-align: center; padding: 20px 0; }
+.cm-code { width: 100%; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.code-input { text-transform: uppercase; letter-spacing: .2em; text-align: center; max-width: 180px; }
+.cm-who { display: flex; align-items: center; gap: 10px; } .cm-who .avatar { width: 46px; height: 46px; } .cm-who b { font-size: 20px; } .cm-who small { color: var(--ink-soft); font-weight: 700; }
+.qr { background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 0 0 2px #e3eaee; line-height: 0; }
+.qr svg { width: 100%; height: auto; display: block; }
+.qr-big { width: min(340px, 78vw); }
+.cm-codebig { display: flex; flex-direction: column; align-items: center; } .cm-codebig small { font-weight: 800; color: var(--ink-soft); }
+.cm-codebig b { font-size: 34px; letter-spacing: .12em; }
+.scan-box { position: relative; width: min(420px, 82vw); aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #1b2730; }
+.scan-video { width: 100%; height: 100%; object-fit: cover; }
+.scan-frame { position: absolute; inset: 14%; border: 4px solid rgba(255,255,255,.9); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); pointer-events: none; }
+.scan-status { font-weight: 900; font-size: 17px; min-height: 24px; text-align: center; }
+.scan-status.good { color: #1f8a5a; } .scan-status.bad { color: #c2502f; }
+.scan-got { font-size: 16px; }
+.cm-actions .btn { font-size: 15px; padding: 8px 14px; min-height: 0; }
+.cm-actions .btn.primary { flex-basis: 100%; font-size: 18px; padding: 12px 14px; }

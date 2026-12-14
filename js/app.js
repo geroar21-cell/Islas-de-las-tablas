@@ -176,8 +176,8 @@
         // Rótulo propio: capa de contorno y sombra detrás, letras con relleno delante.
         h('span', { class: 'logo-txt lt-w', 'aria-hidden': 'true' }, h('span', { class: 'lt-bk' }, t('gameName')), h('span', { class: 'lt-fg' }, t('gameName')), h('span', { class: 'lt-hl' }, t('gameName')))),
       mascot('parrot', t('who')),
-      window.Sala && window.Sala.room() ? h('div', { class: 'sala-chip' }, '🏫 ' + t('salaOn')) : null,
       list,
+      window.Clase ? h('button', { class: 'class-mode-btn', onclick: () => window.Clase.open() }, '🏫 ', h('span', null, t('classMode'))) : null,
       langPicker(window.Store.data.lang || 'es', (code) => {
         // El idioma del menú principal manda en todo: también en los perfiles ya creados.
         window.Store.data.lang = code;
@@ -222,12 +222,8 @@
     return h('span', { class: 'pbadge' }, A.img('desert_island', 'tiny'), c + '/10');
   }
 
-  // En una sala de clase, primero se elige el nombre de la lista del profe.
+  // fixedName: nombre ya elegido en el modo clase (de la lista del profe).
   function showNewProfile(e, fixedName) {
-    if (fixedName === undefined && window.Sala && window.Sala.room()) {
-      window.Sala.pickName((name) => showNewProfile(null, name));
-      return;
-    }
     const starters = window.AVATARS.slice(0, window.STARTER_AVATARS);
     let avatar = starters[Math.floor(Math.random() * starters.length)];
     const input = h('input', { class: 'name-input', maxlength: 20, placeholder: t('yourName'), autocomplete: 'off' });
@@ -244,7 +240,7 @@
       if (!name) { input.classList.add('shake'); setTimeout(() => input.classList.remove('shake'), 500); input.focus(); return; }
       window.Sound.unlock();
       const np = window.Store.newProfile(name, avatar);
-      if (fixedName) { np.roomName = fixedName; window.Store.save(); if (window.Sala) window.Sala.changed(np); }
+      if (fixedName && window.Clase) window.Clase.linkNew(np);
       showMap();
     };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
@@ -1166,7 +1162,6 @@
     });
     refreshMedalDot();
     window.Store.save();
-    if (window.Sala) window.Sala.changed(p);
     return fresh.slice(0, 3); // como mucho 3 avisos seguidos; el resto se ve en Medallas
   }
   function cardToast(n, l) {
@@ -2080,7 +2075,7 @@
   }
 
   /* ---------- API pública para teacher.js ---------- */
-  window.App = { h, openOverlay, closeOverlay, showProfiles, fmtTime, range, toast, MEDALS, ensureAvatars };
+  window.App = { h, openOverlay, closeOverlay, showProfiles, showNewProfile, fmtTime, range, toast, MEDALS, ensureAvatars };
 
   /* ---------- inicio ---------- */
   // Después de cargar todos los scripts (la sala de clase se lee en sala.js).

@@ -4,7 +4,7 @@ Ejecutar desde la carpeta del proyecto cada vez que cambie algún archivo:  pyth
 import hashlib, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 files = ['./', 'index.html', 'manifest.webmanifest']
-for d in ('css', 'js', 'img', 'fonts'):
+for d in ('css', 'js', 'js/vendor', 'img', 'fonts'):
     for name in sorted(os.listdir(os.path.join(root, d))):
         if name.endswith(('.css', '.js', '.webp', '.png', '.woff2')):
             files.append(d + '/' + name)
