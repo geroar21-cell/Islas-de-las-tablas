@@ -31,4 +31,4 @@ window.STAR_TIMES = {
   3: [35, 60],
 };
 
-window.DEFAULT_FINAL_TIME = 90;
+window.DEFAULT_FINAL_TIME = 60;

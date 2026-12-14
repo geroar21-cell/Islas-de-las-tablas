@@ -27,6 +27,11 @@
     data = blank();
   }
   if (!data.deviceId) data.deviceId = blank().deviceId;
+  // El tiempo del nivel oro bajó de 90 a 60 s: si seguía el valor de antes, se actualiza (si el docente puso otro, se respeta).
+  if (data.teacher && !data.teacher.time60) {
+    if (data.teacher.defaultTime === 90) data.teacher.defaultTime = window.DEFAULT_FINAL_TIME;
+    data.teacher.time60 = true;
+  }
 
   const Store = {
     get data() { return data; },
