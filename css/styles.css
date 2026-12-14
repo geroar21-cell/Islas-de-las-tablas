@@ -1509,3 +1509,21 @@ body.calm .bi-stop.now .bi-medal { animation: none; }
 .who-edit { position: absolute; right: -6px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, .2); display: grid; place-items: center; }
 .who-edit .art, .who-edit img { width: 15px; height: 15px; }
+
+/* v43: el personaje sale del cofre, se amplía y queda con un aura suave */
+.chest-stage.opened { padding-top: 150px; }
+.chest-prize { width: 160px; height: 160px; z-index: 2; animation: prize-rise 1.3s cubic-bezier(.25, .9, .3, 1) both; }
+.chest-prize .img3d, .chest-prize .avatar-img { position: relative; z-index: 1; }
+@keyframes prize-rise {
+  0% { transform: translate(-50%, 165px) scale(.12); opacity: 0; }
+  18% { opacity: 1; }
+  45% { transform: translate(-50%, 40px) scale(.55); }
+  75% { transform: translate(-50%, -16px) scale(1.14); }
+  100% { transform: translate(-50%, -6px) scale(1); opacity: 1; } }
+.prize-aura { position: absolute; inset: -32%; border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 246, 200, .95) 0%, rgba(255, 214, 102, .55) 38%, rgba(255, 196, 70, .18) 58%, transparent 70%);
+  opacity: 0; animation: aura-in .6s ease-out .9s forwards, aura-pulse 2.6s ease-in-out 1.5s infinite; }
+@keyframes aura-in { from { opacity: 0; transform: scale(.6); } to { opacity: .9; transform: scale(1); } }
+@keyframes aura-pulse { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .65; transform: scale(1.08); } }
+body.calm .chest-prize { animation: none; transform: translate(-50%, -6px); }
+body.calm .prize-aura { animation: none; opacity: .85; }

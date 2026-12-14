@@ -1252,8 +1252,9 @@
       stage.classList.add('opened');
       window.Sound.fanfare();
       setTimeout(() => {
-        stage.appendChild(h('div', { class: 'chest-prize' }, A.avatar(prize)));
-        if (!isCalm()) confetti();
+        // El personaje sale de dentro del cofre, sube, se amplía y se queda con un aura suave.
+        stage.appendChild(h('div', { class: 'chest-prize' }, h('span', { class: 'prize-aura', 'aria-hidden': 'true' }), A.avatar(prize)));
+        if (!isCalm()) setTimeout(() => confetti(), 700);
         info.replaceChildren(h('b', null, t('newAvatar')));
         actions.replaceChildren(...[
           h('button', { class: 'btn primary' + REC, onclick: () => {
