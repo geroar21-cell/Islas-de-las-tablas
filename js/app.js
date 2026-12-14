@@ -257,8 +257,7 @@
       backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, A.img('left_arrow')) :
         // Tocar tu avatar abre tu colección de personajes (y desde ahí, cambiar de jugador).
         h('button', { class: 'who', onclick: () => { window.Sound.tap(); showAvatarPicker(); }, title: t('changeAvatar'), 'aria-label': t('changeAvatar') },
-          h('span', { class: 'avatar-sm av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar),
-            h('span', { class: 'who-edit', 'aria-hidden': 'true' }, A.img('artist_palette'))),
+          h('span', { class: 'avatar-sm av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)),
           h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
       h('button', { class: 'icon-btn', title: t('tables'), 'aria-label': t('tables'), onclick: () => { window.Sound.tap(); showTables(); } }, A.img('input_numbers')),
