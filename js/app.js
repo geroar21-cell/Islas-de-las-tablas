@@ -314,7 +314,7 @@
 
   /* ---------- isla ---------- */
   function levelIcon(l, n, cls) {
-    return A.img(['', '3rd', '2nd', '1st'][l] + '_place_medal', cls);
+    return A.img('medal3d_' + ['', 'bronze', 'silver', 'gold'][l], cls);
   }
   function recommendedIsland(p) {
     if (p.task) return p.task.n;

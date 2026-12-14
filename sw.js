@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-60bf531560';
+const CACHE = 'islas-4cc2e2d343';
 const FILES = [
   './',
   'index.html',
@@ -293,9 +293,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Con internet: siempre la versión más nueva (y se guarda). Sin internet: la guardada.
   e.respondWith(caches.open(CACHE).then((c) =>
-    c.match(req, { ignoreSearch: true }).then((hit) => {
-      const net = fetch(req).then((res) => { if (res.ok) c.put(req, res.clone()); return res; }).catch(() => hit);
-      return hit || net;
-    })));
+    fetch(req, { cache: 'no-cache' }).then((res) => { if (res.ok) c.put(req, res.clone()); return res; })
+      .catch(() => c.match(req, { ignoreSearch: true }).then((hit) => hit || c.match('./')))));
 });
