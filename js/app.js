@@ -1201,7 +1201,15 @@
      con un personaje al azar de los que faltan. Siempre toca algo y nunca se pierde nada. */
   // Los perfiles con avatares antiguos (emoji) empiezan de cero con los personajes nuevos.
   function migrateAvatars(p) {
-    if (!p || window.AVATARS.includes(p.avatar) && !(p.unlocked || []).some((a) => !window.AVATARS.includes(a))) return;
+    if (!p) return;
+    // Si cambian los iniciales, todos los perfiles los reciben (sin perder los que ya tenían).
+    const st = window.AVATARS.slice(0, window.STARTER_AVATARS);
+    if (p.unlocked && p.unlocked.every((a) => window.AVATARS.includes(a)) && st.some((a) => !p.unlocked.includes(a))) {
+      st.forEach((a) => { if (!p.unlocked.includes(a)) p.unlocked.push(a); });
+      p.chests = Math.min(p.chests || 0, lockedAvatars(p).length);
+      window.Store.save();
+    }
+    if (window.AVATARS.includes(p.avatar) && !(p.unlocked || []).some((a) => !window.AVATARS.includes(a))) return;
     const starters = window.AVATARS.slice(0, window.STARTER_AVATARS);
     p.unlocked = starters.slice();
     if (!window.AVATARS.includes(p.avatar)) p.avatar = starters[Math.floor(Math.random() * starters.length)];
