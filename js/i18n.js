@@ -817,6 +817,14 @@ Object.assign(window.I18N.fr, { levelBest: 'Ton meilleur score', newLevelBest: '
 Object.assign(window.I18N.it, { levelBest: 'Il tuo record', newLevelBest: 'Nuovo record in questo livello!', chaosReplayTip: 'Tocca una pietra per rigiocare un livello' });
 Object.assign(window.I18N.pt, { levelBest: 'A tua melhor marca', newLevelBest: 'Melhor marca neste nível!', chaosReplayTip: 'Toca numa pedra para repetir um nível' });
 
+Object.assign(window.I18N.es, { turtleNudge: "¡Hola, {name}! Estas te cuestan un poquito. ¿Las repasamos juntos?", notNow: "Ahora no" });
+Object.assign(window.I18N.en, { turtleNudge: "Hi, {name}! These ones are a bit tricky for you. Shall we practise them together?", notNow: "Not now" });
+Object.assign(window.I18N.ca, { turtleNudge: "Hola, {name}! Aquestes et costen una mica. Les repassem junts?", notNow: "Ara no" });
+Object.assign(window.I18N.gl, { turtleNudge: "Ola, {name}! Estas cóstanche un pouquiño. Repasámolas xuntos?", notNow: "Agora non" });
+Object.assign(window.I18N.eu, { turtleNudge: "Kaixo, {name}! Hauek pixka bat kostatzen zaizkizu. Elkarrekin errepasatuko ditugu?", notNow: "Orain ez" });
+Object.assign(window.I18N.fr, { turtleNudge: "Salut, {name} ! Celles-ci te donnent un peu de mal. On les révise ensemble ?", notNow: "Pas maintenant" });
+Object.assign(window.I18N.it, { turtleNudge: "Ciao, {name}! Queste ti costano un po'. Le ripassiamo insieme?", notNow: "Non ora" });
+Object.assign(window.I18N.pt, { turtleNudge: "Olá, {name}! Estas custam-te um bocadinho. Vamos revê-las juntos?", notNow: "Agora não" });
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },

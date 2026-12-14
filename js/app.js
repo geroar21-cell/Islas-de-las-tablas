@@ -306,10 +306,11 @@
       hard.length >= 3 ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
         A.turtle('hard-turtle', 'calm'),
         h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
-        h('span', { class: 'hard-count' }, Math.min(hard.length, 10))) : null,
+        h('span', { class: 'hard-count' }, hard.length)) : null,
       p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point', cls: 'map-parrot' })
         : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point', cls: 'map-parrot' })));
     if (chaosOpen(p) && !chaosData(p).intro) { const id = setTimeout(showChaosIntro, 700); cleanupFns.push(() => clearTimeout(id)); }
+    else maybeTurtle(p);
   }
 
   /* ---------- isla ---------- */
@@ -600,6 +601,7 @@
 
   function showQuestion() {
     if (round.ns) round.n = round.ns[round.idx];
+    round.qAt = round.elapsed;
     const { n, ks, idx, ui } = round;
     const k = ks[idx];
     if (round.choiceMode) {
@@ -690,6 +692,7 @@
     round.locked = true;
     round.results.push({ k, ok, given: value });
     recordAnswer(k, ok);
+    if (ok && round.level !== 1) recordTime(n, k, round.elapsed - (round.qAt || 0));
     const pip = ui.pipsEl.children[idx];
     pip.classList.add(ok ? 'good' : 'bad');
     if (ok) {
@@ -1273,14 +1276,71 @@
   }
 
   /* ---------- Mis difíciles: las operaciones que más falla, de cualquier tabla ---------- */
+  // Tiempo de cada operación acertada (media que se va actualizando), para saber cuáles cuestan aunque no se fallen.
+  function recordTime(n, k, ms) {
+    if (!(ms > 300) || ms > 60000) return;
+    const s = profile().stats;
+    const key = n + 'x' + k;
+    s.times = s.times || {};
+    s.times[key] = s.times[key] ? Math.round(s.times[key] * 0.65 + ms * 0.35) : Math.round(ms);
+  }
+  // Las difíciles: las que falla y las que le cuestan bastante más tiempo que las demás.
+  function hardScores(p) {
+    const err = p.stats.errors || {};
+    const times = p.stats.times || {};
+    const vals = Object.values(times).sort((a, b) => a - b);
+    const med = vals.length >= 8 ? vals[Math.floor(vals.length / 2)] : 0;
+    const best = {};
+    new Set([...Object.keys(err), ...Object.keys(times)]).forEach((key) => {
+      const [n, k] = key.split('x').map(Number);
+      if (!(n >= 1 && n <= 10 && k >= 1 && k <= 10)) return;
+      const tm = times[key] || 0;
+      const slow = med && tm >= 3000 && tm >= med * 1.5 ? tm / med - 1 : 0;
+      const sc = (err[key] || 0) * 1.5 + slow * 2;
+      if (sc <= 0) return;
+      const id = Math.min(n, k) + 'x' + Math.max(n, k); // 7 × 8 y 8 × 7 cuentan como la misma
+      if (!best[id] || best[id].sc < sc) best[id] = { n, k, sc };
+    });
+    return Object.values(best).sort((a, b) => b.sc - a.sc);
+  }
+  // Entre 3 y 4 según cuántas le cuesten; con menos de 3 no hay repaso.
   function hardPairs(p) {
-    return Object.entries(p.stats.errors || {}).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1])
-      .map(([key]) => key.split('x').map(Number)).filter(([n, k]) => n >= 1 && n <= 10 && k >= 1 && k <= 10);
+    const all = hardScores(p);
+    if (all.length < 3) return [];
+    return all.slice(0, all.length >= 5 ? 4 : 3).map((x) => [x.n, x.k]);
   }
   function startHard() {
-    const pairs = shuffle(hardPairs(profile()).slice(0, 10));
+    const pairs = shuffle(hardPairs(profile()));
     if (!pairs.length) return showMap();
     startRound(pairs[0][0], 2, { review: true, hard: true, ops: pairs.map((x) => x[1]), ns: pairs.map((x) => x[0]) });
+  }
+  // La tortuga viene sola a proponer el repaso: al abrir el juego y luego cada 3 partidas (si ya hay un par jugadas).
+  const TURTLE_EVERY = 3;
+  const turtleOpened = new Set();
+  function maybeTurtle(p) {
+    if (!p || (p.rounds || 0) < 2) return false;
+    const fresh = !turtleOpened.has(p.id);
+    if (!fresh && (p.rounds || 0) - (p.turtleAt || 0) < TURTLE_EVERY) return false;
+    const pairs = hardPairs(p);
+    if (!pairs.length) return false;
+    turtleOpened.add(p.id);
+    p.turtleAt = p.rounds || 0;
+    window.Store.save();
+    const id = setTimeout(() => {
+      if (overlay.classList.contains('open') || !document.querySelector('.screen-map')) return;
+      window.Sound.tap();
+      openOverlay([
+        h('div', { class: 'turtle-nudge' }, A.turtle('tn-turtle', 'calm'),
+          h('div', { class: 'tn-bubble' }, t('turtleNudge', { name: p.name }))),
+        h('div', { class: 'tn-ops' }, pairs.map(([n, k]) => h('span', { class: 'tn-op' }, n + ' × ' + k))),
+        h('div', { class: 'row' },
+          h('button', { class: 'btn ghost', onclick: () => { window.Sound.tap(); closeOverlay(); } }, t('notNow')),
+          h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startHard(); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
+      ], 'turtle-modal');
+      window.Voice.say(t('turtleNudge', { name: p.name }));
+    }, 900);
+    cleanupFns.push(() => clearTimeout(id));
+    return true;
   }
   function showHardResult(r, errors, medals) {
     const p = profile();
@@ -1417,6 +1477,12 @@
     const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     pl.setAttribute('points', [{ x: CP_W / 2, y: H - 95 }].concat(pts).map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' '));
     svg.appendChild(pl);
+    // El avatar va al lado de su piedra, hacia donde no están la anterior ni la siguiente: así ni tapa ni lo tapan.
+    const avSide = (q) => {
+      const nb = [pts[q.n - 2], pts[q.n]].filter(Boolean);
+      const mid = nb.length ? nb.reduce((a, b) => a + b.x, 0) / nb.length : CP_W / 2;
+      return mid > q.x ? 'av-l' : 'av-r';
+    };
     const stones = pts.map((q) => {
       const st = q.n < L ? 'done' : q.n === L ? 'now' : 'next';
       const ahead = q.n - L;
@@ -1430,7 +1496,7 @@
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
         sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
-        st === 'now' ? h('span', { class: 'cs-av av-medal', style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
+        st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
@@ -1601,6 +1667,7 @@
     const cs = chaos;
     const p = profile();
     const q = cs.q = chaosQuestion(cs, p);
+    q.at = cs.elapsed;
     const ui = cs.ui;
     cs.input = '';
     ui.answerEl.textContent = '';
@@ -1672,6 +1739,7 @@
     const ok = parseInt(cs.input, 10) === q.ans;
     cs.locked = true;
     const errs = chaosRecord(q, ok);
+    if (ok && !q.gap) recordTime(q.n, q.k, cs.elapsed - (q.at || 0));
     if (ok) {
       cs.ok++;
       cs.streak++;
