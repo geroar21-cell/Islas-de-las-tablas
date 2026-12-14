@@ -1684,8 +1684,8 @@ body.calm .cc.chaos-cc::after { animation: none; display: none; }
 .sala-link code { background: #fff; padding: 6px 10px; border-radius: 10px; font-size: 13px; word-break: break-all; flex: 1 1 200px; }
 .dash .modal { max-width: 920px; }
 .dash-body { width: 100%; display: flex; flex-direction: column; gap: 14px; text-align: left; }
-.dtiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-@media (max-width: 620px) { .dtiles { grid-template-columns: repeat(2, 1fr); } }
+.dtiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 620px) { .dtiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .dtile { background: #f4f8fa; border-radius: 18px; padding: 12px; text-align: center; }
 .dt-ico { font-size: 22px; } .dt-val { font-size: 30px; font-weight: 900; line-height: 1.1; color: var(--ink); } .dt-lab { font-size: 13px; font-weight: 800; color: var(--ink-soft); }
 .dsec { background: #fff; border: 2px solid #eef2f5; border-radius: 18px; padding: 12px 14px; }
@@ -1766,3 +1766,4 @@ button.cm-item { cursor: pointer; } button.cm-item:hover { background: #e9f3f8; 
 .scan-got { font-size: 16px; }
 .cm-actions .btn { font-size: 15px; padding: 8px 14px; min-height: 0; }
 .cm-actions .btn.primary { flex-basis: 100%; font-size: 18px; padding: 12px 14px; }
+@media (max-width: 620px) { .dt-lab { font-size: 11.5px; hyphens: auto; overflow-wrap: anywhere; } .dtile { padding-left: 4px; padding-right: 4px; } }

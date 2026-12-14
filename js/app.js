@@ -1467,34 +1467,22 @@
       h('b', null, Math.max(1, Math.round(sc.ms / 1000)) + ' s'));
   }
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
-  // Lo que pide cada nivel. Cada nivel es un poco más difícil que el anterior y aprieta una sola cosa cada vez:
-  //  · casi siempre, menos segundos por respuesta: un 10 % menos hasta 2,6 s y después 0,1 s menos hasta 2,2 s;
-  //  · cada 3 niveles, un acierto más que pedir al mismo ritmo;
-  //  · en el nivel 12 se pasa a 2 vidas y en el 24 a 1;
-  //  · con el ritmo ya al mínimo, cada nivel pide un acierto más (hasta 30), luego se recorta muy poco a poco hasta 2 s
-  //    y a partir de ahí vuelve a pedir un acierto más en cada nivel, sin final.
-  // Las tablas que salen y las preguntas con hueco siguen su propia subida.
   const CH_CACHE = [null];
+  // Escala gradual: lo que antes era el nivel 16 llega ahora hacia el 25.
   function chaosCfg(L) {
     while (CH_CACHE.length <= L) {
-      const n = CH_CACHE.length;
-      const prev = CH_CACHE[n - 1];
-      let target = 10, spa = 7, lives = 3;
-      if (prev) {
-        ({ target, spa, lives } = prev);
-        if (n === 12 || n === 24) lives--;
-        else if (spa <= 2.2 + 1e-9 && target < 30) target++;
-        else if (n % 3 === 0 && target < 30) target++;
-        else if (spa > 2.6 + 1e-9) spa = Math.max(2.6, spa * 0.9);
-        else if (spa > 2.2 + 1e-9) spa = Math.max(2.2, spa - 0.1);
-        else if (spa > 2 + 1e-9) spa = Math.max(2, spa - 0.04);
-        else target++;
-      }
+      const n = Math.max(1, CH_CACHE.length);
+      // Tiempo por respuesta: de 6,5 s baja suave a 2,5 s (nivel 25), 2,2 s (nivel 40) y 2 s (nivel 60).
+      const spa = n <= 25 ? 6.5 * Math.pow(2.5 / 6.5, (n - 1) / 24)
+        : n <= 40 ? 2.5 - (0.3 * (n - 25)) / 15 : Math.max(2, 2.2 - (0.2 * (n - 40)) / 20);
+      // Preguntas: una más cada 5 niveles hasta el 40; luego una más cada 2, sin final.
+      const target = n <= 40 ? 10 + Math.floor((n - 1) / 5) : 17 + Math.floor((n - 40) / 2);
+      // Vidas: 3 hasta el 19, 2 hasta el 34, 1 desde el 35.
+      const lives = n < 20 ? 3 : n < 35 ? 2 : 1;
       const secs = Math.floor(target * spa);
       const tables = n === 1 ? [2, 3, 4, 5] : n <= 4 ? range(2, 4 + n) : range(2, 9);
-      // Las de hueco (7 × _ = 56) aparecen en el nivel 7 y siguen creciendo hasta la mitad de las preguntas.
-      const gap = n < 7 ? 0 : Math.min(0.08 + 0.02 * (n - 7), 0.5);
-      CH_CACHE.push({ target, spa, lives, secs, tables, gap, gapFirst: n >= 12 });
+      const gap = n < 10 ? 0 : Math.min(0.08 + 0.015 * (n - 10), 0.5);
+      CH_CACHE.push({ target, spa, lives, secs, tables, gap, gapFirst: n >= 20 });
     }
     return CH_CACHE[L];
   }

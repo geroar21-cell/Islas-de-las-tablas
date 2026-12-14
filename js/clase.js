@@ -334,6 +334,7 @@
       h('div', { class: 'dtiles' },
         tile('👥', played.length + '/' + Math.max(names.length, played.length), t('dashPlayed')),
         tile('🎮', played.reduce((a, x) => a + x.rounds, 0), t('dashRounds')),
+        tile('✖️', played.reduce((a, x) => a + x.answers, 0).toLocaleString(window.langInfo().locale), t('dashMults')),
         tile('🎯', classAcc === null ? '—' : classAcc + '%', t('dashAcc')),
         tile('⚠️', worst ? '×' + worst.n : '—', t('dashToWork'))),
       h('section', { class: 'dsec' }, h('h3', null, t('dashTables')), h('p', { class: 'dsub' }, t('dashTablesSub')), tableChart(tables)),
@@ -348,10 +349,10 @@
         h('div', { class: 'derrs' }, notYet.map((n) => h('span', { class: 'derr ghost' }, n)))) : null,
       h('section', { class: 'dsec' }, h('h3', null, t('dashAll')),
         h('div', { class: 'table-wrap' }, h('table', { class: 'tt' },
-          h('thead', null, h('tr', null, [t('dashName'), '🏝️', t('dashLevels'), '🎯', '🎮', t('dashWeak'), t('lastPlayed')].map((x) => h('th', null, x)))),
+          h('thead', null, h('tr', null, [t('dashName'), '🏝️', t('dashLevels'), '🎯', t('dashGames'), t('dashMultsCol'), t('dashWeak'), t('lastPlayed')].map((x) => h('th', null, x)))),
           h('tbody', null, played.slice().sort((a, b) => a.name.localeCompare(b.name, 'es')).map((x) => h('tr', null,
             h('td', null, x.name), h('td', null, x.islands + '/10'), h('td', null, lvlFmt(x)),
-            h('td', null, x.acc === null ? '—' : x.acc + '%'), h('td', null, x.rounds), h('td', null, weakest(x) ? '×' + weakest(x) : '—'),
+            h('td', null, x.acc === null ? '—' : x.acc + '%'), h('td', null, x.rounds), h('td', null, x.answers), h('td', null, weakest(x) ? '×' + weakest(x) : '—'),
             h('td', null, date(x.at)))))))),
     ];
   }
