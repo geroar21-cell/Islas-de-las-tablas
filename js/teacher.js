@@ -4,7 +4,8 @@
   const A = window.ART;
   const S = window.Store;
 
-  function open() {
+  function open(direct) {
+    if (direct === true) { panel('sala'); return; }
     let code = '';
     const dots = h('div', { class: 'pin-dots' });
     const msg = h('div', { class: 'pin-msg' }, t('pinHelp'));
@@ -263,7 +264,8 @@
     const d = S.data;
     const tabs = h('div', { class: 'tabs' },
       h('button', { class: 'tab' + (tab === 'device' ? ' on' : ''), onclick: () => panel('device') }, '📱 ' + t('thisDevice')),
-      h('button', { class: 'tab' + (tab === 'class' ? ' on' : ''), onclick: () => panel('class') }, '👥 ' + t('classView')));
+      h('button', { class: 'tab' + (tab === 'class' ? ' on' : ''), onclick: () => panel('class') }, '👥 ' + t('classView')),
+      window.Sala ? h('button', { class: 'tab' + (tab === 'sala' ? ' on' : ''), onclick: () => panel('sala') }, '🏫 ' + t('salaTab')) : null);
     let body;
     if (tab === 'device') {
       const defInp = h('input', { type: 'number', min: 20, max: 600, step: 5, class: 'num', value: d.teacher.defaultTime });
@@ -286,6 +288,8 @@
           d.profiles.length ? h('button', { class: 'btn', onclick: () => classReport(d.profiles, true) }, '🖨️ ' + t('classReport')) : null,
           h('span', { class: 'muted' }, t('exportHelp'))),
       ];
+    } else if (tab === 'sala') {
+      body = window.Sala.setupView(() => panel('sala'));
     } else {
       const local = d.profiles;
       const merged = Object.values(d.classData).filter((p) => !local.some((l) => l.id === p.id)).concat(local);

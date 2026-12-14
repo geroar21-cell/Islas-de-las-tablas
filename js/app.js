@@ -176,6 +176,7 @@
         // Rótulo propio: capa de contorno y sombra detrás, letras con relleno delante.
         h('span', { class: 'logo-txt lt-w', 'aria-hidden': 'true' }, h('span', { class: 'lt-bk' }, t('gameName')), h('span', { class: 'lt-fg' }, t('gameName')), h('span', { class: 'lt-hl' }, t('gameName')))),
       mascot('parrot', t('who')),
+      window.Sala && window.Sala.room() ? h('div', { class: 'sala-chip' }, '🏫 ' + t('salaOn')) : null,
       list,
       langPicker(window.Store.data.lang || 'es', (code) => {
         // El idioma del menú principal manda en todo: también en los perfiles ya creados.
@@ -221,10 +222,16 @@
     return h('span', { class: 'pbadge' }, A.img('desert_island', 'tiny'), c + '/10');
   }
 
-  function showNewProfile() {
+  // En una sala de clase, primero se elige el nombre de la lista del profe.
+  function showNewProfile(e, fixedName) {
+    if (fixedName === undefined && window.Sala && window.Sala.room()) {
+      window.Sala.pickName((name) => showNewProfile(null, name));
+      return;
+    }
     const starters = window.AVATARS.slice(0, window.STARTER_AVATARS);
     let avatar = starters[Math.floor(Math.random() * starters.length)];
     const input = h('input', { class: 'name-input', maxlength: 20, placeholder: t('yourName'), autocomplete: 'off' });
+    if (fixedName) { input.value = fixedName; input.readOnly = true; }
     const grid = h('div', { class: 'avatar-grid' });
     function paint() {
       grid.replaceChildren(...starters.map((a) => h('button', {
@@ -236,7 +243,8 @@
       const name = input.value.trim();
       if (!name) { input.classList.add('shake'); setTimeout(() => input.classList.remove('shake'), 500); input.focus(); return; }
       window.Sound.unlock();
-      window.Store.newProfile(name, avatar);
+      const np = window.Store.newProfile(name, avatar);
+      if (fixedName) { np.roomName = fixedName; window.Store.save(); if (window.Sala) window.Sala.changed(np); }
       showMap();
     };
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
@@ -247,7 +255,7 @@
         h('button', { class: 'btn ghost', onclick: closeOverlay }, '✖'),
         h('button', { class: 'btn primary', onclick: create }, '✔')),
     ]);
-    setTimeout(() => input.focus(), 50);
+    if (!fixedName) setTimeout(() => input.focus(), 50);
   }
 
   /* ---------- mapa ---------- */
@@ -670,6 +678,7 @@
     const s = p.stats;
     s.answers++;
     const key = round.n + 'x' + k;
+    s.tbl = s.tbl || {}; const tb = s.tbl[round.n] = s.tbl[round.n] || [0, 0]; tb[ok ? 0 : 1]++;
     if (ok) {
       if ((!round.review || round.hard) && s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; }
       p.okOps = p.okOps || {}; p.okOps[key] = 1;
@@ -1157,6 +1166,7 @@
     });
     refreshMedalDot();
     window.Store.save();
+    if (window.Sala) window.Sala.changed(p);
     return fresh.slice(0, 3); // como mucho 3 avisos seguidos; el resto se ve en Medallas
   }
   function cardToast(n, l) {
@@ -1797,6 +1807,7 @@
     const s = p.stats;
     s.answers++;
     const key = q.n + 'x' + q.k;
+    s.tbl = s.tbl || {}; const tb = s.tbl[q.n] = s.tbl[q.n] || [0, 0]; tb[ok ? 0 : 1]++;
     if (ok) {
       if (s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
       p.okOps = p.okOps || {}; p.okOps[key] = 1;
@@ -2072,5 +2083,6 @@
   window.App = { h, openOverlay, closeOverlay, showProfiles, fmtTime, range, toast, MEDALS, ensureAvatars };
 
   /* ---------- inicio ---------- */
-  showProfiles();
+  // Después de cargar todos los scripts (la sala de clase se lee en sala.js).
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showProfiles); else showProfiles();
 })();
