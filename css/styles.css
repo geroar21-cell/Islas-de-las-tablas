@@ -1476,6 +1476,8 @@ button.cstone { border: 0; padding: 0; font: inherit; cursor: pointer; }
 .bi-stop.at-bl .bi-info { top: 78%; right: 62%; }
 .bi-stop .bi-medal { width: 76px; height: 76px; filter: drop-shadow(0 5px 6px rgba(60, 40, 10, .35)); transition: transform .15s; }
 .bi-stop:hover .bi-medal, .bi-stop:focus-visible .bi-medal { transform: scale(1.08); }
+/* Medalla aún no conseguida: en blanco y negro (también la que toca ahora). */
+.bi-stop:not(.passed) .bi-medal { filter: grayscale(1) brightness(.86) contrast(.8) drop-shadow(0 5px 6px rgba(60, 40, 10, .3)); }
 .bi-stop.now .bi-medal { animation: bi-bob 1.8s ease-in-out infinite; }
 @keyframes bi-bob { 50% { transform: translateY(-5px) scale(1.06); } }
 body.calm .bi-stop.now .bi-medal { animation: none; }
