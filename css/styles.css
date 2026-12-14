@@ -1816,3 +1816,6 @@ body.calm .cc.chaos-cc.epic, body.calm .cc.chaos-cc.legend, body.calm .cc.chaos-
     linear-gradient(#3a2160, #170b24); }
 .cc.chaos-cc.diamond:not(.missing)::after { background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.75) 44%, rgba(168,240,255,.6) 48%, rgba(226,196,255,.6) 52%, transparent 62%);
   background-size: 250% 100%; animation: shine 3s ease-in-out infinite; }
+/* Los 6 cromos del caos en una sola fila: 3 y 3 debajo, sin separación */
+.album-cards.chaos-cards { flex-wrap: wrap; row-gap: 12px; max-width: calc(3 * min(128px, 24vw) + 2 * 10px + 2px); margin: 0 auto; }
+@media (max-width: 520px) { .album-cards.chaos-cards { max-width: calc(3 * 23.5vw + 2 * 6px + 2px); row-gap: 8px; } }

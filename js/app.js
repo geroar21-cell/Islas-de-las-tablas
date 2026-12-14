@@ -1042,10 +1042,7 @@
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => openFromAlbum(n, l))))));
     if (chaosOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1))) rows.push(h('div', { class: 'album-row chaos-row' },
       h('div', { class: 'album-tag' }, A.img('cyclone', 'tiny')),
-      h('div', { class: 'album-cards' }, [1, 2, 3].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))),
-      h('div', { class: 'album-row chaos-row chaos-row2' },
-        h('div', { class: 'album-tag' }, A.img('gem_stone', 'tiny')),
-        h('div', { class: 'album-cards' }, [4, 5, 6].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
+      h('div', { class: 'album-cards chaos-cards' }, range(1, 6).map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
