@@ -1501,3 +1501,9 @@ body.calm .bi-stop.now .bi-medal { animation: none; }
   .big-isle .bi-side { order: 2; max-width: 320px; }
   .bi-stage { width: auto; height: min(78vh, 680px); }
 }
+
+/* v42: tu avatar del mapa abre la colección de personajes */
+.topbar .who .avatar-sm { position: relative; overflow: visible; }
+.who-edit { position: absolute; right: -6px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .2); display: grid; place-items: center; }
+.who-edit .art, .who-edit img { width: 15px; height: 15px; }

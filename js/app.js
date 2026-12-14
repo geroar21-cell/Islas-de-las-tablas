@@ -255,8 +255,11 @@
     const p = profile();
     return h('header', { class: 'topbar' },
       backFn ? h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: backFn }, A.img('left_arrow')) :
-        h('button', { class: 'who', onclick: showProfiles, title: t('changePlayer') },
-          h('span', { class: 'avatar-sm av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar)), h('span', { class: 'who-name' }, p.name)),
+        // Tocar tu avatar abre tu colección de personajes (y desde ahí, cambiar de jugador).
+        h('button', { class: 'who', onclick: () => { window.Sound.tap(); showAvatarPicker(); }, title: t('changeAvatar'), 'aria-label': t('changeAvatar') },
+          h('span', { class: 'avatar-sm av-medal', style: '--mc:' + medalColor(p) }, A.avatar(p.avatar),
+            h('span', { class: 'who-edit', 'aria-hidden': 'true' }, A.img('artist_palette'))),
+          h('span', { class: 'who-name' }, p.name)),
       h('div', { class: 'spacer' }),
       h('button', { class: 'icon-btn', title: t('tables'), 'aria-label': t('tables'), onclick: () => { window.Sound.tap(); showTables(); } }, A.img('input_numbers')),
       h('button', { class: 'icon-btn medal-btn' + (unseenCount(p) ? ' has-new' : ''), title: t('medals'), 'aria-label': t('medals'), onclick: showMedals }, A.img('sports_medal')),
@@ -1818,10 +1821,12 @@
         class: 'avatar-opt' + (a === p.avatar ? ' sel' : ''), onclick: () => {
           window.Sound.tap();
           if (a !== p.avatar) { p.avatar = a; flags(p).newLook = true; window.Store.save(); }
-          closeOverlay(); showMap(); showSettings(); showMedalToasts(checkMedals());
+          closeOverlay(); showMap(); showMedalToasts(checkMedals());
         },
       }, A.avatar(a)))),
-      h('button', { class: 'btn ghost', 'aria-label': t('back'), onclick: showSettings }, A.img('left_arrow', 'bi')),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn ghost', onclick: showProfiles }, A.img('busts_in_silhouette', 'bi'), h('span', null, t('changePlayer'))),
+        h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: () => { closeOverlay(); } }, '✔')),
     ]);
   }
 
@@ -1869,8 +1874,6 @@
       list,
       voiceRow,
       noVoice,
-      h('button', { class: 'btn avatar-change', onclick: showAvatarPicker },
-        h('span', { class: 'bi avatar-bi' }, A.avatar(p.avatar)), A.img('artist_palette', 'bi'), h('span', null, t('changeAvatar'))),
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost', onclick: showProfiles }, A.img('busts_in_silhouette', 'bi'), h('span', null, t('changePlayer'))),
         h('button', { class: 'btn primary', onclick: () => { closeOverlay(); showMap(); } }, '✔')),
