@@ -1819,3 +1819,15 @@ body.calm .cc.chaos-cc.epic, body.calm .cc.chaos-cc.legend, body.calm .cc.chaos-
 /* Los 6 cromos del caos en una sola fila: 3 y 3 debajo, sin separación */
 .album-cards.chaos-cards { flex-wrap: wrap; row-gap: 12px; max-width: calc(3 * min(128px, 24vw) + 2 * 10px + 2px); margin: 0 auto; }
 @media (max-width: 520px) { .album-cards.chaos-cards { max-width: calc(3 * 23.5vw + 2 * 6px + 2px); row-gap: 8px; } }
+/* v54 · Isla del caos: el próximo cromo a la vista */
+.chaos-next-card { display: flex; align-items: center; gap: 12px; padding: 8px 16px 8px 8px; border-radius: 18px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, #2a1240, #4b1f73); color: #fff; font: inherit; box-shadow: 0 4px 0 #1b0b2b, 0 8px 18px rgba(80, 30, 140, .3); }
+.chaos-next-card .cc.mini-next { --w: 58px; border-width: 3px; border-radius: 9px; pointer-events: none; }
+.chaos-next-card .cc.mini-next .cc-foot, .chaos-next-card .cc.mini-next .cc-top { display: none; }
+.cnc-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.cnc-txt small { font-size: 13px; font-weight: 800; color: #d9c4ff; }
+.cnc-txt b { font-size: 20px; font-weight: 900; }
+.cstone .cs-card { position: absolute; top: -14px; right: -12px; width: 26px; height: 26px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); animation: cs-card 1.8s ease-in-out infinite; }
+@keyframes cs-card { 50% { transform: translateY(-3px) rotate(-8deg); } }
+body.calm .cstone .cs-card { animation: none; }
+.chaos-next-card .cc.mini-next.missing { filter: grayscale(.25) brightness(.95); opacity: .95; }

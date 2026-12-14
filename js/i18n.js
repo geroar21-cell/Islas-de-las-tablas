@@ -873,6 +873,14 @@ Object.assign(window.I18N.eu, {"ccName4": "Ekaitza", "ccName5": "Leizea", "ccNam
 Object.assign(window.I18N.fr, {"ccName4": "Orage", "ccName5": "Abîme", "ccName6": "Cœur du chaos"});
 Object.assign(window.I18N.it, {"ccName4": "Tempesta", "ccName5": "Abisso", "ccName6": "Cuore del caos"});
 Object.assign(window.I18N.pt, {"ccName4": "Tempestade", "ccName5": "Abismo", "ccName6": "Coração do caos"});
+Object.assign(window.I18N.es, {"ccNext": "Próximo cromo"});
+Object.assign(window.I18N.en, {"ccNext": "Next card"});
+Object.assign(window.I18N.ca, {"ccNext": "Proper cromo"});
+Object.assign(window.I18N.gl, {"ccNext": "Próximo cromo"});
+Object.assign(window.I18N.eu, {"ccNext": "Hurrengo kromoa"});
+Object.assign(window.I18N.fr, {"ccNext": "Prochaine carte"});
+Object.assign(window.I18N.it, {"ccNext": "Prossima figurina"});
+Object.assign(window.I18N.pt, {"ccNext": "Próximo cromo"});
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },

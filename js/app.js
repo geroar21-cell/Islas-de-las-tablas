@@ -1618,7 +1618,12 @@
     const avSide = (q) => {
       const nb = [pts[q.n - 2], pts[q.n]].filter(Boolean);
       const mid = nb.length ? nb.reduce((a, b) => a + b.x, 0) / nb.length : CP_W / 2;
-      return mid > q.x ? 'av-l' : 'av-r';
+      const pref = mid > q.x ? 'av-l' : 'av-r';
+      // En móvil solo se ve la franja 20–320 del camino: si en ese lado no cabe el avatar, va al otro.
+      const roomL = q.x - 20, roomR = 320 - q.x, need = 90;
+      if (pref === 'av-l' && roomL < need) return roomR >= need || roomR > roomL ? 'av-r' : 'av-l';
+      if (pref === 'av-r' && roomR < need) return roomL >= need || roomL > roomR ? 'av-l' : 'av-r';
+      return pref;
     };
     const stones = pts.map((q) => {
       const st = q.n < L ? 'done' : q.n === L ? 'now' : 'next';
@@ -1633,7 +1638,9 @@
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
         sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
-        st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null);
+        st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null,
+        // En la piedra que da un cromo, una cartita (si aún no lo tiene).
+        CHAOS_CARDS.includes(q.n) && !hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1) ? A.img('flower_playing_cards', 'cs-card') : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
@@ -1664,7 +1671,12 @@
         h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')));
     };
     // Marcas y consejo: fuera del panel de jugar (en el móvil, el panel queda fijo abajo).
+    // El próximo cromo que se puede ganar, con su nivel.
+    const nextCC = range(1, CHAOS_CARDS.length).find((i) => !hasChaosCard(p, i));
     const extra = h('div', { class: 'chaos-extra' },
+      nextCC ? h('button', { class: 'chaos-next-card', onclick: () => { window.Sound.tap(); showChaosCard(nextCC, () => { closeOverlay(); }); } },
+        chaosCardEl(nextCC, p, 'mini-next'),
+        h('div', { class: 'cnc-txt' }, h('small', null, t('ccNext')), h('b', null, t('chaosLevel', { n: CHAOS_CARDS[nextCC - 1] })))) : null,
       cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
         h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
         h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
