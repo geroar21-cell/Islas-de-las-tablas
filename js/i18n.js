@@ -817,14 +817,14 @@ Object.assign(window.I18N.fr, { levelBest: 'Ton meilleur score', newLevelBest: '
 Object.assign(window.I18N.it, { levelBest: 'Il tuo record', newLevelBest: 'Nuovo record in questo livello!', chaosReplayTip: 'Tocca una pietra per rigiocare un livello' });
 Object.assign(window.I18N.pt, { levelBest: 'A tua melhor marca', newLevelBest: 'Melhor marca neste nível!', chaosReplayTip: 'Toca numa pedra para repetir um nível' });
 
-Object.assign(window.I18N.es, { turtleNudge: "¡Hola, {name}! Estas te cuestan un poquito. ¿Las repasamos juntos?", notNow: "Ahora no" });
-Object.assign(window.I18N.en, { turtleNudge: "Hi, {name}! These ones are a bit tricky for you. Shall we practise them together?", notNow: "Not now" });
-Object.assign(window.I18N.ca, { turtleNudge: "Hola, {name}! Aquestes et costen una mica. Les repassem junts?", notNow: "Ara no" });
-Object.assign(window.I18N.gl, { turtleNudge: "Ola, {name}! Estas cóstanche un pouquiño. Repasámolas xuntos?", notNow: "Agora non" });
-Object.assign(window.I18N.eu, { turtleNudge: "Kaixo, {name}! Hauek pixka bat kostatzen zaizkizu. Elkarrekin errepasatuko ditugu?", notNow: "Orain ez" });
-Object.assign(window.I18N.fr, { turtleNudge: "Salut, {name} ! Celles-ci te donnent un peu de mal. On les révise ensemble ?", notNow: "Pas maintenant" });
-Object.assign(window.I18N.it, { turtleNudge: "Ciao, {name}! Queste ti costano un po'. Le ripassiamo insieme?", notNow: "Non ora" });
-Object.assign(window.I18N.pt, { turtleNudge: "Olá, {name}! Estas custam-te um bocadinho. Vamos revê-las juntos?", notNow: "Agora não" });
+Object.assign(window.I18N.es, { turtleNudge: "{name}, ¿repasamos estas?", notNow: "Ahora no" });
+Object.assign(window.I18N.en, { turtleNudge: "{name}, shall we practise these?", notNow: "Not now" });
+Object.assign(window.I18N.ca, { turtleNudge: "{name}, repassem aquestes?", notNow: "Ara no" });
+Object.assign(window.I18N.gl, { turtleNudge: "{name}, repasamos estas?", notNow: "Agora non" });
+Object.assign(window.I18N.eu, { turtleNudge: "{name}, hauek errepasatuko ditugu?", notNow: "Orain ez" });
+Object.assign(window.I18N.fr, { turtleNudge: "{name}, on révise celles-ci ?", notNow: "Pas maintenant" });
+Object.assign(window.I18N.it, { turtleNudge: "{name}, ripassiamo queste?", notNow: "Non ora" });
+Object.assign(window.I18N.pt, { turtleNudge: "{name}, revemos estas?", notNow: "Agora não" });
 Object.assign(window.I18N.es, { ccName1: "Remolino", ccName2: "Volcán", ccName3: "Tornado", ccNew: "¡Cromo del caos!" });
 Object.assign(window.I18N.en, { ccName1: "Whirlpool", ccName2: "Volcano", ccName3: "Tornado", ccNew: "Chaos card!" });
 Object.assign(window.I18N.ca, { ccName1: "Remolí", ccName2: "Volcà", ccName3: "Tornado", ccNew: "Cromo del caos!" });
@@ -857,14 +857,14 @@ Object.assign(window.I18N.eu, {"classMode": "Gela modua", "cmStudent": "Ikaslea 
 Object.assign(window.I18N.fr, {"classMode": "Mode classe", "cmStudent": "Je suis élève", "cmDeliver": "Remettre au maître", "cmJoin": "Rejoindre une classe", "cmTeacher": "Je suis enseignant"});
 Object.assign(window.I18N.it, {"classMode": "Modalità classe", "cmStudent": "Sono alunno", "cmDeliver": "Consegna al maestro", "cmJoin": "Entra in una classe", "cmTeacher": "Sono insegnante"});
 Object.assign(window.I18N.pt, {"classMode": "Modo turma", "cmStudent": "Sou aluno", "cmDeliver": "Entregar ao professor", "cmJoin": "Entrar numa turma", "cmTeacher": "Sou professor"});
-Object.assign(window.I18N.es, {"turtleTable": "¡{name}! La tabla del {n} se te está resistiendo un poco. ¿La repasamos en orden? Si te atascas, puedes mirar la tabla."});
-Object.assign(window.I18N.en, {"turtleTable": "{name}! The {n} times table is giving you a bit of trouble. Shall we go over it in order? If you get stuck, you can look at the table."});
-Object.assign(window.I18N.ca, {"turtleTable": "{name}! La taula del {n} se’t resisteix una mica. La repassem en ordre? Si t’encalles, pots mirar la taula."});
-Object.assign(window.I18N.gl, {"turtleTable": "{name}! A táboa do {n} estáseche resistindo un pouco. Repasámola en orde? Se te atascas, podes mirar a táboa."});
-Object.assign(window.I18N.eu, {"turtleTable": "{name}! {n}aren taula pixka bat kostatzen ari zaizu. Ordenan errepasatuko dugu? Trabatzen bazara, taulari begiratu diezaiokezu."});
-Object.assign(window.I18N.fr, {"turtleTable": "{name} ! La table de {n} te résiste un peu. On la révise dans l’ordre ? Si tu bloques, tu peux regarder la table."});
-Object.assign(window.I18N.it, {"turtleTable": "{name}! La tabellina del {n} ti sta dando un po’ di filo da torcere. La ripassiamo in ordine? Se ti blocchi, puoi guardare la tabella."});
-Object.assign(window.I18N.pt, {"turtleTable": "{name}! A tabuada do {n} está a custar-te um pouco. Revemo-la por ordem? Se ficares preso, podes ver a tabuada."});
+Object.assign(window.I18N.es, {"turtleTable": "{name}, ¿repasamos la tabla del {n}?"});
+Object.assign(window.I18N.en, {"turtleTable": "{name}, shall we practise the {n} times table?"});
+Object.assign(window.I18N.ca, {"turtleTable": "{name}, repassem la taula del {n}?"});
+Object.assign(window.I18N.gl, {"turtleTable": "{name}, repasamos a táboa do {n}?"});
+Object.assign(window.I18N.eu, {"turtleTable": "{name}, {n}aren taula errepasatuko dugu?"});
+Object.assign(window.I18N.fr, {"turtleTable": "{name}, on révise la table de {n} ?"});
+Object.assign(window.I18N.it, {"turtleTable": "{name}, ripassiamo la tabellina del {n}?"});
+Object.assign(window.I18N.pt, {"turtleTable": "{name}, revemos a tabuada do {n}?"});
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },
