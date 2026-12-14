@@ -1199,7 +1199,18 @@
   /* ---------- cofres de personajes ----------
      Al principio hay pocos personajes; cada nivel superado por primera vez da un cofre
      con un personaje al azar de los que faltan. Siempre toca algo y nunca se pierde nada. */
+  // Los perfiles con avatares antiguos (emoji) empiezan de cero con los personajes nuevos.
+  function migrateAvatars(p) {
+    if (!p || window.AVATARS.includes(p.avatar) && !(p.unlocked || []).some((a) => !window.AVATARS.includes(a))) return;
+    const starters = window.AVATARS.slice(0, window.STARTER_AVATARS);
+    p.unlocked = starters.slice();
+    if (!window.AVATARS.includes(p.avatar)) p.avatar = starters[Math.floor(Math.random() * starters.length)];
+    p.chests = Math.min(p.chests || 0, lockedAvatars(p).length);
+    window.Store.save();
+  }
+  window.Store.data.profiles.forEach(migrateAvatars);
   function ensureAvatars(p) {
+    migrateAvatars(p);
     if (!p.unlocked) {
       p.unlocked = window.AVATARS.slice(0, window.STARTER_AVATARS);
       if (!p.unlocked.includes(p.avatar)) p.unlocked.push(p.avatar);
