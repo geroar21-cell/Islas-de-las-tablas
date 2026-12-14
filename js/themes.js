@@ -18,8 +18,8 @@ window.THEMES = {
 /* Avatares para los perfiles */
 // Personajes: los 8 primeros (discretos) están disponibles desde el principio; el resto, los más vistosos, sale en los cofres.
 // Los avatares antiguos de emoji ya no se usan (cada personaje tiene su emoji equivalente en AVATAR_EMOJI para el informe).
-window.AVATARS = ['av_goat', 'av_crane', 'av_seal', 'av_hippo', 'av_arcticfox', 'av_deer', 'av_bear', 'av_monkey',
-  'av_hedgehog', 'av_seahorse', 'av_crab', 'av_toucan', 'av_iguana', 'av_owl', 'av_wolf', 'av_eagle', 'av_gorilla', 'av_octopus', 'av_puffer', 'av_flamingo', 'av_bat', 'av_sloth', 'av_axolotl', 'av_chameleon', 'av_peacock', 'av_redpanda', 'av_macaw', 'av_tiger', 'av_otter', 'av_jellyfish', 'av_ladybug', 'av_hummingbird', 'av_dolphin', 'av_elephant', 'av_capybara', 'av_giraffe', 'av_penguin', 'av_elephant2'];
+window.AVATARS = ['av_crab', 'av_crane', 'av_iguana', 'av_hippo', 'av_arcticfox', 'av_deer', 'av_puffer', 'av_monkey',
+  'av_seal', 'av_bear', 'av_hedgehog', 'av_seahorse', 'av_toucan', 'av_owl', 'av_wolf', 'av_eagle', 'av_gorilla', 'av_octopus', 'av_flamingo', 'av_bat', 'av_sloth', 'av_axolotl', 'av_chameleon', 'av_peacock', 'av_redpanda', 'av_macaw', 'av_tiger', 'av_otter', 'av_jellyfish', 'av_ladybug', 'av_hummingbird', 'av_dolphin', 'av_elephant', 'av_capybara', 'av_giraffe', 'av_penguin', 'av_elephant2'];
 window.STARTER_AVATARS = 8;
 window.AVATAR_EMOJI = { av_crab: '🦀', av_toucan: '🐦', av_iguana: '🦎', av_owl: '🦉', av_wolf: '🐺', av_bear: '🐻', av_eagle: '🦅', av_deer: '🦌', av_seahorse: '🐴', av_gorilla: '🦍', av_crane: '🐦', av_octopus: '🐙', av_seal: '🦭', av_monkey: '🐒', av_puffer: '🐡', av_hedgehog: '🦔', av_flamingo: '🦩', av_hippo: '🦛', av_bat: '🦇', av_goat: '🐐', av_sloth: '🦥', av_axolotl: '🦎', av_chameleon: '🦎', av_peacock: '🦚', av_redpanda: '🐼', av_macaw: '🦜', av_tiger: '🐯', av_otter: '🦦', av_jellyfish: '🪼', av_ladybug: '🐞', av_hummingbird: '🐦', av_dolphin: '🐬', av_arcticfox: '🦊', av_elephant: '🐘', av_capybara: '🦫', av_giraffe: '🦒', av_penguin: '🐧', av_elephant2: '🐘' };
 
