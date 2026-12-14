@@ -825,6 +825,14 @@ Object.assign(window.I18N.eu, { turtleNudge: "Kaixo, {name}! Hauek pixka bat kos
 Object.assign(window.I18N.fr, { turtleNudge: "Salut, {name} ! Celles-ci te donnent un peu de mal. On les révise ensemble ?", notNow: "Pas maintenant" });
 Object.assign(window.I18N.it, { turtleNudge: "Ciao, {name}! Queste ti costano un po'. Le ripassiamo insieme?", notNow: "Non ora" });
 Object.assign(window.I18N.pt, { turtleNudge: "Olá, {name}! Estas custam-te um bocadinho. Vamos revê-las juntos?", notNow: "Agora não" });
+Object.assign(window.I18N.es, { ccName1: "Remolino", ccName2: "Volcán", ccName3: "Tornado", ccNew: "¡Cromo del caos!" });
+Object.assign(window.I18N.en, { ccName1: "Whirlpool", ccName2: "Volcano", ccName3: "Tornado", ccNew: "Chaos card!" });
+Object.assign(window.I18N.ca, { ccName1: "Remolí", ccName2: "Volcà", ccName3: "Tornado", ccNew: "Cromo del caos!" });
+Object.assign(window.I18N.gl, { ccName1: "Remuíño", ccName2: "Volcán", ccName3: "Tornado", ccNew: "Cromo do caos!" });
+Object.assign(window.I18N.eu, { ccName1: "Zurrunbiloa", ccName2: "Sumendia", ccName3: "Tornadoa", ccNew: "Kaosaren kromoa!" });
+Object.assign(window.I18N.fr, { ccName1: "Tourbillon", ccName2: "Volcan", ccName3: "Tornade", ccNew: "Carte du chaos !" });
+Object.assign(window.I18N.it, { ccName1: "Vortice", ccName2: "Vulcano", ccName3: "Tornado", ccNew: "Figurina del caos!" });
+Object.assign(window.I18N.pt, { ccName1: "Redemoinho", ccName2: "Vulcão", ccName3: "Tornado", ccNew: "Cromo do caos!" });
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },

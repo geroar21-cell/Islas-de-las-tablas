@@ -1550,3 +1550,27 @@ body.calm .av-big-stage > .art, body.calm .av-big-stage > .img3d { animation: no
 .cstone .cs-av.av-l { left: auto; right: 100%; transform: translate(-10px, -58%); --dx: -10px; }
 .cstone .cs-av.av-r { left: 100%; transform: translate(10px, -58%); --dx: 10px; }
 @keyframes cs-hop2 { 50% { transform: translate(var(--dx), -72%); } }
+
+/* v47 · Cromos de la isla del caos: morado y negro con brillo, y detalles de bronce, plata u oro */
+.cc.chaos-cc { --mt: #c27a3e; --mt2: #f6dcc3; background: #1b1026; border-color: var(--mt); }
+.cc.chaos-cc.silver { --mt: #b9c4cf; --mt2: #eef2f5; }
+.cc.chaos-cc.gold { --mt: #e2b100; --mt2: #ffe58a; box-shadow: 0 0 0 2px #fff3b0 inset, 0 0 0 3px #f7d64a, 0 6px 0 rgba(60,20,90,.35), 0 10px 22px rgba(150,70,220,.4); }
+.cc.chaos-cc .cc-art { background: radial-gradient(circle at 50% 55%, #7b3fc4 0, #3a1660 45%, #120818 100%); }
+.cc.chaos-cc .cc-art::before { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle, rgba(230,200,255,.7) 0 1px, transparent 2px) 0 0 / 23px 19px,
+    radial-gradient(circle, rgba(255,240,200,.6) 0 1px, transparent 2px) 9px 11px / 31px 27px; }
+.cc.chaos-cc .cc-glow { position: absolute; inset: 18% 10% 6%; border-radius: 50%; background: radial-gradient(circle, rgba(190,120,255,.55), transparent 70%); }
+.cc.chaos-cc .cc-chaos-img { position: absolute; inset: 12% 3% 2%; width: auto; height: auto; }
+.cc.chaos-cc .cc-chaos-img img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+.cc.chaos-cc .cc-num { background: #2a1240; border: 2px solid var(--mt); padding: 2px; display: grid; place-items: center; }
+.cc.chaos-cc .cc-cy { width: calc(var(--w) * .13); height: calc(var(--w) * .13); }
+.cc.chaos-cc .cc-foot { background: linear-gradient(#2e1446, #170a22); border-top: 3px solid var(--mt); }
+.cc.chaos-cc .cc-name { color: var(--mt2); }
+.cc.chaos-cc .cc-no { color: var(--mt); }
+.cc.chaos-cc:not(.missing)::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background: linear-gradient(115deg, transparent 38%, rgba(235,210,255,.5) 49%, transparent 60%);
+  background-size: 250% 100%; animation: shine 4s ease-in-out infinite; }
+.cc.chaos-cc.missing { filter: grayscale(.7) brightness(.85); opacity: .6; }
+.album-row.chaos-row { background: linear-gradient(135deg, #2a1240, #120818); }
+.album-row.chaos-row .album-tag { background: #4b1f73; display: grid; place-items: center; padding: 6px; }
+body.calm .cc.chaos-cc::after { animation: none; display: none; }

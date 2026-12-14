@@ -967,12 +967,34 @@
         h('div', { class: 'cc-no' }, t('cardNo') + ' ' + no)));
   }
 
+  // Cromos de la isla del caos: se ganan al superar estos niveles por primera vez.
+  const CHAOS_CARDS = [3, 7, 15];
+  const hasChaosCard = (p, i) => (chaosData(p).best || 0) >= CHAOS_CARDS[i - 1];
+  function chaosCardEl(i, p, cls, onclick) {
+    const got = hasChaosCard(p, i);
+    return h(onclick ? 'button' : 'div', { class: 'cc chaos-cc ' + METALS[i] + (got ? '' : ' missing') + (cls ? ' ' + cls : ''), onclick },
+      h('div', { class: 'cc-top' },
+        h('span', { class: 'cc-num' }, A.img('cyclone', 'cc-cy')),
+        h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, i).map(() => h('i')))),
+      h('div', { class: 'cc-art' }, h('span', { class: 'cc-glow' }), A.img('chaoscard_' + i, 'cc-chaos-img')),
+      h('div', { class: 'cc-foot' },
+        h('div', { class: 'cc-name' }, t('ccName' + i)),
+        h('div', { class: 'cc-no' }, got ? t('cardNo') + ' ' + (30 + i) : t('chaosLevel', { n: CHAOS_CARDS[i - 1] }))));
+  }
+  function showChaosCard(i, onBack) {
+    window.Sound.pop();
+    openOverlay([
+      chaosCardEl(i, profile(), 'big flip-in'),
+      h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: onBack || showAlbum }, A.img('left_arrow', 'bi')),
+    ], 'card-view');
+  }
+
   // Posición del álbum al abrir un cromo, para volver al mismo sitio.
   let albumPos = null;
   function openFromAlbum(n, l) {
     const list = overlay.querySelector('.album2'), modal = overlay.querySelector('.modal');
     albumPos = { list: list ? list.scrollTop : 0, modal: modal ? modal.scrollTop : 0, win: window.scrollY };
-    showCard(n, l, () => showAlbum(true));
+    if (!n) showChaosCard(l, () => showAlbum(true)); else showCard(n, l, () => showAlbum(true));
   }
   function showAlbum(restore) {
     const p = profile();
@@ -982,6 +1004,9 @@
     const rows = range(1, 10).map((n) => h('div', { class: 'album-row', style: icStyle(n) },
       h('div', { class: 'album-tag' }, '×' + n),
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => openFromAlbum(n, l))))));
+    if (chaosOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1))) rows.push(h('div', { class: 'album-row chaos-row' },
+      h('div', { class: 'album-tag' }, A.img('cyclone', 'tiny')),
+      h('div', { class: 'album-cards' }, [1, 2, 3].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
@@ -1798,6 +1823,8 @@
       }
       res.levelBest = chaosScore(cd, cs.L);
       res.replay = replay;
+      const ci = CHAOS_CARDS.indexOf(cs.L) + 1;
+      if (ci && !replay) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
       // Los cofres solo por niveles nuevos, y como en las islas: uno cada 2-5 victorias (contador compartido).
       if (!replay && lockedAvatars(p).length > (p.chests || 0)) {
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
@@ -1833,6 +1860,9 @@
       res.newRank ? h('div', { class: 'record-banner rank-banner' },
         h('span', { class: 'record-title' }, A.img('anchor', 'record-icon'), t('newRank')),
         h('span', { class: 'record-sub' }, h('b', null, rankName(cd.best)))) : null,
+      res.chaosCard ? h('div', { class: 'new-card' },
+        chaosCardEl(res.chaosCard, profile(), 'flip-in', () => showChaosCard(res.chaosCard, closeOverlay)),
+        h('div', { class: 'new-card-txt' }, A.img('flower_playing_cards', 'tiny'), t('ccNew'))) : null,
       res.chest ? h('button', { class: 'chest-btn big' + REC, 'aria-label': t('chestTitle'), onclick: () => showChest(() => {
           closeOverlay();
           if (!profile().chests) document.querySelectorAll('.screen-result .chest-btn').forEach((b) => b.remove());
