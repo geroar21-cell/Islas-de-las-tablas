@@ -306,7 +306,7 @@
         A.img('sun', 'deco deco-sun'), A.img('cloud', 'deco deco-cloud1'), A.img('cloud', 'deco deco-cloud2'),
         h('div', { class: 'islands' }, islands)),
       chaosMapBtn(p),
-      hard.length >= 3 ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
+      hard.length >= 3 && turtleDue(p) ? h('button', { class: 'hard-btn', onclick: () => { window.Sound.tap(); startHard(); } },
         A.turtle('hard-turtle', 'calm'),
         h('span', { class: 'hard-txt' }, h('b', null, t('hardTitle')), h('small', { class: 'lbl' }, t('hardInfo'))),
         h('span', { class: 'hard-count' }, hard.length)) : null,
@@ -1439,21 +1439,27 @@
     if (!pairs.length) return showMap();
     startRound(pairs[0][0], 2, { review: true, hard: true, ops: pairs.map((x) => x[1]), ns: pairs.map((x) => x[0]) });
   }
-  // La tortuga viene sola a proponer el repaso: al abrir el juego y luego cada 3 partidas (si ya hay un par jugadas).
-  const TURTLE_EVERY = 3, TABLE_EVERY = 6, TABLE_SAME = 12;
-  const turtleOpened = new Set();
+  // La tortuga viene sola a proponer el repaso cada 3 partidas; si desde el último aviso no ha fallado
+  // ninguna, espera a 5. Nunca nada más abrir el juego.
+  const TURTLE_EVERY = 3, TURTLE_CLEAN = 5, TABLE_EVERY = 6, TABLE_SAME = 12;
+  const errTotal = (p) => Object.values((p.stats && p.stats.errors) || {}).reduce((a, b) => a + b, 0);
+  // ¿Toca ya la tortuga? El botón del repaso en el mapa también solo sale cuando toca.
+  function turtleDue(p) {
+    if (!p || (p.rounds || 0) < 3) return false;
+    const every = p.turtleErr == null || errTotal(p) > p.turtleErr ? TURTLE_EVERY : TURTLE_CLEAN;
+    return (p.rounds || 0) - (p.turtleAt || 0) >= every;
+  }
   function maybeTurtle(p) {
-    if (!p || (p.rounds || 0) < 2) return false;
-    const fresh = !turtleOpened.has(p.id);
-    if (!fresh && (p.rounds || 0) - (p.turtleAt || 0) < TURTLE_EVERY) return false;
+    if (!turtleDue(p)) return false;
+    const errs = errTotal(p);
     // Cada 6 partidas como mucho, si una tabla se le resiste, la tortuga propone repasarla entera.
     // Si no le hace caso, esa misma tabla no se vuelve a proponer hasta 12 partidas después.
     const rounds = p.rounds || 0;
     const wt = weakTable(p);
     const tn = p.tableNudge || { at: -99, n: 0 };
     if (wt && rounds - tn.at >= TABLE_EVERY && !(wt === tn.n && rounds - tn.at < TABLE_SAME)) {
-      turtleOpened.add(p.id);
       p.turtleAt = rounds;
+      p.turtleErr = errs;
       p.tableNudge = { at: rounds, n: wt };
       window.Store.save();
       const msg = t('turtleTable', { name: p.name, n: wt });
@@ -1474,8 +1480,8 @@
     }
     const pairs = hardPairs(p);
     if (!pairs.length) return false;
-    turtleOpened.add(p.id);
     p.turtleAt = rounds;
+    p.turtleErr = errs;
     window.Store.save();
     const id = setTimeout(() => {
       if (overlay.classList.contains('open') || !document.querySelector('.screen-map')) return;
