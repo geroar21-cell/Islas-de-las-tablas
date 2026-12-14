@@ -1486,7 +1486,7 @@
   }
   // Camino en espiral que sube por el remolino: una piedra por nivel, desde el 1. Se puede deslizar para
   // ver todo el avance; al abrir, se centra en el nivel actual. Por arriba se pierde entre la niebla.
-  const CP_W = 340, CP_STEP = 66, CP_BASE = 175, CP_TOP = 70;
+  const CP_W = 340, CP_STEP = 66, CP_BASE = 60, CP_TOP = 70;
   function chaosPath(cd, p, sel, onPick) {
     const L = cd.level;
     const N = L + 4;
@@ -1501,7 +1501,7 @@
     svg.setAttribute('height', H);
     svg.setAttribute('class', 'cpath-line');
     const pl = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    pl.setAttribute('points', [{ x: CP_W / 2, y: H - 95 }].concat(pts).map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' '));
+    pl.setAttribute('points', [{ x: CP_W / 2, y: H + 10 }].concat(pts).map((q) => q.x.toFixed(1) + ',' + q.y.toFixed(1)).join(' '));
     svg.appendChild(pl);
     // El avatar va al lado de su piedra, hacia donde no están la anterior ni la siguiente: así ni tapa ni lo tapan.
     const avSide = (q) => {
@@ -1526,13 +1526,14 @@
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
-      A.img('isle_chaos', 'cpath-isle'),
       svg, stones);
     const sc = h('div', { class: 'cpath' }, inner);
+    // La isla va fija debajo del camino: siempre se ve, aunque el camino suba con los niveles.
+    const wrap = h('div', { class: 'cpath-wrap' }, sc, A.img('isle_chaos', 'cpath-base'));
     // Centrar en el nivel actual (algo por debajo de la mitad, para ver lo que viene).
     const cur = pts[(sel || L) - 1];
     requestAnimationFrame(() => { sc.scrollTop = Math.max(0, cur.y - sc.clientHeight * 0.58); });
-    return sc;
+    return wrap;
   }
   function showChaosHome(sel) {
     const p = profile();
@@ -1549,12 +1550,14 @@
           h('div', { class: 'cg-lives' + (cfg.lives < 3 ? ' few' : ''), 'aria-label': t('lives') + ': ' + cfg.lives }, range(1, cfg.lives).map(() => A.img('red_heart', 'heart'))),
           sc ? h('div', { class: 'cg-best' }, A.img('trophy', 'tiny'), h('span', null, t('levelBest')), scoreEl(sc)) : null),
         // El botón de jugar va justo debajo del objetivo, sin tener que bajar.
-        h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')),
-        cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
-          h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
-          h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
-        cd.level > 1 ? h('div', { class: 'chaos-tip' }, t('chaosReplayTip')) : null);
+        h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')));
     };
+    // Marcas y consejo: fuera del panel de jugar (en el móvil, el panel queda fijo abajo).
+    const extra = h('div', { class: 'chaos-extra' },
+      cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
+        h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
+        h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
+      cd.level > 1 ? h('div', { class: 'chaos-tip' }, t('chaosReplayTip')) : null);
     const pick = (n) => {
       window.Sound.tap();
       sel = n;
@@ -1572,7 +1575,7 @@
       h('div', { class: 'chaos-hero' },
         h('h2', { class: 'chaos-title' }, t('chaosName')),
         h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))),
-      h('div', { class: 'chaos-main' }, chaosPath(cd, p, sel, pick), side)));
+      h('div', { class: 'chaos-main' }, chaosPath(cd, p, sel, pick), h('div', { class: 'chaos-col' }, side, extra))));
     const cfg = chaosCfg(sel);
     window.Voice.say(t('chaosLevel', { n: sel }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
   }
