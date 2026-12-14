@@ -80,7 +80,7 @@ No hay servidor. Todo se guarda en el navegador (`localStorage`) del dispositivo
 
 1. En GitHub, abre el repositorio → **Settings** → **Pages**.
 2. En *Source*, elige **Deploy from a branch**, la rama `main` y la carpeta `/ (root)`. Pulsa **Save**.
-3. Al cabo de un minuto el juego estará en `https://<tu-usuario>.github.io/islas-de-las-tablas/`.
+3. Al cabo de un minuto el juego estará en `https://geroar21-cell.github.io/viaje-por-las-tablas/` (el nombre del repositorio, en minúsculas).
 
 > GitHub Pages gratuito requiere que el repositorio sea **público** (Settings → General → *Danger Zone* → *Change visibility*).
 
