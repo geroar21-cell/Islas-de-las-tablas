@@ -1612,3 +1612,59 @@ body.calm .cc.chaos-cc::after { animation: none; display: none; }
   .chaos-side .chaos-goal { max-width: 200px; }
   .chaos-side .big-go { padding: 0 20px; }
 }
+
+/* v49 · Medallero nuevo: logros con bronce, plata y oro; emblema en el centro de la medalla de metal */
+.ach-art { position: relative; display: inline-block; width: 84px; height: 84px; flex: none; }
+.ach-art .ach-disc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ach-art .ach-disc img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(0,0,0,.15)); }
+.ach-art .ach-emb { position: absolute; left: 50%; top: 62%; width: 44%; height: 44%; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.ach-art .ach-emb .art, .ach-art .ach-emb img { width: 100%; height: 100%; object-fit: contain; }
+.ach-art.off .ach-disc { filter: grayscale(1) brightness(1.08) contrast(.8); opacity: .55; }
+.ach-art.off .ach-emb { filter: grayscale(1); opacity: .45; }
+.ach-art .medal-q { font-size: 26px; }
+.ach-big { width: 190px; height: 190px; }
+.ach-big .medal-q { font-size: 54px; }
+.ach-toast { width: 54px; height: 54px; }
+.ach-tier-art { width: 58px; height: 58px; }
+.ach-next-art { width: 74px; height: 74px; }
+.ach-modal .modal { max-width: 640px; }
+.ach-next { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  border: 0; border-radius: 20px; padding: 10px 14px; background: linear-gradient(135deg, #fff6dc, #ffeec2); box-shadow: 0 0 0 3px #ffd766; }
+.ach-next-txt { flex: 1; min-width: 0; }
+.ach-next-title { font-size: 13px; font-weight: 900; color: #b07a00; text-transform: uppercase; letter-spacing: .04em; }
+.ach-next .ach-name { font-size: 18px; text-align: left; }
+.ach-desc { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.ach-next .mbar { margin: 6px 0 2px; } .ach-next .mcount { text-align: left; }
+.ach-tabs { display: flex; gap: 8px; width: 100%; overflow-x: auto; padding: 4px 2px 6px; scrollbar-width: none; }
+.ach-tabs::-webkit-scrollbar { display: none; }
+.ach-tab { position: relative; flex: none; display: flex; align-items: center; gap: 6px; border: 0; font: inherit; cursor: pointer;
+  padding: 6px 12px 6px 8px; border-radius: 999px; background: #eef2f5; color: var(--ink-soft); font-weight: 900; font-size: 15px; }
+.ach-tab.sel { background: var(--coral, #ff7f50); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.ach-tab-ico { width: 26px; height: 26px; }
+.ach-tab-n { font-size: 12px; opacity: .8; }
+.ach-tab.has-new::after { content: ''; position: absolute; top: 2px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: #ff4d6d; box-shadow: 0 0 0 2px #fff; }
+.ach-scroll { width: 100%; max-height: 46vh; overflow-y: auto; padding: 4px 2px 8px; }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .ach-grid { grid-template-columns: repeat(2, 1fr); } .ach-scroll { max-height: 42vh; } }
+.ach-slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; font: inherit; color: inherit; cursor: pointer;
+  border-radius: 18px; padding: 10px 6px 8px; background: #f3f6f8; transition: transform .15s; }
+.ach-slot:hover { transform: translateY(-2px); }
+.ach-slot.t1 { background: #fbf0e6; } .ach-slot.t2 { background: #eef2f6; } .ach-slot.t3 { background: #fff6d6; box-shadow: 0 0 0 2px #ffd766; }
+.ach-slot.secret { background: repeating-linear-gradient(45deg, #f3f6f8 0 10px, #edf1f4 10px 20px); }
+.ach-name { font-weight: 900; font-size: 15px; line-height: 1.15; text-align: center; }
+.ach-pips { display: flex; gap: 5px; }
+.ach-pips i { width: 11px; height: 11px; border-radius: 50%; background: #dfe6eb; box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.ach-pips i.bronze { background: linear-gradient(135deg, #f8d2ad, #b8692c); }
+.ach-pips i.silver { background: linear-gradient(135deg, #ffffff, #9eabb6); }
+.ach-pips i.gold { background: linear-gradient(135deg, #fff1a8, #e2b100); }
+.ach-slot .mprog { width: 100%; }
+.mcount.done { color: #2fb37a; }
+.ach-tiers { display: flex; justify-content: center; gap: 14px; }
+.ach-tier { display: flex; flex-direction: column; align-items: center; gap: 2px; opacity: .75; }
+.ach-tier.got { opacity: 1; }
+.ach-tier b { font-size: 16px; } .ach-tier small { font-size: 11px; color: var(--ink-soft); min-height: 13px; }
+.ach-art.off .ach-disc { filter: grayscale(1) brightness(1.15) contrast(.6); opacity: .38; }
+.ach-art.off .ach-emb { filter: grayscale(.85); opacity: .55; }
+.ach-pips i.silver { background: linear-gradient(135deg, #f4f7f9, #7d8b97); box-shadow: 0 0 0 1px #9eabb6; }
+.ach-slot.t2 { background: #e9eff5; box-shadow: 0 0 0 2px #c9d3dc; }
+.ach-slot.t1 { box-shadow: 0 0 0 2px #e8c3a0; }

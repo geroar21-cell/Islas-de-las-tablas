@@ -671,7 +671,8 @@
     s.answers++;
     const key = round.n + 'x' + k;
     if (ok) {
-      if ((!round.review || round.hard) && s.errors[key] > 0) flags(p).fixed = true;
+      if ((!round.review || round.hard) && s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; }
+      p.okOps = p.okOps || {}; p.okOps[key] = 1;
       if (round.hard && s.errors[key] > 0) { s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
       s.correct++;
       s.streak = (s.streak || 0) + 1;
@@ -783,7 +784,7 @@
       const hadCard = p.progress[r.n].levels[r.level].passed;
       const f = flags(p);
       if (!hadCard && lvRec.attempts === 1) f.firstTry = true;
-      if ((lvRec.fails || 0) >= 1) f.retry = true;
+      if ((lvRec.fails || 0) >= 1) { f.retry = true; if (!hadCard) p.stats.retries = (p.stats.retries || 0) + 1; }
       if ((lvRec.fails || 0) >= 3) f.persist = true;
       if (timeMs < 20000) f.lightning = true;
       if (r.level === 3 && timeMs <= window.Store.finalTime(p) * 500) f.spare = true;
@@ -1045,6 +1046,7 @@
     p.langs = p.langs || [];
     if (!p.langs.includes(window.LANG)) p.langs.push(window.LANG);
     if (isCalm()) f.calm = true;
+    if (now.getDay() === 0 || now.getDay() === 6) f.weekend = true;
   }
   const conqueredCount = (p) => range(1, 10).filter((n) => p.progress[n].conquered).length;
   const conq = (p, list) => list.every((n) => p.progress[n].conquered);
@@ -1054,101 +1056,103 @@
   const reviews = (p) => p.reviewCount || (p.reviewed ? 1 : 0);
   const listCount = (p, list) => list.filter((n) => p.progress[n].conquered).length;
   const levelsWith = (p, fn) => range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => fn(p.progress[n].levels[l])).length, 0);
-  // Progreso hacia cada medalla: [valor, objetivo]
-  const PROG = {
-    step: (p) => [levelsWith(p, (lv) => lv.passed), 1], island1: (p) => [conqueredCount(p), 1], island5: (p) => [conqueredCount(p), 5],
-    island10: (p) => [conqueredCount(p), 10], explorer: (p) => [range(1, 10).filter((n) => p.progress[n].visited).length, 10],
-    low: (p) => [listCount(p, [1, 2, 3, 4, 5]), 5], high: (p) => [listCount(p, [6, 7, 8, 9, 10]), 5],
-    easy: (p) => [listCount(p, [1, 2, 5, 10]), 4], hard: (p) => [listCount(p, [6, 7, 8]), 3],
-    stars3: (p) => [Math.max(0, ...range(1, 10).map((n) => Math.max(...[1, 2, 3].map((l) => p.progress[n].levels[l].stars || 0)))), 3],
-    stars45: (p) => [totalStars(p), 45], stars90: (p) => [totalStars(p), 90],
-    goldisland: (p) => [Math.max(...range(1, 10).map((n) => [1, 2, 3].filter((l) => p.progress[n].levels[l].stars === 3).length)), 3],
-    streak10: (p) => [p.stats.bestStreak || 0, 10], streak30: (p) => [p.stats.bestStreak || 0, 30], streak50: (p) => [p.stats.bestStreak || 0, 50],
-    correct100: (p) => [p.stats.correct, 100], correct500: (p) => [p.stats.correct, 500], correct1000: (p) => [p.stats.correct, 1000],
-    rounds10: (p) => [p.rounds || 0, 10], rounds50: (p) => [p.rounds || 0, 50],
-    days3: (p) => [(p.days || []).length, 3], days7: (p) => [(p.days || []).length, 7],
-    review1: (p) => [reviews(p), 1], review5: (p) => [reviews(p), 5],
-    chaos1: (p) => [chaosBest(p), 1], chaos5: (p) => [chaosBest(p), 5], chaos10: (p) => [chaosBest(p), 10], chaos20: (p) => [chaosBest(p), 20],
-    chaosstreak: (p) => [(p.chaos && p.chaos.bestStreak) || 0, 25],
-    cards1: (p) => [cardCount(p), 1], cards10: (p) => [cardCount(p), 10], cards30: (p) => [cardCount(p), 30], gold5: (p) => [metalCount(p, 3), 5],
-  };
-  function progressOf(m, p) {
-    if (p.got && p.got[m.id]) return [1, 1];
-    if (PROG[m.id]) { const [v, goal] = PROG[m.id](p); return [Math.min(v, goal), goal]; }
-    return [m.test(p) ? 1 : 0, 1];
+  /* ---------- logros ----------
+     Cada logro es un hueco con hasta 3 medallas (bronce, plata, oro) que se ganan al llegar a cada objetivo.
+     Los objetivos están pensados para que, de media, caiga una medalla cada 3-4 partidas. */
+  const visitedCount = (p) => range(1, 10).filter((n) => p.progress[n].visited).length;
+  const goldIsles = (p) => range(1, 10).filter((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)).length;
+  const st = (p, k) => (p.stats && p.stats[k]) || 0;
+  const okOp = (p, k) => !!(p.okOps && p.okOps[k]);
+  // Racha más larga de días seguidos jugando.
+  function dayRun(p) {
+    const ds = (p.days || []).map((d) => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd) / 864e5; }).sort((a, b) => a - b);
+    let best = ds.length ? 1 : 0, run = 1;
+    for (let i = 1; i < ds.length; i++) { run = ds[i] - ds[i - 1] === 1 ? run + 1 : ds[i] === ds[i - 1] ? run : 1; best = Math.max(best, run); }
+    return best;
   }
-  function progBar(m, p, big) {
-    const [v, goal] = progressOf(m, p);
-    return h('div', { class: 'mprog' + (big ? ' big' : '') },
-      h('div', { class: 'mbar' }, h('span', { style: { width: Math.round((100 * v) / goal) + '%' } })),
-      h('div', { class: 'mcount' }, v >= goal ? '✔' : v + '/' + goal));
-  }
-  const MEDALS = [
-    // islas
-    { id: 'step', cat: 'islands', icon: 'footprints', test: (p) => anyLevel(p, (lv) => lv.passed) },
-    { id: 'island1', cat: 'islands', icon: 'desert_island', test: (p) => conqueredCount(p) >= 1 },
-    { id: 'island5', cat: 'islands', icon: 'sailboat', test: (p) => conqueredCount(p) >= 5 },
-    { id: 'island10', cat: 'islands', icon: 'crown', test: (p) => conqueredCount(p) >= 10 },
-    { id: 'explorer', cat: 'islands', icon: 'world_map', test: (p) => range(1, 10).every((n) => p.progress[n].visited) },
-    { id: 'low', cat: 'islands', icon: 'input_numbers', test: (p) => conq(p, [1, 2, 3, 4, 5]) },
-    { id: 'high', cat: 'islands', icon: 'volcano', test: (p) => conq(p, [6, 7, 8, 9, 10]) },
-    { id: 'easy', cat: 'islands', icon: 'clapping_hands', test: (p) => conq(p, [1, 2, 5, 10]) },
-    { id: 'hard', cat: 'islands', icon: 'flexed_biceps', test: (p) => conq(p, [6, 7, 8]) },
-    // habilidad
-    { id: 'firsttry', cat: 'skill', icon: 'bullseye', test: F('firstTry') },
-    { id: 'stars3', cat: 'skill', icon: 'star', test: (p) => anyLevel(p, (lv) => lv.stars === 3) },
-    { id: 'stars45', cat: 'skill', icon: 'sparkles', test: (p) => totalStars(p) >= 45 },
-    { id: 'stars90', cat: 'skill', icon: 'milky_way', test: (p) => totalStars(p) >= 90 },
-    { id: 'lightning', cat: 'skill', icon: 'high_voltage', test: F('lightning') },
-    { id: 'spare', cat: 'skill', icon: 'hourglass_done', test: F('spare') },
-    { id: 'goldisland', cat: 'skill', icon: 'trophy', test: (p) => range(1, 10).some((n) => [1, 2, 3].every((l) => p.progress[n].levels[l].stars === 3)) },
-    // constancia
-    { id: 'streak10', cat: 'steady', icon: 'fire', test: (p) => (p.stats.bestStreak || 0) >= 10 },
-    { id: 'streak30', cat: 'steady', icon: 'comet', test: (p) => (p.stats.bestStreak || 0) >= 30 },
-    { id: 'streak50', cat: 'steady', icon: 'dragon', test: (p) => (p.stats.bestStreak || 0) >= 50 },
-    { id: 'correct100', cat: 'steady', icon: 'hundred_points', test: (p) => p.stats.correct >= 100 },
-    { id: 'correct500', cat: 'steady', icon: 'rocket', test: (p) => p.stats.correct >= 500 },
-    { id: 'correct1000', cat: 'steady', icon: 'gem_stone', test: (p) => p.stats.correct >= 1000 },
-    { id: 'rounds10', cat: 'steady', icon: 'running_shoe', test: (p) => (p.rounds || 0) >= 10 },
-    { id: 'rounds50', cat: 'steady', icon: 'brain', test: (p) => (p.rounds || 0) >= 50 },
-    { id: 'days3', cat: 'steady', icon: 'spiral_calendar', test: (p) => (p.days || []).length >= 3 },
-    { id: 'days7', cat: 'steady', icon: 'tear-off_calendar', test: (p) => (p.days || []).length >= 7 },
-    // esfuerzo
-    { id: 'retry', cat: 'effort', icon: 'seedling', test: F('retry') },
-    { id: 'persist', cat: 'effort', icon: 'snail', test: F('persist') },
-    { id: 'review1', cat: 'effort', icon: 'turtle_calm', test: (p) => reviews(p) >= 1 },
-    { id: 'review5', cat: 'effort', icon: 'owl', test: (p) => reviews(p) >= 5 },
-    { id: 'fixed', cat: 'effort', icon: 'light_bulb', test: F('fixed') },
-    // colección
-    { id: 'cards1', cat: 'collection', icon: 'flower_playing_cards', test: (p) => cardCount(p) >= 1 },
-    { id: 'cards10', cat: 'collection', icon: 'puzzle_piece', test: (p) => cardCount(p) >= 10 },
-    { id: 'cards30', cat: 'collection', icon: 'books', test: (p) => cardCount(p) >= 30 },
-    { id: 'gold5', cat: 'collection', icon: 'money_bag', test: (p) => metalCount(p, 3) >= 5 },
-    // caos (la categoría se ve al abrirse la Isla del caos)
-    { id: 'chaos1', cat: 'chaos', icon: 'cyclone', test: (p) => chaosBest(p) >= 1 },
-    { id: 'chaos5', cat: 'chaos', icon: 'tornado', test: (p) => chaosBest(p) >= 5 },
-    { id: 'chaos10', cat: 'chaos', icon: 'mountain', test: (p) => chaosBest(p) >= 10 },
-    { id: 'chaos20', cat: 'chaos', icon: 'snow_capped_mountain', test: (p) => chaosBest(p) >= 20 },
-    { id: 'chaoslives', cat: 'chaos', icon: 'red_heart', test: F('chaosLives') },
-    { id: 'chaosstreak', cat: 'chaos', icon: 'cloud_with_lightning', test: (p) => ((p.chaos && p.chaos.bestStreak) || 0) >= 25 },
-    // secretos (se ven como «?» hasta conseguirlos)
-    { id: 'early', cat: 'secret', icon: 'sunrise', test: F('early') },
-    { id: 'newlook', cat: 'secret', icon: 'artist_palette', test: F('newLook') },
-    { id: 'polyglot', cat: 'secret', icon: 'globe_showing_europe-africa', test: (p) => (p.langs || []).length >= 2 },
-    { id: 'calm', cat: 'secret', icon: 'butterfly', test: F('calm') },
+  const B = (b) => (p) => (b(p) ? 1 : 0);
+  const ACH = [
+    { id: 'levels', cat: 'islands', tiers: [3, 15, 30], val: (p) => levelsWith(p, (lv) => lv.passed) },
+    { id: 'islands', cat: 'islands', tiers: [1, 5, 10], val: conqueredCount },
+    { id: 'explorer', cat: 'islands', tiers: [3, 6, 10], val: visitedCount },
+    { id: 'hardtables', cat: 'islands', tiers: [1, 2, 3], val: (p) => listCount(p, [6, 7, 8]) },
+    { id: 'stars', cat: 'skill', tiers: [15, 45, 90], val: totalStars },
+    { id: 'perfectlv', cat: 'skill', tiers: [3, 10, 30], val: (p) => levelsWith(p, (lv) => lv.stars === 3) },
+    { id: 'fast', cat: 'skill', tiers: [10, 100, 500], val: (p) => st(p, 'fast') },
+    { id: 'flawless', cat: 'skill', tiers: [5, 20, 50], val: (p) => p.perfectRounds || 0 },
+    { id: 'goldisle', cat: 'skill', tiers: [1, 3, 10], val: goldIsles },
+    { id: 'streak', cat: 'steady', tiers: [10, 30, 50], val: (p) => st(p, 'bestStreak') },
+    { id: 'correct', cat: 'steady', tiers: [100, 500, 1500], val: (p) => st(p, 'correct') },
+    { id: 'rounds', cat: 'steady', tiers: [10, 50, 150], val: (p) => p.rounds || 0 },
+    { id: 'days', cat: 'steady', tiers: [3, 10, 30], val: (p) => (p.days || []).length },
+    { id: 'consec', cat: 'steady', tiers: [2, 5, 10], val: dayRun },
+    { id: 'retry', cat: 'effort', tiers: [3, 10, 30], val: (p) => st(p, 'retries') },
+    { id: 'reviews', cat: 'effort', tiers: [1, 5, 20], val: reviews },
+    { id: 'fixed', cat: 'effort', tiers: [3, 10, 50], val: (p) => st(p, 'fixed') },
+    { id: 'persist', cat: 'effort', tiers: [1], val: B(F('persist')), name: 'm_persist', desc: 'md_persist' },
+    { id: 'cards', cat: 'collection', tiers: [3, 10, 30], val: cardCount },
+    { id: 'goldcards', cat: 'collection', tiers: [1, 5, 10], val: (p) => metalCount(p, 3) },
+    { id: 'avatars', cat: 'collection', tiers: [10, 20, 37], val: (p) => (p.unlocked || []).length },
+    { id: 'chests', cat: 'collection', tiers: [1, 5, 15], val: (p) => st(p, 'chests') },
+    { id: 'chaoslv', cat: 'chaos', tiers: [5, 10, 20], val: (p) => chaosBest(p) },
+    { id: 'chaosstreak', cat: 'chaos', tiers: [15, 25, 40], val: (p) => (p.chaos && p.chaos.bestStreak) || 0 },
+    { id: 'chaosclean', cat: 'chaos', tiers: [1, 5, 15], val: (p) => st(p, 'chaosClean') },
+    { id: 'chaoscards', cat: 'chaos', tiers: [1, 2, 3], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1)).length },
+    { id: 'ops', cat: 'fun', tiers: [25, 50, 100], val: (p) => Object.keys(p.okOps || {}).length },
+    { id: 'hundred', cat: 'fun', tiers: [1], val: B((p) => okOp(p, '10x10')) },
+    { id: 'hunter24', cat: 'fun', tiers: [1], val: B((p) => ['3x8', '8x3', '4x6', '6x4'].every((k) => okOp(p, k))) },
+    { id: 'mirror', cat: 'fun', tiers: [1], val: B((p) => okOp(p, '6x8') && okOp(p, '8x6')) },
+    { id: 'weekend', cat: 'fun', tiers: [1], val: B(F('weekend')) },
+    { id: 'early', cat: 'secret', tiers: [1], val: B(F('early')), name: 'm_early', desc: 'md_early' },
+    { id: 'newlook', cat: 'secret', tiers: [1], val: B(F('newLook')), name: 'm_newlook', desc: 'md_newlook' },
+    { id: 'polyglot', cat: 'secret', tiers: [1], val: B((p) => (p.langs || []).length >= 2), name: 'm_polyglot', desc: 'md_polyglot' },
+    { id: 'calm', cat: 'secret', tiers: [1], val: B(F('calm')), name: 'm_calm', desc: 'md_calm' },
   ];
-  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'chaos', 'secret'];
+  const MEDALS = ACH;
+  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'chaos', 'fun', 'secret'];
+  const CAT_EMB = { islands: 'ach_islands', skill: 'ach_stars', steady: 'ach_streak', effort: 'ach_retry', collection: 'ach_cards', chaos: 'ach_chaoslv', fun: 'ach_ops', secret: 'ach_early' };
   window.MEDALS = MEDALS;
+  const TIER_METAL = ['', 'bronze', 'silver', 'gold'];
+  const achName = (a) => t(a.name || 'a_' + a.id);
+  // Descripción del siguiente objetivo (o del último, si ya está completo).
+  const achDesc = (a, tier) => a.desc ? t(a.desc) : t('ad_' + a.id, { n: a.tiers[Math.min(tier, a.tiers.length - 1)] });
+  const achTier = (p, a) => (p.ach && p.ach[a.id]) || 0;
+  const achMax = (a) => a.tiers.length;
+  const visibleCats = (p) => CATS.filter((c) => c !== 'chaos' || chaosOpen(p) || chaosBest(p));
+  // Recuento de medallas: cada metal cuenta como una.
+  const medalTotal = (p) => visibleCats(p).reduce((s, c) => s + ACH.filter((a) => a.cat === c).reduce((x, a) => x + achMax(a), 0), 0);
+  const medalGot = (p) => ACH.reduce((s, a) => s + achTier(p, a), 0);
+
+  // Calcula las medallas nuevas. La primera vez (o al pasar al sistema nuevo) se apuntan sin avisar.
   function checkMedals() {
     const p = profile();
-    const first = !p.got;
-    if (first) p.got = {};
-    if (!p.seen) { p.seen = {}; Object.keys(p.got).forEach((id) => { p.seen[id] = 1; }); }
+    const first = p.achV !== 2;
+    if (first) {
+      // Lo que ya habían hecho con el sistema anterior cuenta como contador.
+      const f = flags(p);
+      p.stats.retries = Math.max(st(p, 'retries'), f.retry ? 1 : 0);
+      p.stats.fixed = Math.max(st(p, 'fixed'), f.fixed ? 1 : 0);
+      p.stats.chaosClean = Math.max(st(p, 'chaosClean'), f.chaosLives ? 1 : 0);
+      p.stats.chests = Math.max(st(p, 'chests'), Math.max(0, (p.unlocked || []).length - window.STARTER_AVATARS));
+      p.okOps = p.okOps || {};
+      Object.keys(st(p, 'times') || {}).forEach((k) => { p.okOps[k] = 1; });
+      p.ach = {}; p.got = {}; p.seen = {};
+      p.achV = 2;
+    }
+    p.ach = p.ach || {}; p.got = p.got || {}; p.seen = p.seen || {};
     const fresh = [];
-    MEDALS.forEach((m) => {
-      if (!p.got[m.id] && m.test(p)) {
-        p.got[m.id] = Date.now();
-        if (first) p.seen[m.id] = 1; else fresh.push(m);
+    ACH.forEach((a) => {
+      const v = a.val(p);
+      let tier = achTier(p, a);
+      while (tier < achMax(a) && v >= a.tiers[tier]) {
+        tier++;
+        const key = a.id + '_' + tier;
+        p.got[key] = Date.now();
+        if (first) p.seen[key] = 1;
+      }
+      if (tier > achTier(p, a)) {
+        p.ach[a.id] = tier;
+        if (!first) fresh.push({ a, tier });
       }
     });
     refreshMedalDot();
@@ -1163,67 +1167,122 @@
   }
   function showMedalToasts(list, skip) {
     (list || []).forEach((m, i) => setTimeout(() => {
-      toast(medalArt(m, true, false, 'mart-toast'), t('newMedal'), t('m_' + m.id));
+      toast(achArt(m.a, m.tier, 'ach-toast'), t('newMedal'), achName(m.a));
       window.Sound.win();
     }, 600 + (i + (skip || 0)) * 1800));
   }
-  // Medalla dorada con la cinta del color de su categoría y el icono del logro en el centro.
-  function medalArt(m, got, hidden, cls) {
-    return h('span', { class: 'mart ' + (cls || '') + (got ? ' on' : '') },
-      A.img('medal_' + m.cat, 'mart-base'),
-      h('span', { class: 'mart-ico' }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img(m.icon)));
+  // Medalla de metal pulido (según el nivel conseguido) con el emblema del logro en el centro.
+  // Sin conseguir: la medalla en gris; si es secreta, con una interrogación.
+  function achArt(a, tier, cls, hidden) {
+    return h('span', { class: 'ach-art ' + (tier ? 'on t' + tier : 'off') + (cls ? ' ' + cls : '') },
+      A.img('medal3d_' + (TIER_METAL[tier] || 'silver'), 'ach-disc'),
+      h('span', { class: 'ach-emb' }, hidden ? h('span', { class: 'medal-q' }, '?') : A.img('ach_' + a.id)));
   }
+  // Barra hacia el siguiente metal.
+  function achBar(a, p, big) {
+    const tier = achTier(p, a);
+    if (tier >= achMax(a)) return h('div', { class: 'mprog' + (big ? ' big' : '') }, h('div', { class: 'mcount done' }, '✔'));
+    const goal = a.tiers[tier], v = Math.min(a.val(p), goal);
+    return h('div', { class: 'mprog' + (big ? ' big' : '') },
+      h('div', { class: 'mbar' }, h('span', { style: { width: Math.round((100 * v) / goal) + '%' } })),
+      h('div', { class: 'mcount' }, v + '/' + goal));
+  }
+  function achPips(a, tier) {
+    if (achMax(a) < 2) return null;
+    return h('span', { class: 'ach-pips' }, a.tiers.map((x, i) => h('i', { class: (i < tier ? TIER_METAL[i + 1] : '') })));
+  }
+  // La que tiene más cerca su siguiente medalla (sin contar secretos).
+  function nextAch(p) {
+    let best = null, br = -1;
+    ACH.forEach((a) => {
+      if (a.cat === 'secret' || !visibleCats(p).includes(a.cat)) return;
+      const tier = achTier(p, a);
+      if (tier >= achMax(a)) return;
+      const r = Math.min(a.val(p), a.tiers[tier]) / a.tiers[tier];
+      if (r > br) { br = r; best = a; }
+    });
+    return best;
+  }
+  let medalTab = null;
   function showMedals() {
     const p = profile();
     checkMedals();
-    const cats = CATS.filter((c) => c !== 'chaos' || chaosOpen(p));
-    const shown = MEDALS.filter((m) => cats.includes(m.cat));
-    const gotN = shown.filter((m) => p.got[m.id]).length;
+    const cats = visibleCats(p);
+    // Por defecto, la pestaña con alguna medalla nueva o la primera.
+    if (!medalTab || !cats.includes(medalTab)) medalTab = cats.find((c) => ACH.some((a) => a.cat === c && hasNew(p, a))) || cats[0];
+    const nx = nextAch(p);
+    const grid = h('div', { class: 'ach-grid' });
+    const tabs = h('div', { class: 'ach-tabs', role: 'tablist' });
+    const fill = () => {
+      tabs.replaceChildren(...cats.map((c) => {
+        const list = ACH.filter((a) => a.cat === c);
+        const got = list.reduce((s, a) => s + achTier(p, a), 0), tot = list.reduce((s, a) => s + achMax(a), 0);
+        return h('button', { class: 'ach-tab' + (c === medalTab ? ' sel' : '') + (list.some((a) => hasNew(p, a)) ? ' has-new' : ''), role: 'tab',
+          onclick: () => { window.Sound.tap(); medalTab = c; fill(); } },
+          A.img(c === 'secret' ? 'ach_early' : CAT_EMB[c], 'ach-tab-ico'),
+          h('span', { class: 'ach-tab-name' }, t('cat_' + c)), h('span', { class: 'ach-tab-n' }, got + '/' + tot));
+      }));
+      grid.replaceChildren(...ACH.filter((a) => a.cat === medalTab).map((a) => {
+        const tier = achTier(p, a);
+        const hidden = !tier && a.cat === 'secret';
+        return h('button', { class: 'ach-slot' + (tier ? ' got t' + tier : '') + (hidden ? ' secret' : ''), onclick: () => showMedal(a) },
+          hasNew(p, a) ? h('span', { class: 'new-tag' }, t('newTag')) : null,
+          achArt(a, tier, 'ach-grid-art', hidden),
+          h('div', { class: 'ach-name' }, hidden ? t('secret') : achName(a)),
+          hidden ? null : achPips(a, tier),
+          hidden ? null : achBar(a, p));
+      }));
+      const sel = tabs.querySelector('.sel');
+      if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+    };
+    fill();
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('sports_medal', 'title-icon'), t('medals'),
-        h('span', { class: 'chip medal-total' }, gotN + '/' + shown.length)),
-      h('div', { class: 'medal-scroll' }, cats.map((c) => h('section', { class: 'medal-cat' },
-        h('h3', { class: 'medal-cat-title' }, t('cat_' + c)),
-        h('div', { class: 'medal-grid' }, MEDALS.filter((m) => m.cat === c).map((m) => {
-          const got = !!p.got[m.id];
-          const hidden = !got && m.cat === 'secret';
-          const isNew = got && !p.seen[m.id];
-          return h('button', { class: 'medal' + (got ? ' got' : '') + (hidden ? ' secret' : '') + (isNew ? ' is-new' : ''),
-            onclick: () => showMedal(m) },
-            isNew ? h('span', { class: 'new-tag' }, t('newTag')) : null,
-            medalArt(m, got, hidden, 'mart-grid'),
-            h('div', { class: 'medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
-            hidden ? null : h('div', { class: 'medal-desc' }, t('md_' + m.id)),
-            hidden ? null : progBar(m, p));
-        }))))),
+        h('span', { class: 'chip medal-total' }, medalGot(p) + '/' + medalTotal(p))),
+      nx ? h('button', { class: 'ach-next', onclick: () => showMedal(nx) },
+        achArt(nx, 0, 'ach-next-art'),
+        h('div', { class: 'ach-next-txt' },
+          h('div', { class: 'ach-next-title' }, t('nextMedal')),
+          h('div', { class: 'ach-name' }, achName(nx)),
+          h('div', { class: 'ach-desc' }, achDesc(nx, achTier(p, nx))),
+          achBar(nx, p))) : null,
+      tabs,
+      h('div', { class: 'ach-scroll' }, grid),
       h('button', { class: 'btn primary', onclick: closeOverlay }, '✔'),
-    ], 'wide');
+    ], 'wide ach-modal');
   }
 
+  const hasNew = (p, a) => range(1, achTier(p, a)).some((tr) => !p.seen[a.id + '_' + tr]);
   const unseenCount = (p) => (p && p.got && p.seen ? Object.keys(p.got).filter((id) => !p.seen[id]).length : 0);
   function refreshMedalDot() {
     const n = unseenCount(profile());
     document.querySelectorAll('.medal-btn').forEach((b) => b.classList.toggle('has-new', n > 0));
   }
-  // Medalla en grande: da la vuelta y brilla. Al abrirla deja de ser «nueva».
-  function showMedal(m) {
+  // Medalla en grande, con sus tres metales debajo. Al abrirla deja de ser «nueva».
+  function showMedal(a) {
     const p = profile();
-    const got = !!p.got[m.id];
-    const hidden = !got && m.cat === 'secret';
-    if (got && !p.seen[m.id]) { p.seen[m.id] = 1; window.Store.save(); refreshMedalDot(); }
-    if (got) window.Sound.win(); else window.Sound.tap();
-    const date = got ? new Date(p.got[m.id]).toLocaleDateString(window.langInfo().locale) : '';
+    const tier = achTier(p, a);
+    const hidden = !tier && a.cat === 'secret';
+    if (hasNew(p, a)) { range(1, tier).forEach((tr) => { p.seen[a.id + '_' + tr] = 1; }); window.Store.save(); refreshMedalDot(); }
+    if (tier) window.Sound.win(); else window.Sound.tap();
+    const date = (k) => new Date(p.got[k]).toLocaleDateString(window.langInfo().locale);
     openOverlay([
-      h('div', { class: 'big-medal' + (got ? ' got' : ' off') },
-        medalArt(m, got, hidden, 'mart-big'),
-        got ? h('span', { class: 'big-medal-shine' }) : null),
-      h('div', { class: 'big-medal-name' }, hidden ? t('secret') : t('m_' + m.id)),
-      hidden ? null : h('div', { class: 'big-medal-desc' }, t('md_' + m.id)),
-      hidden ? null : progBar(m, p, true),
-      h('div', { class: 'big-medal-date' }, got ? t('gotOn', { d: date }) : t('notYet')),
+      h('div', { class: 'big-medal' + (tier ? ' got' : ' off') },
+        achArt(a, tier, 'ach-big', hidden),
+        tier ? h('span', { class: 'big-medal-shine' }) : null),
+      h('div', { class: 'big-medal-name' }, hidden ? t('secret') : achName(a)),
+      hidden ? null : h('div', { class: 'big-medal-desc' }, achDesc(a, tier)),
+      hidden ? null : achBar(a, p, true),
+      !hidden && achMax(a) > 1 ? h('div', { class: 'ach-tiers' }, a.tiers.map((goal, i) => {
+        const k = a.id + '_' + (i + 1);
+        return h('div', { class: 'ach-tier' + (p.got[k] ? ' got' : '') },
+          achArt(a, p.got[k] ? i + 1 : 0, 'ach-tier-art'),
+          h('b', null, goal),
+          h('small', null, p.got[k] ? date(k) : ''));
+      })) : h('div', { class: 'big-medal-date' }, tier ? t('gotOn', { d: date(a.id + '_1') }) : t('notYet')),
       h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: showMedals }, A.img('left_arrow', 'bi')),
     ], 'medal-view');
-    if (got && !isCalm()) setTimeout(() => confetti(), 500);
+    if (tier && !isCalm()) setTimeout(() => confetti(), 500);
   }
 
   /* ---------- cofres de personajes ----------
@@ -1274,6 +1333,7 @@
       const prize = pool[Math.floor(Math.random() * pool.length)];
       p.unlocked.push(prize);
       p.chests--;
+      p.stats.chests = (p.stats.chests || 0) + 1;
       window.Store.save();
       chest.classList.add('open');
       stage.classList.add('opened');
@@ -1307,6 +1367,7 @@
     const key = n + 'x' + k;
     s.times = s.times || {};
     s.times[key] = s.times[key] ? Math.round(s.times[key] * 0.65 + ms * 0.35) : Math.round(ms);
+    if (ms < 2000) s.fast = (s.fast || 0) + 1;
   }
   // Las difíciles: las que falla y las que le cuestan bastante más tiempo que las demás.
   function hardScores(p) {
@@ -1737,7 +1798,8 @@
     s.answers++;
     const key = q.n + 'x' + q.k;
     if (ok) {
-      if (s.errors[key] > 0) { flags(p).fixed = true; s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
+      if (s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
+      p.okOps = p.okOps || {}; p.okOps[key] = 1;
       s.correct++;
       s.streak = (s.streak || 0) + 1;
       s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
@@ -1814,7 +1876,7 @@
       cd.best = Math.max(cd.best, cs.L);
       cd.level = Math.max(cd.level, cs.L + 1);
       if (rankIdx(cd.best) > prevRank) res.newRank = true;
-      if (!cs.lost) flags(p).chaosLives = true;
+      if (!cs.lost) { flags(p).chaosLives = true; p.stats.chaosClean = (p.stats.chaosClean || 0) + 1; }
       const sc = { lives: res.lives, max: res.maxLives, ms: res.timeMs };
       const prev = chaosScore(cd, cs.L);
       if (betterScore(sc, prev)) {
