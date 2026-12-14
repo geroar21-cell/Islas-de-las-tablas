@@ -1360,12 +1360,16 @@
     const stage = h('div', { class: 'chest-stage' }, h('div', { class: 'chest-rays' }), chest);
     const info = h('div', { class: 'chest-info' }, t('chestTap'));
     const actions = h('div', { class: 'row' });
+    // El premio se elige y se carga ya, mientras mira el cofre: así sale de golpe y sin tirones al abrirlo.
+    const pool0 = lockedAvatars(p);
+    const prize = pool0.length ? pool0[Math.floor(Math.random() * pool0.length)] : null;
+    const prizeEl = prize ? h('div', { class: 'chest-prize' }, h('span', { class: 'prize-aura', 'aria-hidden': 'true' }), A.avatar(prize)) : null;
+    const prizeImg = prizeEl && prizeEl.querySelector('img');
+    const ready = prizeImg && prizeImg.decode ? prizeImg.decode().catch(() => {}) : Promise.resolve();
     const open = () => {
       if (opened || !(p.chests > 0)) return;
-      const pool = lockedAvatars(p);
-      if (!pool.length) { p.chests = 0; window.Store.save(); return; }
+      if (!prize || !lockedAvatars(p).includes(prize)) { if (!lockedAvatars(p).length) { p.chests = 0; window.Store.save(); } return; }
       opened = true;
-      const prize = pool[Math.floor(Math.random() * pool.length)];
       p.unlocked.push(prize);
       p.chests--;
       p.stats.chests = (p.stats.chests || 0) + 1;
@@ -1373,10 +1377,12 @@
       chest.classList.add('open');
       stage.classList.add('opened');
       window.Sound.fanfare();
-      setTimeout(() => {
+      const wait = new Promise((res) => setTimeout(res, 650));
+      Promise.all([wait, Promise.race([ready, new Promise((res) => setTimeout(res, 900))])]).then(() => {
         // El personaje sale de dentro del cofre, sube, se amplía y se queda con un aura suave.
-        stage.appendChild(h('div', { class: 'chest-prize' }, h('span', { class: 'prize-aura', 'aria-hidden': 'true' }), A.avatar(prize)));
-        if (!isCalm()) setTimeout(() => confetti(), 700);
+        stage.appendChild(prizeEl);
+        // El confeti, cuando ya ha subido: si cae a la vez, en móviles modestos la subida da tirones.
+        if (!isCalm()) setTimeout(() => confetti(), 1250);
         info.replaceChildren(h('b', null, t('newAvatar')));
         actions.replaceChildren(...[
           h('button', { class: 'btn primary' + REC, onclick: () => {
@@ -1385,7 +1391,7 @@
           } }, h('span', { class: 'bi avatar-bi' }, A.avatar(prize)), h('span', null, t('useNow'))),
           p.chests > 0 ? h('button', { class: 'btn', onclick: () => showChest(onClose) }, A.chest('bi'), h('span', { class: 'lbl' }, t('openAnother'))) : null,
           h('button', { class: 'btn ghost', onclick: () => { closeOverlay(); (onClose || showMap)(); } }, '✔')].filter(Boolean));
-      }, 650);
+      });
     };
     chest.addEventListener('click', open);
     openOverlay([

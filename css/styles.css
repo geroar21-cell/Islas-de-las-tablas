@@ -1831,3 +1831,19 @@ body.calm .cc.chaos-cc.epic, body.calm .cc.chaos-cc.legend, body.calm .cc.chaos-
 @keyframes cs-card { 50% { transform: translateY(-3px) rotate(-8deg); } }
 body.calm .cstone .cs-card { animation: none; }
 .chaos-next-card .cc.mini-next.missing { filter: grayscale(.25) brightness(.95); opacity: .95; }
+
+/* v55: el personaje que sale del cofre, sin tirones en móvil: capa propia, sin sombra recalculada en cada fotograma
+   y el hueco de arriba se abre suave en vez de dar un salto. */
+.chest-stage { transition: padding-top .45s cubic-bezier(.3, .9, .4, 1); }
+.chest-prize { filter: none; will-change: transform, opacity; backface-visibility: hidden; }
+.chest-prize .avatar-img, .chest-prize .img3d { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .25)); }
+.prize-aura { will-change: transform, opacity; }
+.chest-stage.opened .chest-rays { will-change: transform; }
+.confetti i { will-change: transform; }
+@keyframes prize-rise {
+  0% { transform: translate3d(-50%, 165px, 0) scale(.12); opacity: 0; }
+  18% { opacity: 1; }
+  45% { transform: translate3d(-50%, 40px, 0) scale(.55); }
+  75% { transform: translate3d(-50%, -16px, 0) scale(1.14); }
+  100% { transform: translate3d(-50%, -6px, 0) scale(1); opacity: 1; } }
+body.calm .chest-stage { transition: none; }
