@@ -1527,3 +1527,12 @@ body.calm .bi-stop.now .bi-medal { animation: none; }
 @keyframes aura-pulse { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .65; transform: scale(1.08); } }
 body.calm .chest-prize { animation: none; transform: translate(-50%, -6px); }
 body.calm .prize-aura { animation: none; opacity: .85; }
+
+/* v44: ver un personaje en grande y un avatar algo mayor en el mapa */
+.av-big-modal { align-items: center; text-align: center; }
+.av-big-stage { position: relative; width: min(300px, 74vw); height: min(300px, 74vw); margin: 18px auto 10px; display: grid; place-items: center; }
+.av-big-stage > .art, .av-big-stage > .img3d { position: relative; z-index: 1; width: 100%; height: 100%; animation: av-big-in .45s cubic-bezier(.3, 1.4, .5, 1) both; }
+.av-big-stage .prize-aura { animation: aura-in .5s ease-out .15s forwards, aura-pulse 2.6s ease-in-out .7s infinite; }
+@keyframes av-big-in { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+body.calm .av-big-stage > .art, body.calm .av-big-stage > .img3d { animation: none; }
+.avatar-sm.av-medal { width: 46px; height: 46px; }

@@ -1808,6 +1808,21 @@
   }
 
   /* ---------- cambiar personaje ---------- */
+  function showAvatarBig(a) {
+    const p = profile();
+    const mine = a === p.avatar;
+    openOverlay([
+      h('div', { class: 'av-big-stage' }, h('span', { class: 'prize-aura', 'aria-hidden': 'true' }), A.avatar(a)),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn ghost', 'aria-label': t('back'), onclick: () => { window.Sound.tap(); showAvatarPicker(); } }, A.img('left_arrow', 'bi')),
+        mine ? h('button', { class: 'btn primary', onclick: () => { closeOverlay(); } }, '✔')
+          : h('button', { class: 'btn primary' + REC, onclick: () => {
+            window.Sound.tap();
+            p.avatar = a; flags(p).newLook = true; window.Store.save();
+            closeOverlay(); showMap(); showMedalToasts(checkMedals());
+          } }, h('span', { class: 'bi avatar-bi' }, A.avatar(a)), h('span', null, t('useNow')))),
+    ], 'av-big-modal');
+  }
   function showAvatarPicker() {
     const p = profile();
     openOverlay([
@@ -1819,11 +1834,8 @@
           toast(A.chest('chest-mini'), t('lockedAvatar'));
         } }, A.avatar(a), h('span', { class: 'lock-badge' }, A.img('locked')))
         : h('button', {
-        class: 'avatar-opt' + (a === p.avatar ? ' sel' : ''), onclick: () => {
-          window.Sound.tap();
-          if (a !== p.avatar) { p.avatar = a; flags(p).newLook = true; window.Store.save(); }
-          closeOverlay(); showMap(); showMedalToasts(checkMedals());
-        },
+        // Al tocarlo se ve en grande, con la opción de usarlo.
+        class: 'avatar-opt' + (a === p.avatar ? ' sel' : ''), onclick: () => { window.Sound.tap(); showAvatarBig(a); },
       }, A.avatar(a)))),
       h('div', { class: 'row' },
         h('button', { class: 'btn ghost', onclick: showProfiles }, A.img('busts_in_silhouette', 'bi'), h('span', null, t('changePlayer'))),
