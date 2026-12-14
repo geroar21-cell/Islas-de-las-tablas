@@ -865,6 +865,14 @@ Object.assign(window.I18N.eu, {"turtleTable": "{name}, {n}aren taula errepasatuk
 Object.assign(window.I18N.fr, {"turtleTable": "{name}, on révise la table de {n} ?"});
 Object.assign(window.I18N.it, {"turtleTable": "{name}, ripassiamo la tabellina del {n}?"});
 Object.assign(window.I18N.pt, {"turtleTable": "{name}, revemos a tabuada do {n}?"});
+Object.assign(window.I18N.es, {"ccName4": "Tormenta", "ccName5": "Abismo", "ccName6": "Corazón del caos"});
+Object.assign(window.I18N.en, {"ccName4": "Storm", "ccName5": "Abyss", "ccName6": "Heart of chaos"});
+Object.assign(window.I18N.ca, {"ccName4": "Tempesta", "ccName5": "Abisme", "ccName6": "Cor del caos"});
+Object.assign(window.I18N.gl, {"ccName4": "Tormenta", "ccName5": "Abismo", "ccName6": "Corazón do caos"});
+Object.assign(window.I18N.eu, {"ccName4": "Ekaitza", "ccName5": "Leizea", "ccName6": "Kaosaren bihotza"});
+Object.assign(window.I18N.fr, {"ccName4": "Orage", "ccName5": "Abîme", "ccName6": "Cœur du chaos"});
+Object.assign(window.I18N.it, {"ccName4": "Tempesta", "ccName5": "Abisso", "ccName6": "Cuore del caos"});
+Object.assign(window.I18N.pt, {"ccName4": "Tempestade", "ccName5": "Abismo", "ccName6": "Coração do caos"});
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },

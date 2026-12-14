@@ -1770,3 +1770,49 @@ button.cm-item { cursor: pointer; } button.cm-item:hover { background: #e9f3f8; 
 /* v52 · aviso de la tortuga: repasar una tabla entera */
 .tn-op.tn-table { display: inline-flex; align-items: center; gap: 10px; font-size: 34px; padding: 8px 22px; }
 .tn-table .tn-theme { width: 44px; height: 44px; object-fit: contain; }
+/* v53 · Cromos del caos 4-6: cada uno más espectacular (épico, legendario, diamante) */
+@property --cca { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes cc-spin { to { --cca: 360deg; } }
+@keyframes cc-pulse { 50% { box-shadow: 0 0 0 2px #fff3b0 inset, 0 6px 0 rgba(60,20,90,.35), 0 0 26px 6px var(--aura); } }
+@keyframes cc-twinkle { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(45deg); } }
+.cc.chaos-cc.epic, .cc.chaos-cc.legend, .cc.chaos-cc.diamond { border-color: transparent; }
+/* 4 · épico: oro con un aura violeta que late */
+.cc.chaos-cc.epic { --mt: #f0c419; --mt2: #fff0a8; --aura: rgba(200,120,255,.75);
+  background: linear-gradient(#1b1026, #1b1026) padding-box, linear-gradient(135deg, #fff6c2, #e2a800 40%, #b77cff 60%, #ffe58a) border-box;
+  box-shadow: 0 0 0 2px #fff3b0 inset, 0 6px 0 rgba(60,20,90,.35), 0 0 14px 2px var(--aura); animation: cc-pulse 2.6s ease-in-out infinite; }
+/* 5 · legendario: borde de oro y violeta que gira */
+.cc.chaos-cc.legend { --mt: #ffd54a; --mt2: #fff4c4; --aura: rgba(255,200,90,.7);
+  background: linear-gradient(#1b1026, #1b1026) padding-box,
+    conic-gradient(from var(--cca), #fff6c2, #e2a800, #9b4dff, #ffe58a, #ffffff, #e2a800, #9b4dff, #fff6c2) border-box;
+  box-shadow: 0 0 0 2px #fff3b0 inset, 0 6px 0 rgba(60,20,90,.35), 0 0 22px 4px var(--aura);
+  animation: cc-spin 5s linear infinite; }
+/* 6 · diamante: marco de cristal irisado, destellos y brillo blanco */
+.cc.chaos-cc.diamond { --mt: #e9f6ff; --mt2: #ffffff; border-width: 6px;
+  background: linear-gradient(#170b24, #170b24) padding-box,
+    conic-gradient(from var(--cca), #ffffff, #a8f0ff, #d9b8ff, #ffd6f5, #fff7c2, #b8ffe9, #ffffff, #a8f0ff, #d9b8ff, #ffffff) border-box;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.9) inset, 0 6px 0 rgba(60,20,90,.35), 0 0 18px 4px rgba(190,240,255,.85), 0 0 46px 10px rgba(200,150,255,.55);
+  animation: cc-spin 3.5s linear infinite; }
+.cc.chaos-cc.diamond .cc-foot { background: linear-gradient(#3a2160, #170b24); border-top-color: #dff4ff; }
+.cc.chaos-cc.diamond .cc-name { background: linear-gradient(90deg, #ffffff, #a8f0ff, #e2c4ff, #fff7c2, #ffffff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cc.chaos-cc.diamond .cc-glow { background: radial-gradient(circle, rgba(220,245,255,.7), rgba(190,120,255,.35) 45%, transparent 72%); }
+.cc.chaos-cc.diamond .cc-art::after { content: '✦'; position: absolute; z-index: 2; top: 18%; right: 12%; color: #fff; font-size: calc(var(--w) * .12);
+  text-shadow: 0 0 6px #bff3ff, calc(var(--w) * -.55) calc(var(--w) * .38) 0 #fff, calc(var(--w) * -.3) calc(var(--w) * -.06) 0 #e9d6ff;
+  animation: cc-twinkle 1.8s ease-in-out infinite; }
+.cc.chaos-cc.epic .cc-gems i { background: linear-gradient(135deg, #fff6c2, #b77cff); }
+.cc.chaos-cc.legend .cc-gems i { background: linear-gradient(135deg, #ffffff, #ffd54a 50%, #9b4dff); box-shadow: 0 0 4px #ffe58a; }
+.cc.chaos-cc.diamond .cc-gems i { background: linear-gradient(135deg, #ffffff, #a8f0ff 45%, #e2c4ff); box-shadow: 0 0 5px #cff6ff; }
+.cc.chaos-cc.missing.epic, .cc.chaos-cc.missing.legend, .cc.chaos-cc.missing.diamond { animation: none; box-shadow: none; }
+.cc.chaos-cc.missing.diamond .cc-art::after { display: none; }
+.cc.chaos-cc.locked.epic .cc-q, .cc.chaos-cc.locked.legend .cc-q { color: #e8c547; } .cc.chaos-cc.locked.diamond .cc-q { color: #bfeeff; }
+.album-row.chaos-row2 { background: linear-gradient(135deg, #3a1660, #120818 60%, #2a1240); }
+body.calm .cc.chaos-cc.epic, body.calm .cc.chaos-cc.legend, body.calm .cc.chaos-cc.diamond, body.calm .cc.chaos-cc.diamond .cc-art::after { animation: none; }
+.cc.chaos-cc:not(.locked) .cc-art { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mt) 70%, transparent); }
+.cc.chaos-cc.legend .cc-gems, .cc.chaos-cc.diamond .cc-gems { gap: 1px; }
+.cc.chaos-cc.legend .cc-gems i, .cc.chaos-cc.diamond .cc-gems i { width: calc(var(--w) * .068); }
+.cc.chaos-cc.diamond .cc-name { font-size: calc(var(--w) * .088); }
+/* el de diamante: facetas de cristal y un brillo irisado que lo recorre */
+.cc.chaos-cc.diamond .cc-foot { background:
+    linear-gradient(120deg, rgba(255,255,255,.14) 0 20%, transparent 20% 45%, rgba(255,255,255,.1) 45% 60%, transparent 60%),
+    linear-gradient(#3a2160, #170b24); }
+.cc.chaos-cc.diamond:not(.missing)::after { background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,.75) 44%, rgba(168,240,255,.6) 48%, rgba(226,196,255,.6) 52%, transparent 62%);
+  background-size: 250% 100%; animation: shine 3s ease-in-out infinite; }

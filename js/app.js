@@ -997,13 +997,20 @@
   }
 
   // Cromos de la isla del caos: se ganan al superar estos niveles por primera vez.
-  const CHAOS_CARDS = [3, 7, 15];
-  const hasChaosCard = (p, i) => (chaosData(p).best || 0) >= CHAOS_CARDS[i - 1];
+  // Cada uno más espectacular: bronce, plata, oro, épico, legendario y diamante.
+  const CHAOS_CARDS = [5, 10, 15, 25, 35, 50];
+  const CC_TIER = ['', 'bronze', 'silver', 'gold', 'epic', 'legend', 'diamond'];
+  // Antes eran 3 cromos en los niveles 3, 7 y 15: quien ya los tenía los conserva.
+  function ccOld(p) {
+    if (p.ccV !== 2) { const b = chaosData(p).best || 0; p.ccOld = [3, 7, 15].filter((L) => b >= L).length; p.ccV = 2; }
+    return p.ccOld || 0;
+  }
+  const hasChaosCard = (p, i) => (chaosData(p).best || 0) >= CHAOS_CARDS[i - 1] || ccOld(p) >= i;
   function chaosCardEl(i, p, cls, onclick) {
     const got = hasChaosCard(p, i);
-    return h(onclick ? 'button' : 'div', { class: 'cc chaos-cc ' + METALS[i] + (got ? '' : ' missing') + (cls ? ' ' + cls : ''), onclick },
+    return h(onclick ? 'button' : 'div', { class: 'cc chaos-cc ' + CC_TIER[i] + (got ? '' : ' missing') + (cls ? ' ' + cls : ''), onclick },
       h('div', { class: 'cc-top' },
-        h('span', { class: 'cc-num' }, A.img('cyclone', 'cc-cy')),
+        h('span', { class: 'cc-num' }, A.img(i === 6 ? 'gem_stone' : 'cyclone', 'cc-cy')),
         h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, i).map(() => h('i')))),
       h('div', { class: 'cc-art' }, h('span', { class: 'cc-glow' }), A.img('chaoscard_' + i, 'cc-chaos-img')),
       h('div', { class: 'cc-foot' },
@@ -1035,7 +1042,10 @@
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => openFromAlbum(n, l))))));
     if (chaosOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1))) rows.push(h('div', { class: 'album-row chaos-row' },
       h('div', { class: 'album-tag' }, A.img('cyclone', 'tiny')),
-      h('div', { class: 'album-cards' }, [1, 2, 3].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
+      h('div', { class: 'album-cards' }, [1, 2, 3].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))),
+      h('div', { class: 'album-row chaos-row chaos-row2' },
+        h('div', { class: 'album-tag' }, A.img('gem_stone', 'tiny')),
+        h('div', { class: 'album-cards' }, [4, 5, 6].map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
@@ -1125,7 +1135,7 @@
     { id: 'chaoslv', cat: 'chaos', tiers: [5, 10, 20], val: (p) => chaosBest(p) },
     { id: 'chaosstreak', cat: 'chaos', tiers: [15, 25, 40], val: (p) => (p.chaos && p.chaos.bestStreak) || 0 },
     { id: 'chaosclean', cat: 'chaos', tiers: [1, 5, 15], val: (p) => st(p, 'chaosClean') },
-    { id: 'chaoscards', cat: 'chaos', tiers: [1, 2, 3], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1)).length },
+    { id: 'chaoscards', cat: 'chaos', tiers: [2, 4, 6], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1)).length },
     { id: 'ops', cat: 'fun', tiers: [25, 50, 100], val: (p) => Object.keys(p.okOps || {}).length },
     { id: 'hundred', cat: 'fun', tiers: [1], val: B((p) => okOp(p, '10x10')) },
     { id: 'hunter24', cat: 'fun', tiers: [1], val: B((p) => ['3x8', '8x3', '4x6', '6x4'].every((k) => okOp(p, k))) },
@@ -1935,7 +1945,7 @@
       res.levelBest = chaosScore(cd, cs.L);
       res.replay = replay;
       const ci = CHAOS_CARDS.indexOf(cs.L) + 1;
-      if (ci && !replay) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
+      if (ci && !replay && ccOld(p) < ci) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
       // Los cofres solo por niveles nuevos, y como en las islas: uno cada 2-5 victorias (contador compartido).
       if (!replay && lockedAvatars(p).length > (p.chests || 0)) {
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
@@ -2002,6 +2012,9 @@
   function chaosCardCelebrate(i, medals) {
     window.Sound.fanfare();
     confetti();
+    // Los últimos cromos, con más fiesta: el de diamante, tres oleadas de confeti.
+    if (i >= 4) setTimeout(confetti, 700);
+    if (i >= 6) { setTimeout(confetti, 1400); setTimeout(() => window.Sound.fanfare(), 1200); }
     openOverlay([
       h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('ccNew')),
       chaosCardEl(i, profile(), 'big flip-in'),
