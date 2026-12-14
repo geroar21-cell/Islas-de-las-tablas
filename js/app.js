@@ -1887,7 +1887,20 @@
         h('button', { class: 'btn ghost', 'aria-label': t('chaosName'), onclick: () => showChaosHome(win ? res.L + 1 : res.L) }, A.img('cyclone', 'bi')),
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi')))));
     if (win) { window.Sound.win(); confetti(); }
-    showMedalToasts(res.medals);
+    // Cromo nuevo: la misma celebración que al conquistar una isla.
+    if (res.chaosCard) setTimeout(() => chaosCardCelebrate(res.chaosCard, res.medals), 900);
+    else showMedalToasts(res.medals);
+  }
+  function chaosCardCelebrate(i, medals) {
+    window.Sound.fanfare();
+    confetti();
+    openOverlay([
+      h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('ccNew')),
+      chaosCardEl(i, profile(), 'big flip-in'),
+      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t('ccName' + i)),
+      h('button', { class: 'btn primary' + REC, 'aria-label': t('back'), onclick: () => { closeOverlay(); showMedalToasts(medals); } }, '✔'),
+    ], 'celebrate');
+    window.Voice.say(t('ccNew'));
   }
 
   // Repaso de los fallos de una partida del caos: cada operación con su dibujo y la solución.
