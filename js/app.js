@@ -669,12 +669,35 @@
     round.ui.answerEl.textContent = round.input;
   }
 
+  // Las últimas 20 respuestas de cada tabla («1» acierto, «0» fallo): lo que le cuesta ahora, no hace meses.
+  const RECENT = 20;
+  function pushRecent(s, n, ok) {
+    s.rec = s.rec || {};
+    s.rec[n] = ((s.rec[n] || '') + (ok ? '1' : '0')).slice(-RECENT);
+  }
+  // La tabla que más se le resiste ahora: solo entre las que ya ha empezado a aprender (nivel 1 superado),
+  // con al menos 8 respuestas recientes y menos de un 80 % de aciertos.
+  function weakTable(p) {
+    const rec = (p.stats && p.stats.rec) || {};
+    let best = null;
+    range(1, 10).forEach((n) => {
+      const r = rec[n] || '';
+      if (r.length < 8 || !p.progress[n].levels[1].passed) return;
+      const ko = r.split('0').length - 1;
+      const acc = 1 - ko / r.length;
+      if (acc >= 0.8) return;
+      if (!best || acc < best.acc || (acc === best.acc && ko > best.ko)) best = { n, acc, ko };
+    });
+    return best && best.n;
+  }
+
   function recordAnswer(k, ok) {
     const p = profile();
     const s = p.stats;
     s.answers++;
     const key = round.n + 'x' + k;
     s.tbl = s.tbl || {}; const tb = s.tbl[round.n] = s.tbl[round.n] || [0, 0]; tb[ok ? 0 : 1]++;
+    pushRecent(s, round.n, ok);
     if (ok) {
       if ((!round.review || round.hard) && s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; }
       p.okOps = p.okOps || {}; p.okOps[key] = 1;
@@ -1401,22 +1424,52 @@
     if (all.length < 3) return [];
     return all.slice(0, Math.min(max || 3, all.length >= 5 ? 4 : 3)).map((x) => [x.n, x.k]);
   }
+  // Repaso de una tabla entera, en orden, sin tiempo y con la tabla a mano por si se atasca.
+  function startTableReview(n) {
+    startRound(n, profile().progress[n].levels[2].passed ? 2 : 1, { review: true, ops: range(1, 10) });
+  }
   function startHard(max) {
     const pairs = shuffle(hardPairs(profile(), max));
     if (!pairs.length) return showMap();
     startRound(pairs[0][0], 2, { review: true, hard: true, ops: pairs.map((x) => x[1]), ns: pairs.map((x) => x[0]) });
   }
   // La tortuga viene sola a proponer el repaso: al abrir el juego y luego cada 3 partidas (si ya hay un par jugadas).
-  const TURTLE_EVERY = 3;
+  const TURTLE_EVERY = 3, TABLE_EVERY = 6, TABLE_SAME = 12;
   const turtleOpened = new Set();
   function maybeTurtle(p) {
     if (!p || (p.rounds || 0) < 2) return false;
     const fresh = !turtleOpened.has(p.id);
     if (!fresh && (p.rounds || 0) - (p.turtleAt || 0) < TURTLE_EVERY) return false;
+    // Cada 6 partidas como mucho, si una tabla se le resiste, la tortuga propone repasarla entera.
+    // Si no le hace caso, esa misma tabla no se vuelve a proponer hasta 12 partidas después.
+    const rounds = p.rounds || 0;
+    const wt = weakTable(p);
+    const tn = p.tableNudge || { at: -99, n: 0 };
+    if (wt && rounds - tn.at >= TABLE_EVERY && !(wt === tn.n && rounds - tn.at < TABLE_SAME)) {
+      turtleOpened.add(p.id);
+      p.turtleAt = rounds;
+      p.tableNudge = { at: rounds, n: wt };
+      window.Store.save();
+      const msg = t('turtleTable', { name: p.name, n: wt });
+      const id = setTimeout(() => {
+        if (overlay.classList.contains('open') || !document.querySelector('.screen-map')) return;
+        window.Sound.tap();
+        openOverlay([
+          h('div', { class: 'turtle-nudge' }, A.turtle('tn-turtle', 'calm'), h('div', { class: 'tn-bubble' }, msg)),
+          h('div', { class: 'tn-ops' }, h('span', { class: 'tn-op tn-table', style: icStyle(wt) }, A.theme(wt, 'tn-theme'), '×' + wt)),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn ghost', onclick: () => { window.Sound.tap(); closeOverlay(); } }, t('notNow')),
+            h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startTableReview(wt); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
+        ], 'turtle-modal');
+        window.Voice.say(msg);
+      }, 900);
+      cleanupFns.push(() => clearTimeout(id));
+      return true;
+    }
     const pairs = hardPairs(p, 4);
     if (!pairs.length) return false;
     turtleOpened.add(p.id);
-    p.turtleAt = p.rounds || 0;
+    p.turtleAt = rounds;
     window.Store.save();
     const id = setTimeout(() => {
       if (overlay.classList.contains('open') || !document.querySelector('.screen-map')) return;
@@ -1791,6 +1844,7 @@
     s.answers++;
     const key = q.n + 'x' + q.k;
     s.tbl = s.tbl || {}; const tb = s.tbl[q.n] = s.tbl[q.n] || [0, 0]; tb[ok ? 0 : 1]++;
+    pushRecent(s, q.n, ok);
     if (ok) {
       if (s.errors[key] > 0) { flags(p).fixed = true; s.fixed = (s.fixed || 0) + 1; s.errors[key]--; if (!s.errors[key]) delete s.errors[key]; }
       p.okOps = p.okOps || {}; p.okOps[key] = 1;

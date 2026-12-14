@@ -857,6 +857,14 @@ Object.assign(window.I18N.eu, {"classMode": "Gela modua", "cmStudent": "Ikaslea 
 Object.assign(window.I18N.fr, {"classMode": "Mode classe", "cmStudent": "Je suis élève", "cmDeliver": "Remettre au maître", "cmJoin": "Rejoindre une classe", "cmTeacher": "Je suis enseignant"});
 Object.assign(window.I18N.it, {"classMode": "Modalità classe", "cmStudent": "Sono alunno", "cmDeliver": "Consegna al maestro", "cmJoin": "Entra in una classe", "cmTeacher": "Sono insegnante"});
 Object.assign(window.I18N.pt, {"classMode": "Modo turma", "cmStudent": "Sou aluno", "cmDeliver": "Entregar ao professor", "cmJoin": "Entrar numa turma", "cmTeacher": "Sou professor"});
+Object.assign(window.I18N.es, {"turtleTable": "¡{name}! La tabla del {n} se te está resistiendo un poco. ¿La repasamos en orden? Si te atascas, puedes mirar la tabla."});
+Object.assign(window.I18N.en, {"turtleTable": "{name}! The {n} times table is giving you a bit of trouble. Shall we go over it in order? If you get stuck, you can look at the table."});
+Object.assign(window.I18N.ca, {"turtleTable": "{name}! La taula del {n} se’t resisteix una mica. La repassem en ordre? Si t’encalles, pots mirar la taula."});
+Object.assign(window.I18N.gl, {"turtleTable": "{name}! A táboa do {n} estáseche resistindo un pouco. Repasámola en orde? Se te atascas, podes mirar a táboa."});
+Object.assign(window.I18N.eu, {"turtleTable": "{name}! {n}aren taula pixka bat kostatzen ari zaizu. Ordenan errepasatuko dugu? Trabatzen bazara, taulari begiratu diezaiokezu."});
+Object.assign(window.I18N.fr, {"turtleTable": "{name} ! La table de {n} te résiste un peu. On la révise dans l’ordre ? Si tu bloques, tu peux regarder la table."});
+Object.assign(window.I18N.it, {"turtleTable": "{name}! La tabellina del {n} ti sta dando un po’ di filo da torcere. La ripassiamo in ordine? Se ti blocchi, puoi guardare la tabella."});
+Object.assign(window.I18N.pt, {"turtleTable": "{name}! A tabuada do {n} está a custar-te um pouco. Revemo-la por ordem? Se ficares preso, podes ver a tabuada."});
 /* Idiomas disponibles. "voice" = prefijo de idioma de la voz del dispositivo. */
 window.LANGS = [
   { code: 'es', name: 'Español', voice: 'es', locale: 'es-ES' },
