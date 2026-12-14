@@ -1424,12 +1424,11 @@
     });
     return Object.values(best).sort((a, b) => b.sc - a.sc);
   }
-  // Entre 3 y 4 según cuántas le cuesten; con menos de 3 no hay repaso.
-  // «Mis difíciles» del mapa: como mucho 3. La tortuga puede proponer 4 si le cuestan muchas.
+  // Siempre 3 como máximo; con menos de 3 no hay repaso.
   function hardPairs(p, max) {
     const all = hardScores(p);
     if (all.length < 3) return [];
-    return all.slice(0, Math.min(max || 3, all.length >= 5 ? 4 : 3)).map((x) => [x.n, x.k]);
+    return all.slice(0, 3).map((x) => [x.n, x.k]);
   }
   // Repaso de una tabla entera, en orden, sin tiempo y con la tabla a mano por si se atasca.
   function startTableReview(n) {
@@ -1473,7 +1472,7 @@
       cleanupFns.push(() => clearTimeout(id));
       return true;
     }
-    const pairs = hardPairs(p, 4);
+    const pairs = hardPairs(p);
     if (!pairs.length) return false;
     turtleOpened.add(p.id);
     p.turtleAt = rounds;
@@ -1487,7 +1486,7 @@
         h('div', { class: 'tn-ops' }, pairs.map(([n, k]) => h('span', { class: 'tn-op' }, n + ' × ' + k))),
         h('div', { class: 'row' },
           h('button', { class: 'btn ghost', onclick: () => { window.Sound.tap(); closeOverlay(); } }, t('notNow')),
-          h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startHard(4); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
+          h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); startHard(); } }, A.turtle('bi', 'calm'), h('span', null, t('go')))),
       ], 'turtle-modal');
       window.Voice.say(t('turtleNudge', { name: p.name }));
     }, 900);
