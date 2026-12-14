@@ -8,7 +8,7 @@ window.THEMES = {
   3:  { name: 'trébol',   label: '3 hojas',    color: '#8bc34a', ink: '#5b8f22', on: '#fff' },
   4:  { name: 'coche',    label: '4 ruedas',   color: '#ec5f9c', ink: '#d2387f', on: '#fff' },
   5:  { name: 'estrella de mar', label: '5 brazos',    color: '#fdd835', ink: '#b89400', on: '#3b3428' },
-  6:  { name: 'guisantes', label: '6 guisantes',    color: '#1e7d3c', ink: '#1e7d3c', on: '#fff' },
+  6:  { name: 'huevos', label: '6 huevos',    color: '#1e7d3c', ink: '#1e7d3c', on: '#fff' },
   7:  { name: 'mariquita', label: '7 puntos',  color: '#26282b', ink: '#26282b', on: '#fff' },
   8:  { name: 'chocolate', label: '8 onzas',   color: '#8b5a2b', ink: '#8b5a2b', on: '#fff' },
   9:  { name: 'arándanos', label: '9 arándanos',   color: '#1e63d6', ink: '#1e63d6', on: '#fff' },

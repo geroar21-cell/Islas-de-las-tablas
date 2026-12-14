@@ -46,7 +46,7 @@ La voz usa las voces del dispositivo en ese idioma; si el dispositivo no tiene n
 ## Objeto de cada tabla
 
 En cada objeto se cuenta exactamente el número de la tabla, con las partes bien separadas. Para contar se usan imágenes 3D cuando muestran el número exacto (coco, bici, trébol) y dibujos propios con volumen (`js/art.js`) en el resto:
-×1 coco · ×2 ruedas de una bici roja · ×3 hojas de trébol · ×4 ruedas de un coche rosa · ×5 brazos de una estrella de mar · ×6 guisantes en su vaina · ×7 puntos de una mariquita · ×8 onzas de chocolate · ×9 arándanos en una bandeja (3 × 3) · ×10 monedas (caja de 5 + 5).
+×1 coco · ×2 ruedas de una bici roja · ×3 hojas de trébol · ×4 ruedas de un coche rosa · ×5 brazos de una estrella de mar · ×6 huevos verdes en su cartón (2 × 3) · ×7 puntos de una mariquita · ×8 onzas de chocolate · ×9 arándanos en una bandeja (3 × 3) · ×10 monedas (caja de 5 + 5).
 
 Cada isla es un pequeño mundo coherente con su objeto, con un suelo propio y los colores de su regleta:
 playa blanca con velero (×1), parque con carril bici (×2), prado (×3), carretera rosa (×4), playa dorada con sombrilla (×5),

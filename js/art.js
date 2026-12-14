@@ -1,5 +1,5 @@
 /* Dibujos propios en SVG: objetos de cada tabla, mascotas e iconos.
-   En cada objeto, lo que se cuenta (coco, ruedas, hojas, ruedas, brazos, guisantes,
+   En cada objeto, lo que se cuenta (coco, ruedas, hojas, ruedas, brazos, huevos,
    puntos, onzas, arándanos, monedas) es exactamente el número de la tabla. */
 (function () {
   const svg = (vb, body, cls) =>
@@ -85,15 +85,11 @@
       }).join('')).join('') +
       '<circle cx="45.5" cy="50" r="2.4" fill="#5a3b00"/><circle cx="54.5" cy="50" r="2.4" fill="#5a3b00"/>' +
       '<path d="M46 56 Q50 59.5 54 56" stroke="#5a3b00" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
-    6: // vaina abierta con 6 guisantes
-      '<ellipse cx="50" cy="90" rx="38" ry="4.5" fill="rgba(0,0,0,.12)"/>' +
-      '<path d="M4 58 C16 18 78 10 97 34 C92 76 34 94 4 58Z" fill="url(#gPod)"/>' +
-      '<path d="M11 56 C26 28 74 22 90 36 C84 66 38 78 11 56Z" fill="url(#gPodIn)"/>' +
-      [[18.5, 55], [31.5, 51], [44.5, 47.8], [57.5, 45.4], [70.5, 43.6], [83.5, 42]].map(([x, y]) =>
-        '<circle cx="' + x + '" cy="' + y + '" r="6" fill="url(#gPea)" stroke="#145a2a" stroke-width="1.1"/><ellipse cx="' + (x - 2) + '" cy="' + (y - 2.4) + '" rx="2" ry="1.3" fill="#fff" opacity=".75"/>').join('') +
-      '<path d="M10 64 C34 84 74 76 92 46" stroke="#7fd08c" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-      '<path d="M4 58 C-1 48 2 38 10 33" stroke="#1b6b34" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
-      '<path d="M7 54 Q0 42 9 32 Q13 44 7 54Z" fill="#2e9a4f"/>',
+    6: // cartón con 6 huevos verdes (2 filas de 3)
+      '<ellipse cx="50" cy="90" rx="44" ry="4.5" fill="rgba(0,0,0,.12)"/>' +
+      '<rect x="4" y="30" width="92" height="56" rx="12" fill="#d9d4cb" stroke="#b9b2a6" stroke-width="2"/>' +
+      [[22, 46], [50, 46], [78, 46], [22, 70], [50, 70], [78, 70]].map(([x, y]) =>
+        '<ellipse cx="' + x + '" cy="' + y + '" rx="11" ry="13" fill="#3e8e41" stroke="#2a6b2d" stroke-width="1.2"/><ellipse cx="' + (x - 4) + '" cy="' + (y - 5) + '" rx="3.2" ry="2.2" fill="#fff" opacity=".5"/>').join(''),
     7: // mariquita de 7 puntos negros
       '<ellipse cx="50" cy="94" rx="30" ry="4" fill="rgba(0,0,0,.12)"/>' +
       '<g stroke="#26282b" stroke-width="2.2" fill="none" stroke-linecap="round"><path d="M45 16 Q40 7 33 8"/><path d="M55 16 Q60 7 67 8"/></g>' +
