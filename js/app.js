@@ -1369,8 +1369,6 @@
     return true;
   }
   function showHardResult(r, errors, medals) {
-    const p = profile();
-    const more = hardPairs(p).length >= 3;
     screen(h('div', { class: 'screen screen-result hard-result' },
       h('div', { class: 'result-head' }, A.turtle('head-obj', 'calm'), h('span', null, t('hardTitle'))),
       h('div', { class: 'result-line' },
@@ -1378,8 +1376,8 @@
         errors.length ? h('span', { class: 'chip bad' }, '✖ ' + errors.length) : null),
       mascot('turtle', errors.length ? t('turtleCalm') : t('hardDone'), { pose: errors.length ? 'talk' : 'party' }),
       h('div', { class: 'actions' },
-        more ? h('button', { class: 'btn primary' + REC, onclick: () => startHard() }, A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('retry'))) : null,
-        h('button', { class: 'btn' + (more ? ' ghost' : ' primary' + REC), 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
+        // Ya se ha hecho el repaso: sin «Otra vez» y sin resaltar nada.
+        h('button', { class: 'btn primary', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi'), h('span', { class: 'lbl' }, t('map'))))));
     if (!errors.length) window.Sound.win();
     showMedalToasts(medals);
   }
