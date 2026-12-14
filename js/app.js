@@ -1295,7 +1295,8 @@
       if (!(n >= 1 && n <= 10 && k >= 1 && k <= 10)) return;
       const tm = times[key] || 0;
       const slow = med && tm >= 3000 && tm >= med * 1.5 ? tm / med - 1 : 0;
-      const sc = (err[key] || 0) * 1.5 + slow * 2;
+      // Los fallos van siempre por delante; las lentas solo rellenan si faltan.
+      const sc = (err[key] || 0) * 100 + Math.min(slow, 10);
       if (sc <= 0) return;
       const id = Math.min(n, k) + 'x' + Math.max(n, k); // 7 × 8 y 8 × 7 cuentan como la misma
       if (!best[id] || best[id].sc < sc) best[id] = { n, k, sc };

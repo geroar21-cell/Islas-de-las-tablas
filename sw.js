@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-684b81aec7';
+const CACHE = 'islas-60bf531560';
 const FILES = [
   './',
   'index.html',
