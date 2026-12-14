@@ -1378,6 +1378,8 @@ body.calm .cpath-funnel { animation: none; }
 body.calm .cstone .cs-av { animation: none; }
 .chaos-hero { margin-bottom: -6px; }
 @media (max-width: 520px) {
+  /* En el móvil, el objetivo y «¡A jugar!» arriba; el camino de niveles, debajo. */
+  .chaos-side { order: -1; }
   .cpath { width: 300px; height: 400px; }
   .cpath-funnel { width: 260px; }
   .csky-swirl { width: 420px; height: 420px; margin: -210px 0 0 -210px; }

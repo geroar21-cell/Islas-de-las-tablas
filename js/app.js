@@ -1455,10 +1455,11 @@
           h('div', { class: 'cg-txt' }, A.img('bullseye', 'tiny'), t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) })),
           h('div', { class: 'cg-lives' + (cfg.lives < 3 ? ' few' : ''), 'aria-label': t('lives') + ': ' + cfg.lives }, range(1, cfg.lives).map(() => A.img('red_heart', 'heart'))),
           sc ? h('div', { class: 'cg-best' }, A.img('trophy', 'tiny'), h('span', null, t('levelBest')), scoreEl(sc)) : null),
+        // El botón de jugar va justo debajo del objetivo, sin tener que bajar.
+        h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')),
         cd.best || cd.bestStreak ? h('div', { class: 'chaos-recs' },
           h('span', { class: 'chip' }, A.img('trophy', 'chip-icon'), t('chaosBest') + ': ', h('b', null, cd.best)),
           h('span', { class: 'chip' }, A.img('fire', 'chip-icon'), t('chaosBestStreak') + ': ', h('b', null, cd.bestStreak || 0))) : null,
-        h('button', { class: 'btn primary big-go' + REC, onclick: () => startChaos(sel) }, t('go')),
         cd.level > 1 ? h('div', { class: 'chaos-tip' }, t('chaosReplayTip')) : null);
     };
     const pick = (n) => {
