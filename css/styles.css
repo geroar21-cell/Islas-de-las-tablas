@@ -1847,3 +1847,25 @@ body.calm .cstone .cs-card { animation: none; }
   75% { transform: translate3d(-50%, -16px, 0) scale(1.14); }
   100% { transform: translate3d(-50%, -6px, 0) scale(1); opacity: 1; } }
 body.calm .chest-stage { transition: none; }
+
+/* v56: puntitos de cada isla con el color de su medalla; botón de la tabla más visible; tabla más grande en ordenador */
+.island .pip.on { box-shadow: 0 0 0 2px #fff, 0 1px 3px rgba(0, 0, 0, .25); }
+.island .pip.m1.on { background: radial-gradient(circle at 35% 30%, #f6c79a, #c77b3e 55%, #8f4f22); }
+.island .pip.m2.on { background: radial-gradient(circle at 35% 30%, #ffffff, #b9c2cc 55%, #7d8894); }
+.island .pip.m3.on { background: radial-gradient(circle at 35% 30%, #fff3b0, #f2c230 55%, #b98a0c); }
+.table-btn.in-game { padding: 4px; }
+.table-btn.in-game .tb-grid { min-width: 42px; height: 42px; font-size: 18px; border-radius: 12px; }
+@media (min-width: 720px) {
+  .table-btn.in-game { padding: 5px 16px 5px 5px; gap: 10px; font-size: 18px; }
+  .table-btn.in-game .tb-lbl { display: inline; }
+  .table-btn.in-game .tb-grid { min-width: 46px; height: 46px; font-size: 20px; }
+}
+@media (min-width: 900px) and (min-height: 700px) {
+  .table-modal .trow { font-size: 25px; padding-top: 3px; padding-bottom: 3px; }
+  .table-modal .trow .tr { font-size: 28px; }
+  .table-modal .ttable { width: min(400px, 100%); }
+}
+@media (min-width: 900px) and (min-height: 880px) {
+  .table-modal .trow { font-size: 27px; padding-top: 6px; padding-bottom: 6px; }
+  .table-modal .trow .tr { font-size: 30px; }
+}

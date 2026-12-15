@@ -148,13 +148,23 @@
   function fitVisual() {
     const v = document.querySelector('.visual-slot .visual');
     if (!v) return;
-    v.style.zoom = '';
+    v.style.zoom = ''; v.style.flexWrap = ''; v.style.maxWidth = '';
+    let z = 1;
+    // En pantallas anchas, con muchos grupos, mejor una sola fila (algo más pequeña) que dos filas que luego
+    // hay que encoger muchísimo para que quepa el teclado.
+    const slot = v.parentElement;
+    if (window.innerWidth >= 760 && v.children.length > 3 && slot) {
+      v.style.flexWrap = 'nowrap'; v.style.maxWidth = 'none';
+      const zw = (slot.clientWidth - 8) / v.scrollWidth;
+      if (zw >= 0.55) { z = Math.min(1, zw); if (z < 1) v.style.zoom = z.toFixed(3); }
+      else { v.style.flexWrap = ''; v.style.maxWidth = ''; }
+    }
     const scr = v.closest('.screen');
     // offsetHeight ignora transformaciones (animaciones), así no se encoge por un rebote pasajero.
     const over = (scr ? scr.offsetHeight : document.documentElement.scrollHeight) - window.innerHeight;
     if (over <= 0) return;
     const hgt = v.getBoundingClientRect().height;
-    if (hgt > 0) v.style.zoom = Math.max(0.45, (hgt - over - 6) / hgt).toFixed(3);
+    if (hgt > 0) v.style.zoom = Math.max(0.45, z * (hgt - over - 6) / hgt).toFixed(3);
   }
   window.addEventListener('resize', () => fitVisual());
 
@@ -281,7 +291,7 @@
     const islands = range(1, 10).map((n) => {
       const pr = p.progress[n];
       const th = window.THEMES[n];
-      const pips = [1, 2, 3].map((l) => h('i', { class: 'pip' + (pr.levels[l].passed ? ' on' : '') }));
+      const pips = [1, 2, 3].map((l) => h('i', { class: 'pip m' + l + (pr.levels[l].passed ? ' on' : '') }));
       return h('button', {
         class: 'island' + (pr.conquered ? ' conquered' : '') + (pr.visited ? ' visited' : '') + (n === recIsland ? REC : ''),
         style: icStyle(n),
