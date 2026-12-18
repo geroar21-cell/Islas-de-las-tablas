@@ -1617,10 +1617,9 @@
     const cd = chaosData(p, 'h');
     const co = crystalOpen(p);
     const cc = co ? chaosData(p, 'c') : null;
-    const sub = t('isleHurricane') + ' · ' + t('chaosLevel', { n: cd.level }) + (co ? '  ·  ' + t('isleCrystal') + ' · ' + t('chaosLevel', { n: cc.level }) : '');
     return h('button', { class: 'chaos-btn' + (co ? ' two' : '') + (cd.best && (!co || cc.intro2) ? '' : REC), onclick: () => { window.Sound.tap(); showChaosPick(); } },
       h('span', { class: 'cb-arts' }, chaosArt('cb-art', 'h'), co ? chaosArt('cb-art cb-art2', 'c') : null),
-      h('span', { class: 'cb-txt' }, h('b', null, t('chaosIslands')), h('small', null, sub)),
+      h('span', { class: 'cb-txt' }, h('b', null, t('chaosIslands'))),
       h('span', { class: 'cb-go' }, '➜'));
   }
   // Elegir isla: Huracán o Cristal (esta con candado hasta el nivel 10 del Huracán).
