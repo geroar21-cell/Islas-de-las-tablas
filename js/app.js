@@ -1009,7 +1009,17 @@
 
   // Cromos de la isla del caos: se ganan al superar estos niveles por primera vez.
   // Cada uno más espectacular: bronce, plata, oro, épico, legendario y diamante.
-  const CHAOS_CARDS = [5, 10, 15, 25, 35, 50];
+  const CHAOS_CARDS = [5, 10, 20, 30, 40, 50];
+  // Antes los cromos iban en 5, 10, 15, 25, 35 y 50: quien ya los tenía los conserva (se anota una sola vez por isla).
+  const CC_V2 = [5, 10, 15, 25, 35, 50];
+  function ccKept(p, k) {
+    p.ccKeep = p.ccKeep || {};
+    if (p.ccKeep[k] == null) {
+      const b = chaosData(p, k).best || 0;
+      p.ccKeep[k] = Math.max(CC_V2.filter((L) => b >= L).length, k === 'h' ? ccOld(p) : 0);
+    }
+    return p.ccKeep[k];
+  }
   const CC_TIER = ['', 'bronze', 'silver', 'gold', 'epic', 'legend', 'diamond'];
   // Antes eran 3 cromos en los niveles 3, 7 y 15: quien ya los tenía los conserva.
   function ccOld(p) {
@@ -1019,7 +1029,7 @@
   // Los cromos del Huracán y los de Cristal: mismos niveles; los del Huracán respetan los antiguos.
   function hasChaosCard(p, i, isle) {
     const k = isleOf(isle);
-    return (chaosData(p, k).best || 0) >= CHAOS_CARDS[i - 1] || (k === 'h' && ccOld(p) >= i);
+    return (chaosData(p, k).best || 0) >= CHAOS_CARDS[i - 1] || ccKept(p, k) >= i;
   }
   function chaosCardEl(i, p, cls, onclick, isle) {
     const k = isleOf(isle);
@@ -1547,7 +1557,7 @@
      3 vidas y un tiempo para conseguir X aciertos. Los niveles no se acaban: cada uno pide algo más
      y, a partir del nivel 7, aparecen preguntas con hueco (7 × _ = 56). */
   let chaos = null;
-  // Dos islas del caos: 'h' = Huracán (la de siempre, datos en p.chaos) y 'c' = Cristal (del revés, en p.crystal).
+  // Nuevo mundo, dos islas: 'h' = Isla del Caos (la de siempre, datos en p.chaos) y 'c' = Cristal (del revés, en p.crystal).
   let chaosIsle = 'h';
   const isleOf = (isle) => isle || chaosIsle;
   function chaosData(p, isle) {
@@ -1556,8 +1566,9 @@
     return p[k];
   }
   const chaosOpen = (p) => conqueredCount(p) >= 10;
-  const CRYSTAL_AT = 10;
-  const crystalOpen = (p) => chaosOpen(p) && ((p.chaos && p.chaos.best) || 0) >= CRYSTAL_AT;
+  const CRYSTAL_AT = 15;
+  // Quien ya la abrió (cuando se abría en el nivel 10) la conserva.
+  const crystalOpen = (p) => chaosOpen(p) && (((p.chaos && p.chaos.best) || 0) >= CRYSTAL_AT || !!(p.crystal && (p.crystal.best || p.crystal.intro)));
   const isleName = (isle) => t(isleOf(isle) === 'c' ? 'isleCrystal' : 'isleHurricane');
   const isleImg = (isle) => (isleOf(isle) === 'c' ? 'isle_crystal' : 'isle_chaos');
   const isleIcon = (isle) => (isleOf(isle) === 'c' ? 'gem_stone' : 'cyclone');
@@ -1617,32 +1628,47 @@
     const cd = chaosData(p, 'h');
     const co = crystalOpen(p);
     const cc = co ? chaosData(p, 'c') : null;
-    return h('button', { class: 'chaos-btn' + (co ? ' two' : '') + (cd.best && (!co || cc.intro2) ? '' : REC), onclick: () => { window.Sound.tap(); showChaosPick(); } },
+    return h('button', { class: 'chaos-btn' + (co ? ' two' : '') + (cd.best && (!co || cc.intro2) ? '' : REC), onclick: () => { window.Sound.tap(); cloudWipe('l', showNewWorld); } },
       h('span', { class: 'cb-arts' }, chaosArt('cb-art', 'h'), co ? chaosArt('cb-art cb-art2', 'c') : null),
       h('span', { class: 'cb-txt' }, h('b', null, t('chaosIslands'))),
       h('span', { class: 'cb-go' }, '➜'));
   }
-  // Elegir isla: Huracán o Cristal (esta con candado hasta el nivel 10 del Huracán).
-  function showChaosPick() {
+  // Nubes que cruzan la pantalla para viajar entre mundos: hacia la izquierda al ir al Nuevo mundo,
+  // hacia la derecha al volver. A mitad de camino, cuando tapan todo, cambia la pantalla. Tocar la salta.
+  function cloudWipe(dir, swap) {
+    if (isCalm()) { swap(); return; }
+    let done = false;
+    const go = () => { if (!done) { done = true; swap(); } };
+    const w = h('div', { class: 'cloud-wipe to-' + dir, 'aria-hidden': 'true' },
+      [1, 2, 3, 4, 5, 6, 7].map((i) => h('span', { class: 'cw-c c' + i }, A.img('cloud'))));
+    w.addEventListener('click', () => { go(); w.remove(); });
+    document.body.appendChild(w);
+    window.Sound.pop();
+    setTimeout(go, 620);
+    setTimeout(() => w.remove(), 1300);
+  }
+  // Nuevo mundo: un mar al atardecer con la Isla del Caos y la de Cristal (esta con candado hasta el nivel 15 de la del Caos).
+  function showNewWorld() {
     const p = profile();
     const co = crystalOpen(p);
-    const card = (isle) => {
-      const cd = chaosData(p, isle);
-      const locked = isle === 'c' && !co;
-      const isNew = isle === 'c' && co && !cd.intro2;
-      return h(locked ? 'div' : 'button', { class: 'isle-pick' + (isle === 'c' ? ' crystal' : '') + (locked ? ' locked' : '') + (isNew ? REC : ''),
-        onclick: locked ? null : () => { window.Sound.tap(); closeOverlay(); showChaosHome(null, isle); } },
+    const isle = (k) => {
+      const cd = chaosData(p, k);
+      const locked = k === 'c' && !co;
+      const isNew = k === 'c' && co && !cd.intro2;
+      return h(locked ? 'div' : 'button', { class: 'nw-isle nw-' + k + (locked ? ' locked' : '') + (isNew ? ' is-new' : ''),
+        'aria-label': isleName(k),
+        onclick: locked ? null : () => { window.Sound.tap(); showChaosHome(null, k); } },
         isNew ? h('span', { class: 'ip-new' }, t('isleNew')) : null,
-        chaosArt('ip-art', isle),
-        locked ? A.img('locked', 'ip-lock') : null,
-        h('b', { class: 'ip-name' }, isleName(isle)),
-        h('small', { class: 'ip-sub' }, locked ? t('crystalLocked') : t('chaosLevel', { n: cd.level })));
+        h('span', { class: 'nw-art' }, A.img(isleImg(k), 'nw-img'), locked ? A.img('locked', 'nw-lock') : null),
+        h('span', { class: 'nw-tag' }, h('b', null, isleName(k)),
+          h('small', null, locked ? t('crystalLocked') : t('chaosLevel', { n: cd.level }))));
     };
-    openOverlay([
-      h('div', { class: 'modal-title' }, A.img('cyclone', 'title-icon'), t('chaosIslands')),
-      h('div', { class: 'isle-picks' }, card('h'), card('c')),
-      h('button', { class: 'btn ghost', 'aria-label': t('back'), onclick: closeOverlay }, '✖'),
-    ], 'chaos-pick-modal');
+    screen(h('div', { class: 'screen screen-nw' },
+      h('div', { class: 'nw-sky', 'aria-hidden': 'true' }, h('span', { class: 'nw-sun' }), h('span', { class: 'nw-glow' }),
+        A.img('cloud', 'nw-cloud n1'), A.img('cloud', 'nw-cloud n2')),
+      topBar(() => cloudWipe('r', showMap)),
+      h('h2', { class: 'nw-title' }, t('chaosIslands')),
+      h('div', { class: 'nw-sea' }, isle('h'), isle('c'))));
   }
   function showCrystalIntro() {
     const p = profile();
@@ -1691,7 +1717,9 @@
   const CP_W = 340, CP_STEP = 66, CP_BASE = 60, CP_TOP = 70;
   function chaosPath(cd, p, sel, onPick) {
     const L = cd.level;
-    const N = L + 4;
+    // El camino llega al menos hasta el próximo cromo, para que se vea el objetivo.
+    const nextCard = CHAOS_CARDS.find((x, i) => !hasChaosCard(p, i + 1));
+    const N = Math.max(L + 4, nextCard || 0);
     const H = CP_BASE + (N - 1) * CP_STEP + CP_TOP;
     const pts = range(1, N).map((n) => {
       const j = n - 1;
@@ -1724,14 +1752,15 @@
       return h(can ? 'button' : 'div', {
         class: 'cstone ' + st + (q.n === sel ? ' sel' : ''), 'data-n': q.n,
         'aria-label': can ? t('chaosLevel', { n: q.n }) : null,
-        style: { left: q.x + 'px', top: q.y + 'px', opacity: ahead >= 3 ? (ahead === 3 ? 0.7 : 0.4) : 1 },
+        style: { left: q.x + 'px', top: q.y + 'px', opacity: CHAOS_CARDS.includes(q.n) && q.n > L ? 1 : ahead >= 3 ? (ahead === 3 ? 0.7 : 0.4) : 1 },
         onclick: can ? () => onPick(q.n) : null },
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
         sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
         st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:' + (chaosIsle === 'c' ? '#2f8fc9' : '#6b3fd6') }, A.avatar(p.avatar)) : null,
         // En la piedra que da un cromo, una cartita (si aún no lo tiene).
-        CHAOS_CARDS.includes(q.n) && !hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1) ? A.img('flower_playing_cards', 'cs-card') : null);
+        CHAOS_CARDS.includes(q.n) && !hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1)
+          ? h('span', { class: 'cs-cc ' + CC_TIER[CHAOS_CARDS.indexOf(q.n) + 1] }, A.img((chaosIsle === 'c' ? 'crystalcard_' : 'chaoscard_') + (CHAOS_CARDS.indexOf(q.n) + 1))) : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
@@ -1741,7 +1770,14 @@
     const wrap = h('div', { class: 'cpath-wrap' }, sc, A.img(isleImg(), 'cpath-base'));
     // Centrar en el nivel actual (algo por debajo de la mitad, para ver lo que viene).
     const cur = pts[(sel || L) - 1];
-    requestAnimationFrame(() => { sc.scrollTop = Math.max(0, cur.y - sc.clientHeight * 0.58); });
+    const card = nextCard ? pts[nextCard - 1] : null;
+    requestAnimationFrame(() => {
+      const hgt = sc.clientHeight;
+      let top = cur.y - hgt * 0.58;
+      // Si el próximo cromo está cerca, se sube lo justo para verlo sin perder de vista la piedra actual.
+      if (card) top = Math.max(cur.y - hgt + 90, Math.min(top, card.y - 60));
+      sc.scrollTop = Math.max(0, top);
+    });
     return wrap;
   }
   function showChaosHome(sel, isle) {
@@ -1787,7 +1823,7 @@
     fillSide();
     screen(h('div', { class: 'screen screen-chaos' + isleCls() },
       chaosSky(false),
-      topBar(showMap),
+      topBar(showNewWorld),
       h('div', { class: 'chaos-hero' },
         h('h2', { class: 'chaos-title' }, isleName()),
         chaosIsle === 'h' ? h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))
@@ -2057,7 +2093,7 @@
       res.levelBest = chaosScore(cd, cs.L);
       res.replay = replay;
       const ci = CHAOS_CARDS.indexOf(cs.L) + 1;
-      if (ci && !replay && (chaosIsle === 'c' || ccOld(p) < ci)) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
+      if (ci && !replay && ccKept(p, chaosIsle) < ci) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
       // Los cofres solo por niveles nuevos, y como en las islas: uno cada 2-5 victorias (contador compartido).
       if (!replay && lockedAvatars(p).length > (p.chests || 0)) {
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);

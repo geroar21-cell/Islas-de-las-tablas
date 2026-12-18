@@ -1917,3 +1917,88 @@ body.calm .chest-stage { transition: none; }
 .cc.chaos-cc.crystal-cc.diamond .cc-foot { background: linear-gradient(#1d5578, #0a1e2d); }
 .album-row.chaos-row.crystal-row { background: linear-gradient(135deg, #12354d, #081722); }
 .album-row.chaos-row.crystal-row .album-tag { background: #1f5f86; }
+
+/* v58: Nuevo mundo — mar al atardecer con las dos islas, y nubes que cruzan para viajar entre mundos */
+.screen-nw { position: relative; isolation: isolate; background: none; }
+.nw-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: linear-gradient(180deg, #ffd6a5 0%, #ffb7a1 20%, #f3a6c4 34%, #c9a0dc 42%,
+    #9b8fd6 44%, #7f86cf 60%, #5f74b8 80%, #4a62a3 100%); }
+.nw-sky::after { content: ''; position: absolute; left: 0; right: 0; top: 44%; bottom: 0; opacity: .35;
+  background: repeating-linear-gradient(176deg, transparent 0 22px, rgba(255, 220, 200, .55) 22px 24px, transparent 24px 46px);
+  animation: nw-waves 7s linear infinite; }
+@keyframes nw-waves { to { background-position: 0 46px; } }
+.nw-sun { position: absolute; left: 50%; top: 44%; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%;
+  background: radial-gradient(circle, #fff6c8 0%, #ffd36b 45%, #ff9f6b 75%, rgba(255, 140, 100, 0) 76%);
+  clip-path: inset(0 0 50% 0); filter: drop-shadow(0 0 30px rgba(255, 190, 110, .8)); }
+.nw-glow { position: absolute; left: 50%; top: 44%; width: 90px; height: 56%; transform: translateX(-50%); opacity: .55;
+  background: repeating-linear-gradient(180deg, rgba(255, 214, 120, .9) 0 6px, transparent 6px 16px);
+  -webkit-mask: linear-gradient(#000, transparent 80%); mask: linear-gradient(#000, transparent 80%); }
+.nw-cloud { position: absolute; width: 200px; height: 130px; opacity: .7; filter: sepia(.5) hue-rotate(-20deg) saturate(1.4) brightness(1.05);
+  animation: csky-drift 30s ease-in-out infinite alternate; }
+.nw-cloud img { width: 100%; height: 100%; }
+.nw-cloud.n1 { left: -40px; top: 90px; }
+.nw-cloud.n2 { right: -50px; top: 180px; width: 160px; height: 105px; animation-duration: 38s; animation-direction: alternate-reverse; }
+.nw-title { margin: 6px 0 0; text-align: center; font-size: 34px; font-weight: 900; color: #fff;
+  text-shadow: 0 2px 0 #b56a8f, 0 4px 14px rgba(120, 50, 100, .35); }
+.nw-sea { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 6vw; margin-top: 18vh; padding-bottom: 30px; flex-wrap: wrap; }
+.nw-isle { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; padding: 0; background: none;
+  font: inherit; cursor: pointer; animation: nw-bob 4s ease-in-out infinite; }
+.nw-isle.nw-c { animation-delay: -2s; }
+@keyframes nw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.nw-art { position: relative; display: block; width: 280px; }
+.nw-art .nw-img, .nw-art .nw-img img { width: 100%; height: auto; display: block; filter: drop-shadow(0 14px 14px rgba(40, 30, 90, .35)); }
+.nw-isle.locked { cursor: default; }
+.nw-isle.locked .nw-img { filter: grayscale(.85) brightness(.85) opacity(.7); }
+.nw-art .nw-lock { position: absolute; left: 50%; top: 38%; width: 64px; height: 64px; transform: translate(-50%, -50%); }
+.nw-tag { display: flex; flex-direction: column; align-items: center; margin-top: -14px; padding: 7px 18px; border-radius: 18px; color: #fff; line-height: 1.15;
+  background: linear-gradient(135deg, #8a5cff, #5b34c4); box-shadow: 0 4px 0 #3f2490, 0 8px 18px rgba(40, 20, 90, .3); }
+.nw-c .nw-tag { background: linear-gradient(135deg, #6cc8f2, #2a86c0); box-shadow: 0 4px 0 #1b5f8c, 0 8px 18px rgba(20, 60, 100, .3); }
+.nw-isle.locked .nw-tag { background: #eef1f4; color: #6f7d88; box-shadow: 0 4px 0 #cfd7dd; }
+.nw-tag b { font-size: 20px; font-weight: 900; }
+.nw-tag small { font-size: 14px; font-weight: 800; opacity: .9; max-width: 220px; text-align: center; }
+.nw-isle .ip-new { top: 8px; right: 20px; z-index: 2; }
+.nw-isle.rec .nw-tag { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .nw-title { font-size: 28px; }
+  .nw-sea { flex-direction: column; align-items: center; gap: 4px; margin-top: 8px; }
+  .nw-art { width: 230px; }
+  .nw-isle.nw-h { align-self: flex-start; margin-left: 4%; }
+  .nw-isle.nw-c { align-self: flex-end; margin-right: 4%; }
+}
+body.calm .nw-isle, body.calm .nw-cloud, body.calm .nw-sky::after { animation: none; }
+
+.cloud-wipe { position: fixed; inset: 0; z-index: 200; pointer-events: auto; overflow: hidden; }
+.cloud-wipe .cw-c { position: absolute; width: 90vmax; height: 60vmax; }
+.cloud-wipe .cw-c img { width: 100%; height: 100%; filter: drop-shadow(0 10px 20px rgba(90, 80, 140, .25)); }
+.cloud-wipe .c1 { top: -25vmax; } .cloud-wipe .c2 { top: -5vmax; } .cloud-wipe .c3 { top: 15vmax; }
+.cloud-wipe .c4 { top: 35vmax; } .cloud-wipe .c5 { top: 55vmax; } .cloud-wipe .c6 { top: 5vmax; } .cloud-wipe .c7 { top: 40vmax; }
+.cloud-wipe.to-l .cw-c { left: 100%; animation: cw-left 1.25s cubic-bezier(.45, .05, .55, .95) forwards; }
+.cloud-wipe.to-r .cw-c { right: 100%; animation: cw-right 1.25s cubic-bezier(.45, .05, .55, .95) forwards; }
+.cloud-wipe .c2, .cloud-wipe .c5 { animation-delay: .06s !important; }
+.cloud-wipe .c6, .cloud-wipe .c7 { animation-delay: .12s !important; width: 70vmax; height: 46vmax; }
+@keyframes cw-left { to { transform: translateX(calc(-100vw - 100%)); } }
+@keyframes cw-right { to { transform: translateX(calc(100vw + 100%)); } }
+/* v58b: sol en semicírculo, reflejo suave, etiqueta «¡Nueva!» */
+.nw-sun { width: 170px; height: 85px; margin: -85px 0 0 -85px; border-radius: 85px 85px 0 0; clip-path: none; filter: none;
+  background: radial-gradient(circle at 50% 100%, #fff6c8 0%, #ffd36b 50%, #ff9f6b 100%);
+  box-shadow: 0 0 40px 12px rgba(255, 190, 110, .55); }
+.nw-glow { width: 150px; opacity: .5; filter: blur(2px);
+  background: linear-gradient(180deg, rgba(255, 220, 140, .95), rgba(255, 190, 130, 0) 85%);
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 5px, rgba(0, 0, 0, .25) 5px 13px); mask: repeating-linear-gradient(180deg, #000 0 5px, rgba(0, 0, 0, .25) 5px 13px); }
+.nw-tag b, .nw-tag small { color: inherit; }
+.nw-isle .ip-new { position: absolute; top: 4px; right: 18px; z-index: 2; background: #ff6b4a; color: #fff; font-weight: 900; font-size: 15px;
+  padding: 4px 12px; border-radius: 12px; box-shadow: 0 2px 0 #c84a2e; animation: nw-new 1.6s ease-in-out infinite; }
+@keyframes nw-new { 50% { transform: scale(1.1); } }
+.nw-isle.is-new .nw-tag { box-shadow: 0 4px 0 #1b5f8c, 0 0 0 3px #fff, 0 0 18px 6px rgba(255, 255, 255, .6); }
+body.calm .nw-isle .ip-new { animation: none; }
+/* v59: en la piedra de cada cromo, el propio cromo en pequeño (con el borde de su metal), para ver el objetivo */
+.cstone .cs-cc { position: absolute; left: 50%; bottom: calc(100% + 4px); width: 34px; height: 46px; transform: translateX(-50%); border-radius: 6px; overflow: hidden;
+  border: 3px solid #c27a3e; background: radial-gradient(circle at 50% 55%, #7b3fc4, #120818); box-shadow: 0 3px 6px rgba(0, 0, 0, .35); animation: cs-cc 2.2s ease-in-out infinite; }
+.cstone .cs-cc img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+.cstone .cs-cc.silver { border-color: #b9c4cf; } .cstone .cs-cc.gold { border-color: #f2c230; }
+.cstone .cs-cc.epic { border-color: #f0c419; box-shadow: 0 0 10px rgba(200, 120, 255, .8); }
+.cstone .cs-cc.legend { border-color: #ffd54a; box-shadow: 0 0 12px rgba(255, 200, 90, .9); }
+.cstone .cs-cc.diamond { border-color: #e9f6ff; box-shadow: 0 0 14px rgba(170, 235, 255, .95); }
+.crystal .cstone .cs-cc { background: radial-gradient(circle at 50% 55%, #4fb3e8, #081722); }
+@keyframes cs-cc { 50% { transform: translateX(-50%) translateY(-4px) rotate(-4deg); } }
+body.calm .cstone .cs-cc { animation: none; }
