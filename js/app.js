@@ -1815,9 +1815,10 @@
       const a = swap ? k : n;
       const b = swap ? n : k;
       if (chaosIsle === 'c') {
-        // Cristal, del revés: 7 × ? = 56, ? × 8 = 48 o 56 ÷ 7 = ? (el primer hueco, desde el nivel 3).
-        const r = Math.random();
-        const g = r < 0.36 ? 3 : cs.L >= 3 && r < 0.68 ? 1 : 2;
+        // Cristal, del revés: primero solo multiplicaciones con hueco (7 × ? = 56; ? × 8 = 48 desde el nivel 3).
+        // La división (56 ÷ 7 = ?) entra en el nivel 10 con un 15 % y sube poco a poco hasta un tercio (nivel 25).
+        const divP = cs.L < 10 ? 0 : Math.min(0.33, 0.15 + ((cs.L - 10) * 0.18) / 15);
+        const g = Math.random() < divP ? 3 : cs.L >= 3 && Math.random() < 0.5 ? 1 : 2;
         return { n, k, a, b, c: n * k, gap: g, ans: g === 1 ? a : b };
       }
       let gap = 0; // 0 = falta el resultado; 1 = falta el primer número; 2 = falta el segundo; 3 = división (c ÷ a)
