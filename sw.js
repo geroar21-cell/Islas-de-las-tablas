@@ -1,6 +1,6 @@
 /* Service worker: guarda el juego para que funcione sin internet.
    Generado por tools/build-sw.py (no editar a mano). */
-const CACHE = 'islas-8b7db26cd7';
+const CACHE = 'islas-d69676bb99';
 const FILES = [
   './',
   'index.html',
@@ -30,6 +30,10 @@ const FILES = [
   'img/ach_consec.webp',
   'img/ach_correct.webp',
   'img/ach_crown.webp',
+  'img/ach_crystalcards.webp',
+  'img/ach_crystalclean.webp',
+  'img/ach_crystallv.webp',
+  'img/ach_crystalstreak.webp',
   'img/ach_days.webp',
   'img/ach_early.webp',
   'img/ach_explorer.webp',
@@ -153,6 +157,12 @@ const FILES = [
   'img/crescent_moon.webp',
   'img/crocodile.webp',
   'img/crown.webp',
+  'img/crystalcard_1.webp',
+  'img/crystalcard_2.webp',
+  'img/crystalcard_3.webp',
+  'img/crystalcard_4.webp',
+  'img/crystalcard_5.webp',
+  'img/crystalcard_6.webp',
   'img/cucumber.webp',
   'img/cyclone.webp',
   'img/deciduous_tree.webp',
@@ -238,6 +248,7 @@ const FILES = [
   'img/isle_8.webp',
   'img/isle_9.webp',
   'img/isle_chaos.webp',
+  'img/isle_crystal.webp',
   'img/kangaroo.webp',
   'img/koala.webp',
   'img/lady_beetle.webp',
@@ -253,6 +264,7 @@ const FILES = [
   'img/medal3d_silver.webp',
   'img/medal_chaos.webp',
   'img/medal_collection.webp',
+  'img/medal_crystal.webp',
   'img/medal_effort.webp',
   'img/medal_islands.webp',
   'img/medal_secret.webp',

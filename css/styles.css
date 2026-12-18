@@ -1869,3 +1869,51 @@ body.calm .chest-stage { transition: none; }
   .table-modal .trow { font-size: 27px; padding-top: 6px; padding-bottom: 6px; }
   .table-modal .trow .tr { font-size: 30px; }
 }
+
+/* v57: Islas del caos — la segunda, la Isla de Cristal (azul hielo y plata), y el selector de islas */
+.chaos-art .ca-isle img { object-fit: contain; }
+.chaos-btn .cb-arts { display: flex; align-items: flex-end; flex: none; }
+.chaos-btn.two .cb-art2 { margin-left: -18px; }
+.chaos-btn.two .cb-txt small { font-size: 14px; }
+@media (max-width: 520px) { .chaos-btn.two .cb-art { width: 50px; height: 50px; } .chaos-btn .cb-txt b { font-size: 21px; } }
+.chaos-pick-modal { align-items: center; text-align: center; }
+.isle-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 460px; margin: 6px auto 12px; }
+.isle-pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px 14px; border: 0; border-radius: 22px;
+  font: inherit; cursor: pointer; color: #fff; background: linear-gradient(150deg, #8a5cff, #6b3fd6 55%, #3b1f86); box-shadow: 0 6px 0 #4a2a9e, 0 10px 22px rgba(74, 42, 158, .3); }
+.isle-pick.crystal { background: linear-gradient(150deg, #9fe3ff, #3fa6dc 55%, #1d6e9e); box-shadow: 0 6px 0 #1a5d86, 0 10px 22px rgba(30, 110, 160, .3); }
+.isle-pick:active { transform: translateY(3px); }
+.isle-pick .chaos-art.ip-art { width: 120px; height: 110px; }
+.isle-pick .ip-name { font-size: 19px; font-weight: 900; line-height: 1.1; }
+.isle-pick .ip-sub { font-size: 14px; font-weight: 800; opacity: .9; }
+.isle-pick.locked { cursor: default; color: #7d8a93; background: repeating-linear-gradient(45deg, #e9eef1 0 12px, #e2e8ec 12px 24px); box-shadow: inset 0 0 0 3px #d5dde2; }
+.isle-pick.locked .ip-art { filter: grayscale(1) opacity(.45); }
+.isle-pick .ip-lock { position: absolute; top: 40px; left: 50%; width: 46px; height: 46px; transform: translateX(-50%); }
+.isle-pick .ip-new { position: absolute; top: -10px; right: -6px; z-index: 2; background: #ff6b4a; color: #fff; font-weight: 900; font-size: 14px; padding: 3px 10px; border-radius: 12px; box-shadow: 0 2px 0 #c84a2e; }
+@media (max-width: 420px) { .isle-pick .chaos-art.ip-art { width: 96px; height: 90px; } .isle-pick .ip-name { font-size: 17px; } }
+
+.crystal { --chaos: #2f8fc9; --chaos-dk: #1d5f8a; --chaos-lt: #e4f4fc; }
+.crystal .chaos-sky { background: radial-gradient(ellipse at 50% 0%, #cdeeff 0%, transparent 60%), linear-gradient(#eaf7ff, #f5fbff 55%, #e2f2fb); }
+.crystal .csky-cloud { filter: grayscale(1) brightness(1.12); opacity: .75; }
+.crystal .csky-swirl, .crystal .csky-swirl::before, .crystal .csky-swirl::after { border-color: rgba(90, 170, 220, .45); border-radius: 18%; }
+.crystal .csky-flash { background: radial-gradient(ellipse at 50% 30%, rgba(255, 255, 255, .95), rgba(170, 225, 255, .5) 40%, transparent 75%); }
+.crystal .cpath-funnel { background: repeating-linear-gradient(28deg, rgba(110, 190, 240, .18) 0 18px, rgba(255, 255, 255, .25) 18px 40px); background-size: 100% 200%; }
+.crystal .cpath-line polyline { stroke: #5ab4e6; }
+.crystal .cstone.done { background: linear-gradient(#a6e2ff, #2f8fc9); box-shadow: 0 5px 0 #1d5f8a, 0 0 16px rgba(120, 200, 255, .75); }
+.crystal .cstone.next { background: linear-gradient(#d6e3ea, #a9bdc9); box-shadow: 0 5px 0 #8199a7; }
+.crystal .cstone.sel { box-shadow: 0 5px 0 #1d5f8a, 0 0 0 9px rgba(255, 200, 90, .85), 0 0 22px rgba(255, 190, 90, .9); }
+.crystal .cstone .cs-hearts i { box-shadow: 0 0 0 1.5px #1d5f8a; }
+.chaos-game.crystal { background: linear-gradient(#f2faff, #e2f2fb); }
+.crystal .chaos-cbar { background: #cfe7f4; }
+.crystal .chaos-cbar-fill { background: linear-gradient(90deg, #7fd0ff, var(--chaos)); }
+.crystal .chaos-tip { color: #4f7a94; }
+.crystal .chaos-next-card { background: linear-gradient(135deg, #12354d, #1f5f86); box-shadow: 0 4px 0 #0b2233, 0 8px 18px rgba(20, 90, 140, .3); }
+.modal.chaos-modal.crystal { background: linear-gradient(#fff, #e6f6ff); }
+/* cromos de cristal */
+.cc.chaos-cc.crystal-cc { background: #0d2232; }
+.cc.chaos-cc.crystal-cc .cc-art { background: radial-gradient(circle at 50% 55%, #4fb3e8 0, #17496b 45%, #081722 100%); }
+.cc.chaos-cc.crystal-cc .cc-glow { background: radial-gradient(circle, rgba(170, 230, 255, .6), transparent 70%); }
+.cc.chaos-cc.crystal-cc .cc-num { background: #12354d; }
+.cc.chaos-cc.crystal-cc .cc-foot { background: linear-gradient(#17466a, #0a1e2d); }
+.cc.chaos-cc.crystal-cc.diamond .cc-foot { background: linear-gradient(#1d5578, #0a1e2d); }
+.album-row.chaos-row.crystal-row { background: linear-gradient(135deg, #12354d, #081722); }
+.album-row.chaos-row.crystal-row .album-tag { background: #1f5f86; }

@@ -322,7 +322,8 @@
         h('span', { class: 'hard-count' }, hard.length)) : null,
       p.task ? mascot('parrot', t('taskFrom') + ' ×' + p.task.n + ' · ' + t('level' + p.task.l), { small: true, pose: 'point', cls: 'map-parrot' })
         : mascot('parrot', t('parrotHello', { name: p.name }), { small: true, pose: 'point', cls: 'map-parrot' })));
-    if (chaosOpen(p) && !chaosData(p).intro) { const id = setTimeout(showChaosIntro, 700); cleanupFns.push(() => clearTimeout(id)); }
+    if (chaosOpen(p) && !chaosData(p, 'h').intro) { const id = setTimeout(showChaosIntro, 700); cleanupFns.push(() => clearTimeout(id)); }
+    else if (crystalOpen(p) && !chaosData(p, 'c').intro) { const id = setTimeout(showCrystalIntro, 700); cleanupFns.push(() => clearTimeout(id)); }
     else maybeTurtle(p);
   }
 
@@ -1012,25 +1013,30 @@
   const CC_TIER = ['', 'bronze', 'silver', 'gold', 'epic', 'legend', 'diamond'];
   // Antes eran 3 cromos en los niveles 3, 7 y 15: quien ya los tenía los conserva.
   function ccOld(p) {
-    if (p.ccV !== 2) { const b = chaosData(p).best || 0; p.ccOld = [3, 7, 15].filter((L) => b >= L).length; p.ccV = 2; }
+    if (p.ccV !== 2) { const b = chaosData(p, 'h').best || 0; p.ccOld = [3, 7, 15].filter((L) => b >= L).length; p.ccV = 2; }
     return p.ccOld || 0;
   }
-  const hasChaosCard = (p, i) => (chaosData(p).best || 0) >= CHAOS_CARDS[i - 1] || ccOld(p) >= i;
-  function chaosCardEl(i, p, cls, onclick) {
-    const got = hasChaosCard(p, i);
-    return h(onclick ? 'button' : 'div', { class: 'cc chaos-cc ' + CC_TIER[i] + (got ? '' : ' missing') + (cls ? ' ' + cls : ''), onclick },
-      h('div', { class: 'cc-top' },
-        h('span', { class: 'cc-num' }, A.img(i === 6 ? 'gem_stone' : 'cyclone', 'cc-cy')),
-        h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, i).map(() => h('i')))),
-      h('div', { class: 'cc-art' }, h('span', { class: 'cc-glow' }), A.img('chaoscard_' + i, 'cc-chaos-img')),
-      h('div', { class: 'cc-foot' },
-        h('div', { class: 'cc-name' }, t('ccName' + i)),
-        h('div', { class: 'cc-no' }, got ? t('cardNo') + ' ' + (30 + i) : t('chaosLevel', { n: CHAOS_CARDS[i - 1] }))));
+  // Los cromos del Huracán y los de Cristal: mismos niveles; los del Huracán respetan los antiguos.
+  function hasChaosCard(p, i, isle) {
+    const k = isleOf(isle);
+    return (chaosData(p, k).best || 0) >= CHAOS_CARDS[i - 1] || (k === 'h' && ccOld(p) >= i);
   }
-  function showChaosCard(i, onBack) {
+  function chaosCardEl(i, p, cls, onclick, isle) {
+    const k = isleOf(isle);
+    const got = hasChaosCard(p, i, k);
+    return h(onclick ? 'button' : 'div', { class: 'cc chaos-cc ' + CC_TIER[i] + (k === 'c' ? ' crystal-cc' : '') + (got ? '' : ' missing') + (cls ? ' ' + cls : ''), onclick },
+      h('div', { class: 'cc-top' },
+        h('span', { class: 'cc-num' }, A.img(i === 6 || k === 'c' ? 'gem_stone' : 'cyclone', 'cc-cy')),
+        h('span', { class: 'cc-gems', 'aria-hidden': 'true' }, range(1, i).map(() => h('i')))),
+      h('div', { class: 'cc-art' }, h('span', { class: 'cc-glow' }), A.img((k === 'c' ? 'crystalcard_' : 'chaoscard_') + i, 'cc-chaos-img')),
+      h('div', { class: 'cc-foot' },
+        h('div', { class: 'cc-name' }, t((k === 'c' ? 'crName' : 'ccName') + i)),
+        h('div', { class: 'cc-no' }, got ? t('cardNo') + ' ' + ((k === 'c' ? 36 : 30) + i) : t('chaosLevel', { n: CHAOS_CARDS[i - 1] }))));
+  }
+  function showChaosCard(i, onBack, isle) {
     window.Sound.pop();
     openOverlay([
-      chaosCardEl(i, profile(), 'big flip-in'),
+      chaosCardEl(i, profile(), 'big flip-in', null, isle),
       h('button', { class: 'btn primary', 'aria-label': t('back'), onclick: onBack || showAlbum }, A.img('left_arrow', 'bi')),
     ], 'card-view');
   }
@@ -1040,7 +1046,7 @@
   function openFromAlbum(n, l) {
     const list = overlay.querySelector('.album2'), modal = overlay.querySelector('.modal');
     albumPos = { list: list ? list.scrollTop : 0, modal: modal ? modal.scrollTop : 0, win: window.scrollY };
-    if (!n) showChaosCard(l, () => showAlbum(true)); else showCard(n, l, () => showAlbum(true));
+    if (n <= 0) showChaosCard(l, () => showAlbum(true), n < 0 ? 'c' : 'h'); else showCard(n, l, () => showAlbum(true));
   }
   function showAlbum(restore) {
     const p = profile();
@@ -1050,9 +1056,12 @@
     const rows = range(1, 10).map((n) => h('div', { class: 'album-row', style: icStyle(n) },
       h('div', { class: 'album-tag' }, '×' + n),
       h('div', { class: 'album-cards' }, [1, 2, 3].map((l) => cardEl(n, l, p, '', () => openFromAlbum(n, l))))));
-    if (chaosOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1))) rows.push(h('div', { class: 'album-row chaos-row' },
+    if (chaosOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1, 'h'))) rows.push(h('div', { class: 'album-row chaos-row' },
       h('div', { class: 'album-tag' }, A.img('cyclone', 'tiny')),
-      h('div', { class: 'album-cards chaos-cards' }, range(1, 6).map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i))))));
+      h('div', { class: 'album-cards chaos-cards' }, range(1, 6).map((i) => chaosCardEl(i, p, '', () => openFromAlbum(0, i), 'h')))));
+    if (crystalOpen(p) || CHAOS_CARDS.some((L, k) => hasChaosCard(p, k + 1, 'c'))) rows.push(h('div', { class: 'album-row chaos-row crystal-row' },
+      h('div', { class: 'album-tag' }, A.img('gem_stone', 'tiny')),
+      h('div', { class: 'album-cards chaos-cards' }, range(1, 6).map((i) => chaosCardEl(i, p, '', () => openFromAlbum(-1, i), 'c')))));
     openOverlay([
       h('div', { class: 'modal-title' }, A.img('flower_playing_cards', 'title-icon'), t('album')),
       h('div', { class: 'album-count' }, [1, 2, 3].map((l) =>
@@ -1142,7 +1151,11 @@
     { id: 'chaoslv', cat: 'chaos', tiers: [5, 10, 20], val: (p) => chaosBest(p) },
     { id: 'chaosstreak', cat: 'chaos', tiers: [15, 25, 40], val: (p) => (p.chaos && p.chaos.bestStreak) || 0 },
     { id: 'chaosclean', cat: 'chaos', tiers: [1, 5, 15], val: (p) => st(p, 'chaosClean') },
-    { id: 'chaoscards', cat: 'chaos', tiers: [2, 4, 6], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1)).length },
+    { id: 'chaoscards', cat: 'chaos', tiers: [2, 4, 6], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1, 'h')).length },
+    { id: 'crystallv', cat: 'crystal', tiers: [5, 10, 20], val: (p) => (p.crystal && p.crystal.best) || 0 },
+    { id: 'crystalstreak', cat: 'crystal', tiers: [15, 25, 40], val: (p) => (p.crystal && p.crystal.bestStreak) || 0 },
+    { id: 'crystalclean', cat: 'crystal', tiers: [1, 5, 15], val: (p) => st(p, 'crystalClean') },
+    { id: 'crystalcards', cat: 'crystal', tiers: [2, 4, 6], val: (p) => CHAOS_CARDS.filter((L, k) => hasChaosCard(p, k + 1, 'c')).length },
     { id: 'ops', cat: 'fun', tiers: [25, 50, 100], val: (p) => Object.keys(p.okOps || {}).length },
     { id: 'hundred', cat: 'fun', tiers: [1], val: B((p) => okOp(p, '10x10')) },
     { id: 'hunter24', cat: 'fun', tiers: [1], val: B((p) => ['3x8', '8x3', '4x6', '6x4'].every((k) => okOp(p, k))) },
@@ -1154,8 +1167,8 @@
     { id: 'calm', cat: 'secret', tiers: [1], val: B(F('calm')), name: 'm_calm', desc: 'md_calm' },
   ];
   const MEDALS = ACH;
-  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'chaos', 'fun', 'secret'];
-  const CAT_EMB = { islands: 'ach_islands', skill: 'ach_stars', steady: 'ach_streak', effort: 'ach_retry', collection: 'ach_cards', chaos: 'ach_chaoslv', fun: 'ach_ops', secret: 'ach_early' };
+  const CATS = ['islands', 'skill', 'steady', 'effort', 'collection', 'chaos', 'crystal', 'fun', 'secret'];
+  const CAT_EMB = { islands: 'ach_islands', skill: 'ach_stars', steady: 'ach_streak', effort: 'ach_retry', collection: 'ach_cards', chaos: 'ach_chaoslv', crystal: 'ach_crystallv', fun: 'ach_ops', secret: 'ach_early' };
   window.MEDALS = MEDALS;
   const TIER_METAL = ['', 'bronze', 'silver', 'gold'];
   const achName = (a) => t(a.name || 'a_' + a.id);
@@ -1163,7 +1176,7 @@
   const achDesc = (a, tier) => a.desc ? t(a.desc) : t('ad_' + a.id, { n: a.tiers[Math.min(tier, a.tiers.length - 1)] });
   const achTier = (p, a) => (p.ach && p.ach[a.id]) || 0;
   const achMax = (a) => a.tiers.length;
-  const visibleCats = (p) => CATS.filter((c) => c !== 'chaos' || chaosOpen(p) || chaosBest(p));
+  const visibleCats = (p) => CATS.filter((c) => (c !== 'chaos' || chaosOpen(p) || chaosBest(p)) && (c !== 'crystal' || crystalOpen(p) || (p.crystal && p.crystal.best)));
   // Recuento de medallas: cada metal cuenta como una.
   const medalTotal = (p) => visibleCats(p).reduce((s, c) => s + ACH.filter((a) => a.cat === c).reduce((x, a) => x + achMax(a), 0), 0);
   const medalGot = (p) => ACH.reduce((s, a) => s + achTier(p, a), 0);
@@ -1534,11 +1547,21 @@
      3 vidas y un tiempo para conseguir X aciertos. Los niveles no se acaban: cada uno pide algo más
      y, a partir del nivel 7, aparecen preguntas con hueco (7 × _ = 56). */
   let chaos = null;
-  function chaosData(p) {
-    if (!p.chaos) p.chaos = { level: 1, best: 0, bestStreak: 0, plays: 0 };
-    return p.chaos;
+  // Dos islas del caos: 'h' = Huracán (la de siempre, datos en p.chaos) y 'c' = Cristal (del revés, en p.crystal).
+  let chaosIsle = 'h';
+  const isleOf = (isle) => isle || chaosIsle;
+  function chaosData(p, isle) {
+    const k = isleOf(isle) === 'c' ? 'crystal' : 'chaos';
+    if (!p[k]) p[k] = { level: 1, best: 0, bestStreak: 0, plays: 0 };
+    return p[k];
   }
   const chaosOpen = (p) => conqueredCount(p) >= 10;
+  const CRYSTAL_AT = 10;
+  const crystalOpen = (p) => chaosOpen(p) && ((p.chaos && p.chaos.best) || 0) >= CRYSTAL_AT;
+  const isleName = (isle) => t(isleOf(isle) === 'c' ? 'isleCrystal' : 'isleHurricane');
+  const isleImg = (isle) => (isleOf(isle) === 'c' ? 'isle_crystal' : 'isle_chaos');
+  const isleIcon = (isle) => (isleOf(isle) === 'c' ? 'gem_stone' : 'cyclone');
+  const isleCls = () => (chaosIsle === 'c' ? ' crystal' : '');
   // Mejor marca de cada nivel superado: vidas que quedaron (más es mejor) y, a igualdad, el tiempo (menos es mejor).
   const chaosScore = (cd, L) => (cd.scores && cd.scores[L]) || null;
   const betterScore = (a, b) => !b || a.lives > b.lives || (a.lives === b.lives && a.ms < b.ms);
@@ -1550,7 +1573,13 @@
   const chaosBest = (p) => (p.chaos && p.chaos.best) || 0;
   const CH_CACHE = [null];
   // Escala gradual: lo que antes era el nivel 16 llega ahora hacia el 25.
-  function chaosCfg(L) {
+  // En Cristal hay que pensar al revés: un 25 % más de tiempo por respuesta.
+  function chaosCfg(L, isle) {
+    const b = chaosCfgH(L);
+    if (isleOf(isle) !== 'c') return b;
+    return Object.assign({}, b, { spa: b.spa * 1.25, secs: Math.floor(b.target * b.spa * 1.25) });
+  }
+  function chaosCfgH(L) {
     while (CH_CACHE.length <= L) {
       const n = Math.max(1, CH_CACHE.length);
       // Tiempo por respuesta: de 6,5 s baja suave a 2,5 s (nivel 25), 2,2 s (nivel 40) y 2 s (nivel 60).
@@ -1577,22 +1606,63 @@
     const n = i - 6;
     return t('rank_7') + ' ' + (n <= 10 ? R[n] : n);
   }
-  function chaosArt(cls) {
-    return h('span', { class: 'chaos-art ' + (cls || '') }, A.img('isle_chaos', 'ca-isle'));
+  function chaosArt(cls, isle) {
+    return h('span', { class: 'chaos-art ' + (cls || '') }, A.img(isleImg(isle), 'ca-isle'));
   }
   function chaosMapBtn(p) {
     if (!chaosOpen(p)) {
       return h('div', { class: 'chaos-btn locked' }, A.img('locked', 'cb-lock'),
         h('span', { class: 'cb-txt' }, h('b', null, '? ? ?'), h('small', null, t('chaosLocked'))));
     }
-    const cd = chaosData(p);
-    return h('button', { class: 'chaos-btn' + (cd.best ? '' : REC), onclick: () => { window.Sound.tap(); showChaosHome(); } },
-      chaosArt('cb-art'),
-      h('span', { class: 'cb-txt' }, h('b', null, t('chaosName')), h('small', null, t('chaosLevel', { n: cd.level }) + ' · ' + rankName(cd.best))),
+    const cd = chaosData(p, 'h');
+    const co = crystalOpen(p);
+    const cc = co ? chaosData(p, 'c') : null;
+    const sub = t('isleHurricane') + ' · ' + t('chaosLevel', { n: cd.level }) + (co ? '  ·  ' + t('isleCrystal') + ' · ' + t('chaosLevel', { n: cc.level }) : '');
+    return h('button', { class: 'chaos-btn' + (co ? ' two' : '') + (cd.best && (!co || cc.intro2) ? '' : REC), onclick: () => { window.Sound.tap(); showChaosPick(); } },
+      h('span', { class: 'cb-arts' }, chaosArt('cb-art', 'h'), co ? chaosArt('cb-art cb-art2', 'c') : null),
+      h('span', { class: 'cb-txt' }, h('b', null, t('chaosIslands')), h('small', null, sub)),
       h('span', { class: 'cb-go' }, '➜'));
+  }
+  // Elegir isla: Huracán o Cristal (esta con candado hasta el nivel 10 del Huracán).
+  function showChaosPick() {
+    const p = profile();
+    const co = crystalOpen(p);
+    const card = (isle) => {
+      const cd = chaosData(p, isle);
+      const locked = isle === 'c' && !co;
+      const isNew = isle === 'c' && co && !cd.intro2;
+      return h(locked ? 'div' : 'button', { class: 'isle-pick' + (isle === 'c' ? ' crystal' : '') + (locked ? ' locked' : '') + (isNew ? REC : ''),
+        onclick: locked ? null : () => { window.Sound.tap(); closeOverlay(); showChaosHome(null, isle); } },
+        isNew ? h('span', { class: 'ip-new' }, t('isleNew')) : null,
+        chaosArt('ip-art', isle),
+        locked ? A.img('locked', 'ip-lock') : null,
+        h('b', { class: 'ip-name' }, isleName(isle)),
+        h('small', { class: 'ip-sub' }, locked ? t('crystalLocked') : t('chaosLevel', { n: cd.level })));
+    };
+    openOverlay([
+      h('div', { class: 'modal-title' }, A.img('cyclone', 'title-icon'), t('chaosIslands')),
+      h('div', { class: 'isle-picks' }, card('h'), card('c')),
+      h('button', { class: 'btn ghost', 'aria-label': t('back'), onclick: closeOverlay }, '✖'),
+    ], 'chaos-pick-modal');
+  }
+  function showCrystalIntro() {
+    const p = profile();
+    chaosData(p, 'c').intro = true;
+    window.Store.save();
+    window.Sound.fanfare();
+    confetti();
+    openOverlay([
+      h('div', { class: 'celebrate-title' }, t('crystalAppear')),
+      chaosArt('chaos-art-big', 'c'),
+      h('p', { class: 'chaos-intro-txt' }, t('crystalIntro')),
+      h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); showChaosHome(null, 'c'); } },
+        A.img('gem_stone', 'bi'), h('span', null, t('isleCrystal'))),
+    ], 'chaos-modal crystal');
+    window.Voice.say(t('crystalAppear') + ' ' + t('crystalIntro'));
   }
   function showChaosIntro() {
     const p = profile();
+    chaosIsle = 'h';
     chaosData(p).intro = true;
     window.Store.save();
     window.Sound.fanfare();
@@ -1600,8 +1670,8 @@
       h('div', { class: 'celebrate-title' }, t('chaosAppear')),
       chaosArt('chaos-art-big'),
       h('p', { class: 'chaos-intro-txt' }, t('chaosIntro')),
-      h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); showChaosHome(); } },
-        A.img('cyclone', 'bi'), h('span', null, t('chaosName'))),
+      h('button', { class: 'btn primary' + REC, onclick: () => { closeOverlay(); showChaosHome(null, 'h'); } },
+        A.img('cyclone', 'bi'), h('span', null, t('isleHurricane'))),
     ], 'chaos-modal');
     window.Voice.say(t('chaosAppear') + ' ' + t('chaosIntro'));
   }
@@ -1660,7 +1730,7 @@
         h('b', null, q.n),
         st === 'done' ? h('span', { class: 'cs-ok' }, '✔') : null,
         sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
-        st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:#6b3fd6' }, A.avatar(p.avatar)) : null,
+        st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:' + (chaosIsle === 'c' ? '#2f8fc9' : '#6b3fd6') }, A.avatar(p.avatar)) : null,
         // En la piedra que da un cromo, una cartita (si aún no lo tiene).
         CHAOS_CARDS.includes(q.n) && !hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1) ? A.img('flower_playing_cards', 'cs-card') : null);
     });
@@ -1669,15 +1739,17 @@
       svg, stones);
     const sc = h('div', { class: 'cpath' }, inner);
     // La isla va fija debajo del camino: siempre se ve, aunque el camino suba con los niveles.
-    const wrap = h('div', { class: 'cpath-wrap' }, sc, A.img('isle_chaos', 'cpath-base'));
+    const wrap = h('div', { class: 'cpath-wrap' }, sc, A.img(isleImg(), 'cpath-base'));
     // Centrar en el nivel actual (algo por debajo de la mitad, para ver lo que viene).
     const cur = pts[(sel || L) - 1];
     requestAnimationFrame(() => { sc.scrollTop = Math.max(0, cur.y - sc.clientHeight * 0.58); });
     return wrap;
   }
-  function showChaosHome(sel) {
+  function showChaosHome(sel, isle) {
+    if (isle) chaosIsle = isle;
     const p = profile();
     const cd = chaosData(p);
+    if (chaosIsle === 'c' && !cd.intro2) { cd.intro2 = true; window.Store.save(); }
     sel = Math.min(Math.max(1, sel || cd.level), cd.level);
     const side = h('div', { class: 'chaos-side' });
     const fillSide = () => {
@@ -1714,12 +1786,13 @@
       window.Voice.say(t('chaosLevel', { n: sel }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
     };
     fillSide();
-    screen(h('div', { class: 'screen screen-chaos' },
+    screen(h('div', { class: 'screen screen-chaos' + isleCls() },
       chaosSky(false),
       topBar(showMap),
       h('div', { class: 'chaos-hero' },
-        h('h2', { class: 'chaos-title' }, t('chaosName')),
-        h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))),
+        h('h2', { class: 'chaos-title' }, isleName()),
+        chaosIsle === 'h' ? h('div', { class: 'chaos-rank' }, A.img('anchor', 'tiny'), h('span', null, rankName(cd.best)))
+          : null),
       h('div', { class: 'chaos-main' }, chaosPath(cd, p, sel, pick), h('div', { class: 'chaos-col' }, side, extra))));
     const cfg = chaosCfg(sel);
     window.Voice.say(t('chaosLevel', { n: sel }) + '. ' + t('chaosGoal', { c: cfg.target, s: chaosSecs(cfg) }));
@@ -1742,7 +1815,13 @@
       const swap = Math.random() < 0.5;
       const a = swap ? k : n;
       const b = swap ? n : k;
-      let gap = 0; // 0 = falta el resultado; 1 = falta el primer número; 2 = falta el segundo
+      if (chaosIsle === 'c') {
+        // Cristal, del revés: 7 × ? = 56, ? × 8 = 48 o 56 ÷ 7 = ? (el primer hueco, desde el nivel 3).
+        const r = Math.random();
+        const g = r < 0.36 ? 3 : cs.L >= 3 && r < 0.68 ? 1 : 2;
+        return { n, k, a, b, c: n * k, gap: g, ans: g === 1 ? a : b };
+      }
+      let gap = 0; // 0 = falta el resultado; 1 = falta el primer número; 2 = falta el segundo; 3 = división (c ÷ a)
       if (Math.random() < cfg.gap) gap = cfg.gapFirst && Math.random() < 0.5 ? 1 : 2;
       return { n, k, a, b, c: n * k, gap, ans: gap === 0 ? n * k : gap === 1 ? a : b };
     }
@@ -1797,7 +1876,7 @@
     }, k)));
     chaos.ui = { heartsEl, countEl, countBar, streakEl, timerEl, timerBar, questionEl, answerEl, solutionEl, feedbackEl, choicesEl };
 
-    screen(h('div', { class: 'screen screen-game chaos-game' },
+    screen(h('div', { class: 'screen screen-game chaos-game' + isleCls() },
       chaosSky(true),
       h('header', { class: 'game-top' },
         h('button', { class: 'icon-btn', 'aria-label': t('back'), onclick: () => { chaos.done = true; showChaosHome(chaos.L); } }, '✖'),
@@ -1853,8 +1932,9 @@
     const eq = () => h('span', { class: 'eq' }, '=');
     if (q.gap === 0) ui.questionEl.replaceChildren(op(q.a + ' × ' + q.b), eq(), ui.answerEl, ui.solutionEl);
     else if (q.gap === 2) ui.questionEl.replaceChildren(op(q.a + ' ×'), ui.answerEl, ui.solutionEl, eq(), op(q.c));
+    else if (q.gap === 3) ui.questionEl.replaceChildren(op(q.c + ' ÷ ' + q.a), eq(), ui.answerEl, ui.solutionEl);
     else ui.questionEl.replaceChildren(ui.answerEl, ui.solutionEl, op('× ' + q.b), eq(), op(q.c));
-    ui.questionEl.classList.toggle('gap-q', q.gap > 0);
+    ui.questionEl.classList.toggle('gap-q', q.gap === 1 || q.gap === 2);
     if (cs.choiceMode) {
       ui.choicesEl.replaceChildren(...chaosChoices(q).map((v) => h('button', { class: 'choice', 'data-v': v, onclick: (e) => {
         if (cs.locked || cs.done) return;
@@ -1866,6 +1946,7 @@
       } }, v)));
     }
     if (q.gap === 0) window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b);
+    else if (q.gap === 3) window.Voice.say(q.c + ' ' + t('divBy') + ' ' + q.a);
     cs.locked = false;
   }
   function chaosPress(k) {
@@ -1940,7 +2021,7 @@
       ui.solutionEl.classList.add('show');
       const heart = ui.heartsEl.children[cs.lives];
       if (heart) heart.classList.add('lost');
-      setTimeout(() => window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c), 300);
+      setTimeout(() => window.Voice.say(q.gap === 3 ? q.c + ' ' + t('divBy') + ' ' + q.a + ', ' + q.b : q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c), 300);
       // En el caos no hay explicaciones: solo la respuesta correcta, para no frenar el ritmo.
       waitOk(ui.feedbackEl, cs.lives <= 0 ? () => chaosEnd('lives') : chaosShowQuestion);
     }
@@ -1963,8 +2044,8 @@
       const prevRank = rankIdx(cd.best);
       cd.best = Math.max(cd.best, cs.L);
       cd.level = Math.max(cd.level, cs.L + 1);
-      if (rankIdx(cd.best) > prevRank) res.newRank = true;
-      if (!cs.lost) { flags(p).chaosLives = true; p.stats.chaosClean = (p.stats.chaosClean || 0) + 1; }
+      if (chaosIsle === 'h' && rankIdx(cd.best) > prevRank) res.newRank = true;
+      if (!cs.lost) { flags(p).chaosLives = true; const ck = chaosIsle === 'c' ? 'crystalClean' : 'chaosClean'; p.stats[ck] = (p.stats[ck] || 0) + 1; }
       const sc = { lives: res.lives, max: res.maxLives, ms: res.timeMs };
       const prev = chaosScore(cd, cs.L);
       if (betterScore(sc, prev)) {
@@ -1975,7 +2056,7 @@
       res.levelBest = chaosScore(cd, cs.L);
       res.replay = replay;
       const ci = CHAOS_CARDS.indexOf(cs.L) + 1;
-      if (ci && !replay && ccOld(p) < ci) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
+      if (ci && !replay && (chaosIsle === 'c' || ccOld(p) < ci)) { res.chaosCard = ci; p.newCards = (p.newCards || 0) + 1; }
       // Los cofres solo por niveles nuevos, y como en las islas: uno cada 2-5 victorias (contador compartido).
       if (!replay && lockedAvatars(p).length > (p.chests || 0)) {
         if (!(p.chestIn > 0)) p.chestIn = 2 + Math.floor(Math.random() * 4);
@@ -2021,18 +2102,18 @@
         A.chest('chest-mini'), h('span', { class: 'lbl' }, t('chestTitle'))) : null,
       win ? mascot('parrot', res.newRank ? t('newRank') : t('parrotGreat'), { pose: 'party' }) : mascot('turtle', t('turtleCalm')),
     ];
-    screen(h('div', { class: 'screen screen-result chaos-result' },
+    screen(h('div', { class: 'screen screen-result chaos-result' + isleCls() },
       chaosSky(false),
-      h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, t('chaosName')), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
+      h('div', { class: 'result-head' }, chaosArt('head-obj'), h('span', null, isleName()), h('span', { class: 'head-name lbl' }, t('chaosLevel', { n: res.L }))),
       body,
       h('div', { class: 'actions' },
         res.wrong.length ? h('button', { class: 'btn review-btn' + (win ? '' : REC), onclick: () => showChaosReview(res) },
           A.turtle('bi', 'calm'), h('span', null, t('reviewErrors'))) : null,
         h('button', { class: 'btn primary' + (win || !res.wrong.length ? REC : ''), onclick: () => startChaos(win ? res.L + 1 : res.L) },
-          win ? A.img('cyclone', 'bi') : A.img('counterclockwise_arrows_button', 'bi'),
+          win ? A.img(isleIcon(), 'bi') : A.img('counterclockwise_arrows_button', 'bi'),
           h('span', { class: 'lbl' }, win ? t('chaosLevel', { n: res.L + 1 }) : t('retry'))),
         win ? h('button', { class: 'btn', 'aria-label': t('retry'), onclick: () => startChaos(res.L) }, A.img('counterclockwise_arrows_button', 'bi')) : null,
-        h('button', { class: 'btn ghost', 'aria-label': t('chaosName'), onclick: () => showChaosHome(win ? res.L + 1 : res.L) }, A.img('cyclone', 'bi')),
+        h('button', { class: 'btn ghost', 'aria-label': isleName(), onclick: () => showChaosHome(win ? res.L + 1 : res.L) }, A.img(isleIcon(), 'bi')),
         h('button', { class: 'btn ghost', 'aria-label': t('map'), onclick: showMap }, window.ART.icon('map', 'bi')))));
     if (win) { window.Sound.win(); confetti(); }
     // Cromo nuevo: la misma celebración que al conquistar una isla.
@@ -2048,7 +2129,7 @@
     openOverlay([
       h('div', { class: 'celebrate-title' }, A.img('party_popper', 'title-icon'), t('ccNew')),
       chaosCardEl(i, profile(), 'big flip-in'),
-      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t('ccName' + i)),
+      h('div', { class: 'celebrate-sub' }, A.img('flower_playing_cards', 'tiny'), t((chaosIsle === 'c' ? 'crName' : 'ccName') + i)),
       h('button', { class: 'btn primary' + REC, 'aria-label': t('back'), onclick: () => { closeOverlay(); showMedalToasts(medals); } }, '✔'),
     ], 'celebrate');
     window.Voice.say(t('ccNew'));
@@ -2061,7 +2142,7 @@
     const items = qs.map((q) => h('button', { class: 'review-item', onclick: () => window.Voice.say(q.a + ' ' + t('times') + ' ' + q.b + ', ' + q.c) },
       drawVisual(q.n, q.k, { static: true, mini: true }),
       h('div', { class: 'review-op' }, q.a + ' × ' + q.b + ' = ', h('b', null, q.c))));
-    screen(h('div', { class: 'screen screen-review chaos-review' },
+    screen(h('div', { class: 'screen screen-review chaos-review' + isleCls() },
       chaosSky(false),
       topBar(() => showChaosHome(res.L)),
       h('h2', { class: 'review-title' }, t('reviewErrors')),
@@ -2070,7 +2151,7 @@
       h('div', { class: 'actions' },
         h('button', { class: 'btn primary' + REC, onclick: () => startChaos(res.L) },
           A.img('counterclockwise_arrows_button', 'bi'), h('span', { class: 'lbl' }, t('chaosLevel', { n: res.L }))),
-        h('button', { class: 'btn ghost', 'aria-label': t('chaosName'), onclick: () => showChaosHome(res.L) }, A.img('cyclone', 'bi')))));
+        h('button', { class: 'btn ghost', 'aria-label': isleName(), onclick: () => showChaosHome(res.L) }, A.img(isleIcon(), 'bi')))));
   }
 
   /* ---------- cambiar personaje ---------- */

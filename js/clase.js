@@ -38,6 +38,7 @@
       lv: range(1, 10).reduce((a, n) => a + [1, 2, 3].filter((l) => lv(n, l).passed).length, 0),
       st: range(1, 10).reduce((a, n) => a + [1, 2, 3].reduce((b, l) => b + (lv(n, l).stars || 0), 0), 0),
       ch: (p.chaos && p.chaos.best) || 0,
+      cr: (p.crystal && p.crystal.best) || 0,
       r: p.rounds || 0, a: s.answers || 0, ok: s.correct || 0, dy: (p.days || []).length,
       md: Object.keys(p.got || {}).length,
       // Aciertos y fallos por tabla, y tiempo medio (en décimas de segundo).
@@ -51,7 +52,7 @@
     const tbl = {}, time = {};
     (d.t || []).forEach((c, i) => { if (c && c[0] + c[1]) tbl[i + 1] = c; });
     (d.tm || []).forEach((x, i) => { if (x) time[i + 1] = x * 100; });
-    return { name, at: d.at, avatar: d.av, islands: d.is || 0, levels: d.lv || 0, stars: d.st || 0, chaos: d.ch || 0, rounds: d.r || 0,
+    return { name, at: d.at, avatar: d.av, islands: d.is || 0, levels: d.lv || 0, stars: d.st || 0, chaos: d.ch || 0, crystal: d.cr || 0, rounds: d.r || 0,
       answers: d.a || 0, correct: d.ok || 0, days: d.dy || 0, medals: d.md || 0, tbl, time, errs: d.e || [],
       acc: d.a ? Math.round((100 * d.ok) / d.a) : null };
   }
@@ -318,7 +319,7 @@
     const classAcc = pct(played.reduce((a, x) => a + x.correct, 0), played.reduce((a, x) => a + x.answers, 0));
     const valid = tables.filter((r) => r.v !== null);
     const worst = valid.length ? valid.reduce((a, b) => (b.v < a.v ? b : a)) : null;
-    const far = played.map((x) => ({ ...x, val: x.levels + x.chaos })).sort((a, b) => b.val - a.val);
+    const far = played.map((x) => ({ ...x, val: x.levels + x.chaos + x.crystal })).sort((a, b) => b.val - a.val);
     const sharp = answered.map((x) => ({ ...x, val: x.acc })).sort((a, b) => b.val - a.val);
     const weakest = (x) => { const r = range(1, 10).map((n) => ({ n, c: x.tbl[n] })).filter((r) => r.c && r.c[0] + r.c[1] >= 5);
       return r.length ? r.reduce((a, b) => (b.c[0] / (b.c[0] + b.c[1]) < a.c[0] / (a.c[0] + a.c[1]) ? b : a)).n : null; };
@@ -329,7 +330,7 @@
     played.forEach((x) => x.errs.forEach(([k, c]) => { errs[k] = (errs[k] || 0) + c; }));
     const topErr = Object.entries(errs).sort((a, b) => b[1] - a[1]).slice(0, 8);
     const date = (ms) => (ms ? new Date(ms).toLocaleDateString(window.langInfo().locale, { day: 'numeric', month: 'short' }) : '—');
-    const lvlFmt = (x) => x.levels + '/30' + (x.chaos ? ' · 🌀' + x.chaos : '');
+    const lvlFmt = (x) => x.levels + '/30' + (x.chaos ? ' · 🌀' + x.chaos : '') + (x.crystal ? ' · 💎' + x.crystal : '');
     return [
       h('div', { class: 'dtiles' },
         tile('👥', played.length + '/' + Math.max(names.length, played.length), t('dashPlayed')),
@@ -339,7 +340,7 @@
         tile('⚠️', worst ? '×' + worst.n : '—', t('dashToWork'))),
       h('section', { class: 'dsec' }, h('h3', null, t('dashTables')), h('p', { class: 'dsub' }, t('dashTablesSub')), tableChart(tables)),
       h('div', { class: 'dgrid' },
-        h('section', { class: 'dsec' }, h('h3', null, '🚀 ' + t('dashFar')), hbars(far.slice(0, 5), 30 + Math.max(0, ...far.map((x) => x.chaos)), lvlFmt)),
+        h('section', { class: 'dsec' }, h('h3', null, '🚀 ' + t('dashFar')), hbars(far.slice(0, 5), Math.max(30, ...far.map((x) => x.val)), lvlFmt)),
         h('section', { class: 'dsec' }, h('h3', null, '🎯 ' + t('dashSharp')), hbars(sharp.slice(0, 5), 100, (x) => x.acc + '%'))),
       h('section', { class: 'dsec' }, h('h3', null, '🤝 ' + t('dashHelp')), h('p', { class: 'dsub' }, t('dashHelpSub')),
         hbars(help, byAcc ? 100 : 30, (x) => (byAcc ? x.acc + '%' : x.levels + '/30') + (weakest(x) ? ' · ×' + weakest(x) : ''), 'warm')),
