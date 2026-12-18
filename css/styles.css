@@ -2071,3 +2071,5 @@ body.calm .cstone .cs-cc { animation: none; }
 .nw-tag b, .nw-tag small { color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .22); }
 .nw-isle.locked .nw-tag b, .nw-isle.locked .nw-tag small { color: #6f7d88; text-shadow: none; }
 .cloud-wipe .cw-c > .art { display: block; width: 100%; height: 100%; }
+/* v63 · Las islas del Nuevo mundo quedan firmes sobre el mar (sin balanceo) */
+.nw-isle { animation: none; }
