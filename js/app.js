@@ -1816,8 +1816,9 @@
       const b = swap ? n : k;
       if (chaosIsle === 'c') {
         // Cristal, del revés: primero solo multiplicaciones con hueco (7 × ? = 56; ? × 8 = 48 desde el nivel 3).
-        // La división (56 ÷ 7 = ?) entra en el nivel 10 con un 15 % y sube poco a poco hasta un tercio (nivel 25).
-        const divP = cs.L < 10 ? 0 : Math.min(0.33, 0.15 + ((cs.L - 10) * 0.18) / 15);
+        // La división (56 ÷ 7 = ?) entra en el nivel 10 con un 15 % y sube poco a poco hasta el 85 % (nivel 35);
+        // desde el 36, solo divisiones: ahí está la dificultad de la isla.
+        const divP = cs.L < 10 ? 0 : cs.L >= 36 ? 1 : 0.15 + ((cs.L - 10) * 0.7) / 25;
         const g = Math.random() < divP ? 3 : cs.L >= 3 && Math.random() < 0.5 ? 1 : 2;
         return { n, k, a, b, c: n * k, gap: g, ans: g === 1 ? a : b };
       }
