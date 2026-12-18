@@ -1991,6 +1991,49 @@ body.calm .nw-isle, body.calm .nw-cloud, body.calm .nw-sky::after { animation: n
 @keyframes nw-new { 50% { transform: scale(1.1); } }
 .nw-isle.is-new .nw-tag { box-shadow: 0 4px 0 #1b5f8c, 0 0 0 3px #fff, 0 0 18px 6px rgba(255, 255, 255, .6); }
 body.calm .nw-isle .ip-new { animation: none; }
+
+/* v60 · Nuevo mundo: fondo pintado (tarde dorada, sol arriba a la izquierda) animado con capas */
+.nw-sky { background: #7fd0d6; }
+.nw-sky::after { content: none; }
+.nw-stage { position: absolute; left: 0; top: 0; background: url(../img/nw_bg_h.webp) left top / 100% 100% no-repeat;
+  width: max(100vw, 177.78vh); height: max(100vh, 56.25vw);
+  --sx: 14.1%; --sy: 2.6%; --hz: 33%; --px0: 9%; --px1: 40%; --py0: 35%; --py1: 72%; }
+@media (orientation: portrait) {
+  .nw-stage { background-image: url(../img/nw_bg_v.webp); width: max(100vw, 56.25vh); height: max(100vh, 177.78vw);
+    --sx: 4.6%; --sy: 2.6%; --hz: 26.4%; --px0: 6%; --px1: 34%; --py0: 28%; --py1: 58%; }
+}
+/* Halo del sol que respira */
+.nw-halo { position: absolute; left: var(--sx); top: var(--sy); width: 46vmin; height: 46vmin; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle, rgba(255, 250, 220, .95) 0 12%, rgba(255, 236, 170, .45) 26%, rgba(255, 220, 150, 0) 62%);
+  mix-blend-mode: screen; animation: nw-halo 5s ease-in-out infinite; }
+@keyframes nw-halo { 50% { transform: translate(-50%, -50%) scale(1.12); opacity: .8; } }
+/* Rayos que oscilan muy despacio desde el sol */
+.nw-rays { position: absolute; left: var(--sx); top: var(--sy); width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax;
+  background: repeating-conic-gradient(from 95deg, rgba(255, 244, 205, .22) 0 3deg, rgba(255, 244, 205, 0) 3deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .6) 14%, transparent 32%); mask: radial-gradient(circle, #000 0, rgba(0, 0, 0, .6) 14%, transparent 32%);
+  mix-blend-mode: screen; animation: nw-rays 14s ease-in-out infinite alternate; }
+@keyframes nw-rays { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+/* Brillo del agua: dos tramas que se cruzan lentamente, solo bajo el horizonte */
+.nw-water { position: absolute; left: 0; right: 0; top: var(--hz); bottom: 0; opacity: .5; mix-blend-mode: soft-light;
+  background:
+    radial-gradient(ellipse 34px 5px at 50% 50%, rgba(255, 255, 255, .95), transparent 70%) 0 0 / 120px 38px,
+    radial-gradient(ellipse 48px 6px at 50% 50%, rgba(255, 255, 255, .8), transparent 70%) 60px 19px / 170px 54px;
+  -webkit-mask: linear-gradient(transparent, #000 12%, #000); mask: linear-gradient(transparent, #000 12%, #000);
+  animation: nw-water 9s linear infinite; }
+@keyframes nw-water { to { background-position: 120px 0, -110px 19px; } }
+/* Destellos en la estela del sol */
+.nw-spark { position: absolute; width: 14px; height: 14px; opacity: 0;
+  left: calc(var(--px0) + (var(--px1) - var(--px0)) * var(--y) / 100 + var(--x) * .9%);
+  top: calc(var(--py0) + (var(--py1) - var(--py0)) * var(--y) / 100);
+  background: radial-gradient(circle, #fff 0 18%, rgba(255, 246, 200, .8) 30%, transparent 65%);
+  animation: nw-spark 2.6s ease-in-out var(--d) infinite; }
+.nw-spark::before { content: ''; position: absolute; inset: 6px -8px; border-radius: 50%; background: rgba(255, 255, 255, .85); filter: blur(1px); }
+@keyframes nw-spark { 0%, 100% { opacity: 0; transform: scale(.3); } 45% { opacity: 1; transform: scale(var(--s)); } 60% { opacity: .7; } }
+/* Las islas reciben la misma luz: tono cálido leve y sombra hacia abajo a la derecha */
+.nw-art .nw-img, .nw-art .nw-img img { filter: sepia(.14) saturate(1.08) brightness(1.03) drop-shadow(16px 16px 14px rgba(30, 70, 100, .32)); }
+.nw-title { text-shadow: 0 2px 0 rgba(150, 90, 60, .35), 0 3px 14px rgba(160, 90, 60, .45); }
+body.calm .nw-halo, body.calm .nw-rays, body.calm .nw-water, body.calm .nw-spark { animation: none; }
+body.calm .nw-spark { display: none; }
 /* v59: en la piedra de cada cromo, el propio cromo en pequeño (con el borde de su metal), para ver el objetivo */
 .cstone .cs-cc { position: absolute; left: 50%; bottom: calc(100% + 4px); width: 34px; height: 46px; transform: translateX(-50%); border-radius: 6px; overflow: hidden;
   border: 3px solid #c27a3e; background: radial-gradient(circle at 50% 55%, #7b3fc4, #120818); box-shadow: 0 3px 6px rgba(0, 0, 0, .35); animation: cs-cc 2.2s ease-in-out infinite; }

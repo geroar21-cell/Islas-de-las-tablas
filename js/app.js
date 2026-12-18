@@ -1648,6 +1648,9 @@
     setTimeout(() => w.remove(), 1300);
   }
   // Nuevo mundo: un mar al atardecer con la Isla del Caos y la de Cristal (esta con candado hasta el nivel 15 de la del Caos).
+  // Destellos sobre la estela del sol (en % del escenario: x, y, retraso, tamaño).
+  const NW_SPARKS = [[0, 0, 0, 1], [1, 7, 1.1, .8], [2, 15, .5, 1.1], [3, 24, 1.7, .9], [4, 33, .9, 1.2], [5, 43, 2.3, .8],
+    [6, 53, .3, 1], [7, 63, 1.4, .9], [8, 74, 2.0, 1.1], [9, 86, .7, .8], [10, 96, 1.9, 1]];
   function showNewWorld() {
     const p = profile();
     const co = crystalOpen(p);
@@ -1664,8 +1667,9 @@
           h('small', null, locked ? t('crystalLocked') : t('chaosLevel', { n: cd.level }))));
     };
     screen(h('div', { class: 'screen screen-nw' },
-      h('div', { class: 'nw-sky', 'aria-hidden': 'true' }, h('span', { class: 'nw-sun' }), h('span', { class: 'nw-glow' }),
-        A.img('cloud', 'nw-cloud n1'), A.img('cloud', 'nw-cloud n2')),
+      h('div', { class: 'nw-sky', 'aria-hidden': 'true' }, h('div', { class: 'nw-stage' },
+        h('span', { class: 'nw-water' }), h('span', { class: 'nw-rays' }), h('span', { class: 'nw-halo' }),
+        ...NW_SPARKS.map(([x, y, d, s]) => h('i', { class: 'nw-spark', style: `--x:${x}%;--y:${y}%;--d:${d}s;--s:${s}` })))),
       topBar(() => cloudWipe('r', showMap)),
       h('h2', { class: 'nw-title' }, t('chaosIslands')),
       h('div', { class: 'nw-sea' }, isle('h'), isle('c'))));
