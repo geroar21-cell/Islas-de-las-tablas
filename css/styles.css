@@ -2073,3 +2073,6 @@ body.calm .cstone .cs-cc { animation: none; }
 .cloud-wipe .cw-c > .art { display: block; width: 100%; height: 100%; }
 /* v63 · Las islas del Nuevo mundo quedan firmes sobre el mar (sin balanceo) */
 .nw-isle { animation: none; }
+/* v64 · Cromos ya conseguidos: siguen en su piedra, quietos (los pendientes se balancean) */
+.cstone .cs-cc.got { animation: none; overflow: visible; }
+.cstone .cs-cc.got img { border-radius: 3px; }

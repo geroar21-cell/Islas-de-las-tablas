@@ -1638,12 +1638,13 @@
   function cloudWipe(dir, swap) {
     if (isCalm()) { swap(); return; }
     let done = false;
-    const go = () => { if (!done) { done = true; swap(); } };
+    const go = () => { if (!done) { done = true; swap(); if (w) w.style.pointerEvents = 'none'; } };
     // Banco de nubes denso: [alto (vmax), tamaño (vmax), retraso (s), sin uso]
     const CW = [[-28, 90, 0, 0], [-12, 70, .1, 30], [2, 85, .04, 10], [16, 75, .14, 40], [28, 95, .02, 0], [42, 72, .12, 25],
       [55, 88, .06, 8], [68, 74, .16, 35], [-20, 60, .2, 60], [10, 62, .22, 70], [36, 64, .18, 62], [60, 60, .24, 68],
       [-4, 55, .28, 95], [24, 58, .3, 100], [48, 56, .26, 92]];
-    const w = h('div', { class: 'cloud-wipe to-' + dir, 'aria-hidden': 'true' },
+    let w = null;
+    w = h('div', { class: 'cloud-wipe to-' + dir, 'aria-hidden': 'true' },
       h('span', { class: 'cw-haze' }),
       CW.map(([y, sz, dl]) => h('span', { class: 'cw-c', style: `top:${y}vmax;width:${sz}vmax;height:${sz * 0.66}vmax;animation-delay:${dl}s` }, A.img('cloud'))));
     w.addEventListener('click', () => { go(); w.remove(); });
@@ -1768,8 +1769,10 @@
         sc ? h('span', { class: 'cs-hearts' }, range(1, sc.max || 3).map((i) => h('i', { class: i <= sc.lives ? 'on' : '' }))) : null,
         st === 'now' ? h('span', { class: 'cs-av av-medal ' + avSide(q), style: '--mc:' + (chaosIsle === 'c' ? '#2f8fc9' : '#6b3fd6') }, A.avatar(p.avatar)) : null,
         // En la piedra que da un cromo, una cartita (si aún no lo tiene).
-        CHAOS_CARDS.includes(q.n) && !hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1)
-          ? h('span', { class: 'cs-cc ' + CC_TIER[CHAOS_CARDS.indexOf(q.n) + 1] }, A.img((chaosIsle === 'c' ? 'crystalcard_' : 'chaoscard_') + (CHAOS_CARDS.indexOf(q.n) + 1))) : null);
+        // Cromo de ese nivel: se queda en su piedra para siempre; si ya es suyo, quieto y con su marca.
+        CHAOS_CARDS.includes(q.n)
+          ? h('span', { class: 'cs-cc ' + CC_TIER[CHAOS_CARDS.indexOf(q.n) + 1] + (hasChaosCard(p, CHAOS_CARDS.indexOf(q.n) + 1) ? ' got' : '') },
+            A.img((chaosIsle === 'c' ? 'crystalcard_' : 'chaoscard_') + (CHAOS_CARDS.indexOf(q.n) + 1))) : null);
     });
     const inner = h('div', { class: 'cpath-in', style: { height: H + 'px' } },
       h('div', { class: 'cpath-funnel' }),
