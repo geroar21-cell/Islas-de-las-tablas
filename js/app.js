@@ -1639,13 +1639,18 @@
     if (isCalm()) { swap(); return; }
     let done = false;
     const go = () => { if (!done) { done = true; swap(); } };
+    // Banco de nubes denso: [alto (vmax), tamaño (vmax), retraso (s), sin uso]
+    const CW = [[-28, 90, 0, 0], [-12, 70, .1, 30], [2, 85, .04, 10], [16, 75, .14, 40], [28, 95, .02, 0], [42, 72, .12, 25],
+      [55, 88, .06, 8], [68, 74, .16, 35], [-20, 60, .2, 60], [10, 62, .22, 70], [36, 64, .18, 62], [60, 60, .24, 68],
+      [-4, 55, .28, 95], [24, 58, .3, 100], [48, 56, .26, 92]];
     const w = h('div', { class: 'cloud-wipe to-' + dir, 'aria-hidden': 'true' },
-      [1, 2, 3, 4, 5, 6, 7].map((i) => h('span', { class: 'cw-c c' + i }, A.img('cloud'))));
+      h('span', { class: 'cw-haze' }),
+      CW.map(([y, sz, dl]) => h('span', { class: 'cw-c', style: `top:${y}vmax;width:${sz}vmax;height:${sz * 0.66}vmax;animation-delay:${dl}s` }, A.img('cloud'))));
     w.addEventListener('click', () => { go(); w.remove(); });
     document.body.appendChild(w);
-    window.Sound.pop();
-    setTimeout(go, 620);
-    setTimeout(() => w.remove(), 1300);
+    window.Sound.wind(dir);
+    setTimeout(go, 700);
+    setTimeout(() => w.remove(), 1750);
   }
   // Nuevo mundo: un mar al atardecer con la Isla del Caos y la de Cristal (esta con candado hasta el nivel 15 de la del Caos).
   // Destellos sobre la estela del sol (en % del escenario: x, y, retraso, tamaño).

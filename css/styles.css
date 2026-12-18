@@ -2045,3 +2045,29 @@ body.calm .nw-spark { display: none; }
 .crystal .cstone .cs-cc { background: radial-gradient(circle at 50% 55%, #4fb3e8, #081722); }
 @keyframes cs-cc { 50% { transform: translateX(-50%) translateY(-4px) rotate(-4deg); } }
 body.calm .cstone .cs-cc { animation: none; }
+
+/* v61 · Nuevo mundo al estilo del primer mapa: islas pequeñas, separadas, escalonadas y con etiqueta compacta */
+.nw-sea { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 16vw; margin-top: 20vh; padding-bottom: 30px; }
+.nw-art { width: 200px; }
+.nw-isle.nw-h { align-self: flex-start; margin: 0; }
+.nw-isle.nw-c { align-self: flex-start; margin: 70px 0 0; }
+.nw-tag { margin-top: -6px; padding: 2px 14px 4px; border-radius: 14px; }
+.nw-tag b { font-size: 17px; }
+.nw-tag small { font-size: 12.5px; max-width: 170px; }
+.nw-isle .ip-new { top: -6px; right: 4px; font-size: 13px; padding: 3px 10px; }
+.nw-art .nw-lock { width: 48px; height: 48px; }
+@media (max-width: 640px) {
+  .nw-sea { gap: 6vw; margin-top: 16vh; }
+  .nw-art { width: min(150px, 40vw); }
+  .nw-isle.nw-c { margin-top: 110px; }
+  .nw-tag b { font-size: 15px; }
+  .nw-tag small { font-size: 12px; max-width: 140px; }
+}
+/* v62 · Viaje entre nubes más denso: velo blanco que cubre el cambio de pantalla */
+.cloud-wipe .cw-haze { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, .95), rgba(245, 240, 255, .85));
+  opacity: 0; animation: cw-haze 1.4s ease-in-out forwards; }
+@keyframes cw-haze { 0%, 18% { opacity: 0; } 42%, 58% { opacity: .92; } 100% { opacity: 0; } }
+.cloud-wipe .cw-c { animation-duration: 1.4s !important; }
+.nw-tag b, .nw-tag small { color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .22); }
+.nw-isle.locked .nw-tag b, .nw-isle.locked .nw-tag small { color: #6f7d88; text-shadow: none; }
+.cloud-wipe .cw-c > .art { display: block; width: 100%; height: 100%; }

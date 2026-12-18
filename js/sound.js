@@ -46,6 +46,35 @@
       if (!enabled()) return;
       tone(600, 0, 0.06, 'sine', 0.08);
     },
+    // Ráfaga de viento suave (ruido filtrado que sube y se va). dir: 'l' o 'r' para que cruce de un lado a otro.
+    wind(dir) {
+      if (!enabled()) return;
+      const a = ac();
+      if (!a) return;
+      const dur = 1.5, t0 = a.currentTime + 0.02, n = Math.floor(a.sampleRate * dur);
+      const buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < n; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; d[i] = last * 3.2; }
+      const src = a.createBufferSource(); src.buffer = buf;
+      const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.8;
+      bp.frequency.setValueAtTime(260, t0);
+      bp.frequency.linearRampToValueAtTime(720, t0 + 0.6);
+      bp.frequency.linearRampToValueAtTime(340, t0 + dur);
+      const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+      const g = a.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.32, t0 + 0.55);
+      g.gain.linearRampToValueAtTime(0.18, t0 + 0.95);
+      g.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+      let node = src.connect(bp).connect(lp).connect(g);
+      if (a.createStereoPanner) {
+        const pan = a.createStereoPanner(), s0 = dir === 'r' ? -0.7 : 0.7;
+        pan.pan.setValueAtTime(s0, t0); pan.pan.linearRampToValueAtTime(-s0, t0 + dur);
+        node = node.connect(pan);
+      }
+      node.connect(a.destination);
+      src.start(t0); src.stop(t0 + dur + 0.05);
+    },
     pop() {
       if (!enabled()) return;
       tone(500, 0, 0.08, 'sine', 0.06, 900);
